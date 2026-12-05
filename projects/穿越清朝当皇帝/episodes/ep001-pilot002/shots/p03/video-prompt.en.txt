@@ -1,0 +1,7 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism. Begin from the exact composition and physical state of <Picture 1>, preserving identities, clothing, blue seats, daylight, cabin layout and existing objects. For the first three seconds the same middle-aged traveler in the navy jacket lifts his gaze in response to a cabin shudder, his upper body moving with the seat. From three to six seconds his brows contract and he looks toward the protagonist just off-camera, pausing his hand movement. From six seconds to the end his eyes shift toward the front of the cabin and his shoulders tense. His lips remain closed. Slowly push the tight close-up toward his eyes; keep windows and tray tables out of frame and preserve his glasses, face and jacket. The image is the opening state; the action must visibly develop rather than hold as a still. Preserve plausible object contact and movement. There is no intelligible speech, narration, singing, on-screen text or subtitles in this generated clip.
+
+overall_soundscape: A continuous close cabin rumble grows rougher during the shudder, with a short seat creak, clothing friction, a restrained intake of breath and a few distant nonverbal startled gasps. The rumble remains audible after the reactions. Generate synchronized physical and environmental sound throughout; keep the aircraft ambience present even when nobody speaks. No intelligible words in any language.
+
+non_diegetic_music: N/A

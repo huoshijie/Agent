@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Episode planning, single-shot generation, explicit take selection and silent assembly."""
+"""Episode planning, generation, take selection and assembly with optional native sound."""
 import argparse
 import datetime
 import hashlib
@@ -10,10 +10,11 @@ import subprocess
 import sys
 import tempfile
 import uuid
+import wave
 
 import h3_runner as runner
 
-DEFAULT_EPISODE = 'projects/穿越清朝当皇帝/episodes/ep001'
+DEFAULT_EPISODE = 'projects/穿越清朝当皇帝/episodes/ep001-pilot002'
 
 
 def inside(folder, relative):
@@ -26,6 +27,8 @@ def inside(folder, relative):
 def load_episode(value):
     folder = runner.resolve_path(value)
     manifest = json.loads((folder / 'shots.json').read_text(encoding='utf-8'))
+    if manifest.get('audio_mode', 'silent') not in ('silent', 'native_required'):
+        raise ValueError('audio_mode只支持silent或native_required。')
     # Reuse all generation parameter validation from the duration runner.
     with tempfile.TemporaryDirectory() as temp:
         path = Path(temp) / 'profile.json'
@@ -154,6 +157,29 @@ def inspect_video(path):
             'format': {'duration': count / fps, 'decoder_seconds': seconds}, 'verified_by': 'imageio-ffmpeg'}
 
 
+def extract_audio(ffmpeg, video, output, duration, start=0):
+    """Decode the required native track accurately; never hide missing/short audio."""
+    command = [ffmpeg, '-nostdin', '-v', 'error', '-n', '-i', str(video), '-map', '0:a:0',
+               '-af', 'aresample=48000,atrim=start=%.8f:duration=%.8f,asetpts=PTS-STARTPTS' % (start, duration),
+               '-ac', '2', '-ar', '48000', '-c:a', 'pcm_s16le', str(output)]
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError('无法解码原生音轨：%s。请选用有声音的视频。FFmpeg：%s' % (video, result.stderr[-2000:]))
+    with wave.open(str(output), 'rb') as audio:
+        data = audio.readframes(audio.getnframes())
+    frames = round(duration * 48000)
+    if len(data) < (frames - 4800) * 4:
+        raise RuntimeError('原生音轨长度不足：' + str(video))
+    if not any(data):
+        raise RuntimeError('原生音轨完全静音，请试听并重新生成：' + str(video))
+    # Allow only normal codec rounding/padding, up to 0.1 seconds.
+    data = data[:frames * 4].ljust(frames * 4, b'\0')
+    with wave.open(str(output), 'wb') as audio:
+        audio.setnchannels(2); audio.setsampwidth(2); audio.setframerate(48000)
+        audio.writeframes(data)
+    return output
+
+
 def assemble(settings, folder, manifest, only=None):
     inputs = selected_inputs(settings, folder, manifest, only)
     ffmpeg = ffmpeg_executable()
@@ -162,6 +188,8 @@ def assemble(settings, folder, manifest, only=None):
     # Normalize each selected clip first: mixed codecs, frame rates and absent audio are safe.
     # All intermediate file names are generated here, avoiding concat quoting of user paths.
     segments = []
+    native = manifest.get('audio_mode') == 'native_required'
+    audio_parts = []
     with tempfile.TemporaryDirectory(prefix='h3-edit-') as temporary:
         temp = Path(temporary)
         for i, (shot, video) in enumerate(inputs):
@@ -182,24 +210,75 @@ def assemble(settings, folder, manifest, only=None):
             if edit['frames'] is not None and actual != edit['frames']:
                 raise RuntimeError('%s素材不足：要截取%d帧，实际得到%d帧。请重新选片或调整起点/时长。'
                                    % (shot['name'], edit['frames'], actual))
+            if native:
+                decoded = extract_audio(ffmpeg, video, temp / ('audio%03d.wav' % i), actual / 24, edit['start'])
+                faded = temp / ('faded%03d.wav' % i)
+                subprocess.run([ffmpeg, '-nostdin', '-v', 'error', '-n', '-i', str(decoded),
+                                '-af', 'afade=t=in:d=0.015,afade=t=out:st=%.8f:d=0.015' % (actual / 24 - 0.015),
+                                '-c:a', 'pcm_s16le', str(faded)], check=True)
+                with wave.open(str(faded), 'rb') as audio:
+                    audio_parts.append(audio.readframes(audio.getnframes()))
             segments.append({'name': shot['name'], 'file': str(video), 'sha256': fingerprint(video),
                              'edit': edit, 'actual_frames': actual})
         listing = temp / 'concat.txt'
         listing.write_text(''.join("file 'clip%03d.mp4'\n" % i for i in range(len(inputs))), encoding='utf-8')
         incomplete = output / 'rough-cut.incomplete.mp4'
-        subprocess.run([ffmpeg, '-nostdin', '-v', 'error', '-n', '-f', 'concat', '-safe', '1',
-                        '-i', str(listing), '-map', '0:v:0', '-an', '-c:v', 'copy',
-                        '-movflags', '+faststart', str(incomplete)], check=True)
+        command = [ffmpeg, '-nostdin', '-v', 'error', '-n', '-f', 'concat', '-safe', '1', '-i', str(listing)]
+        if native:
+            with wave.open(str(output / 'native.wav'), 'wb') as audio:
+                audio.setnchannels(2); audio.setsampwidth(2); audio.setframerate(48000)
+                for data in audio_parts:
+                    audio.writeframes(data)
+            command += ['-i', str(output / 'native.wav'), '-map', '0:v:0', '-map', '1:a:0',
+                        '-c:a', 'aac', '-b:a', '192k', '-t', str(sum(s['actual_frames'] for s in segments) / 24)]
+        else:
+            command += ['-map', '0:v:0', '-an']
+        subprocess.run(command + ['-c:v', 'copy', '-movflags', '+faststart', str(incomplete)], check=True)
         metadata = inspect_video(incomplete)
         if metadata['streams'][0]['frames'] != sum(item['actual_frames'] for item in segments):
             raise RuntimeError('拼接结果帧数与各段之和不一致，未标记为成片。')
         incomplete.replace(output / 'rough-cut.mp4')
     runner.json_write(output / 'edit-report.json', {
-        'title': manifest['title'], 'audio': 'none; silent rough cut',
+        'title': manifest['title'], 'audio': 'native_required' if native else 'silent',
+        'manifest_sha256': fingerprint(folder / 'shots.json'),
         'shots': segments,
         'metadata': metadata})
-    print('无声粗剪已保存：' + str(output / 'rough-cut.mp4'))
-    print('实际时长：%s秒。尚未添加旁白、音效和字幕。' % metadata['format']['duration'])
+    print(('保留H3原声的粗剪已保存：' if native else '无声粗剪已保存：') + str(output / 'rough-cut.mp4'))
+    print('实际时长：%s秒。尚未添加后期旁白和字幕。' % metadata['format']['duration'])
+    return output / 'rough-cut.mp4'
+
+
+def collect_latest(settings, folder, manifest, only=None):
+    """Explicit opt-in to latest successful takes of this exact image/prompt/profile."""
+    shots = manifest['shots'] if only is None else [find_shot(manifest, name) for name in only]
+    plans = list(settings['output_root'].glob('qing-*/plan.json'))
+    found = []
+    for shot in shots:
+        candidates = []
+        prompt = inside(folder, shot['prompt_file']).read_text(encoding='utf-8')
+        image_hash = fingerprint(inside(folder, shot['image']))
+        for plan_path in plans:
+            try:
+                plan = json.loads(plan_path.read_text(encoding='utf-8'))
+                if (plan.get('title') != manifest['title'] + ' / ' + shot['name']
+                        or plan.get('prompt') != prompt or plan.get('image_sha256') != image_hash
+                        or plan.get('seed') != shot.get('seed', settings['seed'])):
+                    continue
+                for row in json.loads((plan_path.parent / 'results.json').read_text(encoding='utf-8')):
+                    if (row.get('state') != 'done' or not row.get('file')
+                            or any(row.get(k) != shot[k] for k in ('name', 'width', 'height', 'frames', 'steps'))):
+                        continue
+                    video = (plan_path.parent / row['file']).resolve()
+                    if video.parent == plan_path.parent.resolve() and video.is_file():
+                        candidates.append(video)
+            except (OSError, ValueError, TypeError):
+                continue
+        if not candidates:
+            raise ValueError('未找到当前图片、提示词和参数对应的成功视频：%s。请先生成；旧版片段不能复用。' % shot['name'])
+        found.append((shot['name'], max(candidates, key=lambda p: p.stat().st_mtime)))
+    for name, video in found:
+        select_take(settings, folder, name, video)
+    print('已按明确请求收集最新成功版本；这不代表人物、动作或原声已通过人工审核。')
 
 
 def generate(settings, folder, manifest, name):
@@ -231,12 +310,15 @@ def main():
     commands.add_parser('plan', help='查看顺序、预计时长和素材状态')
     gen = commands.add_parser('generate', help='只生成一个镜头')
     gen.add_argument('shot')
+    commands.add_parser('generate-all', help='依次生成本版所有镜头，失败即停止')
+    collect = commands.add_parser('collect', help='显式选取当前图片、提示词、参数对应的最新成功版本；仍需看片')
+    collect.add_argument('--shots', nargs='+', help='只收集指定镜头')
     select = commands.add_parser('select', help='选定一个镜头的视频版本，不生成')
     select.add_argument('shot')
     select.add_argument('video')
     select.add_argument('--start', type=float, help='覆盖本镜头的剪辑起点，秒')
     select.add_argument('--duration', type=float, help='覆盖本镜头的使用时长，秒')
-    edit = commands.add_parser('assemble', help='把已选片按剧本顺序拼接为无声粗剪')
+    edit = commands.add_parser('assemble', help='按顺序拼接；依本集配置保留原声或静音')
     edit.add_argument('--shots', nargs='+', help='只预览指定镜头，按所给顺序；不填则要求全集选片齐全')
     args = parser.parse_args()
     folder, manifest = load_episode(args.episode)
@@ -256,6 +338,13 @@ def main():
             print('默认剪辑合计 %.2f秒；实际选片可覆盖剪辑起点和时长。' % sum(edit_settings(s)['duration'] for s in manifest['shots']))
     elif args.command == 'generate':
         return generate(settings, folder, manifest, args.shot)
+    elif args.command == 'generate-all':
+        for shot in manifest['shots']:
+            code = generate(settings, folder, manifest, shot['name'])
+            if code:
+                return code
+    elif args.command == 'collect':
+        collect_latest(settings, folder, manifest, args.shots)
     elif args.command == 'select':
         find_shot(manifest, args.shot)
         edit = {key: getattr(args, key) for key in ('start', 'duration') if getattr(args, key) is not None}

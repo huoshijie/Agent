@@ -1,0 +1,7 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism. Begin from the exact composition and physical state of <Picture 1>, preserving identities, clothing, blue seats, daylight, cabin layout and existing objects. During the first two seconds the hand reaches the edge of the now empty tray. From two to four seconds he lifts the tray on its real hinge until it sits flush against the seatback and turns the existing latch to secure it. During the remaining seconds he withdraws his hands to the armrests and sits upright, shoulders tense. The clear cup stays upright in the separate fixed ring, which must not fold with the tray. Film the single mechanical action and its aftermath in a close-up with a slow small pullback. The image is the opening state; the action must visibly develop rather than hold as a still. Preserve plausible object contact and movement. There is no intelligible speech, narration, singing, on-screen text or subtitles in this generated clip.
+
+overall_soundscape: Continuous engine rumble and ventilation, a brief hinge creak as the tray rises, one distinct plastic latch click at closure, then a sharper low cabin shudder and clothing friction as the hands withdraw. Generate synchronized physical and environmental sound throughout; keep the aircraft ambience present even when nobody speaks. No intelligible words in any language.
+
+non_diegetic_music: N/A

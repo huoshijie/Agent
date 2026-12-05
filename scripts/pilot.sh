@@ -5,4 +5,4 @@ if [[ "${1:-}" == "finish" ]]; then
   shift
   exec python3 -u "$ROOT_DIR/finish_pilot.py" "$@"
 fi
-exec python3 -u "$ROOT_DIR/episode.py" --episode "projects/穿越清朝当皇帝/episodes/ep001-pilot001" "$@"
+exec python3 -u "$ROOT_DIR/episode.py" --episode "projects/穿越清朝当皇帝/episodes/ep001-pilot002" "$@"

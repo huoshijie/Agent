@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add local macOS narration, subtitles and placeholder cabin sound to pilot001."""
+"""Finish the current pilot with native H3 audio, optional narration and subtitles."""
 import argparse
 import datetime
 import json
@@ -15,22 +15,38 @@ import wave
 import episode
 import h3_runner as runner
 
-PILOT = 'projects/穿越清朝当皇帝/episodes/ep001-pilot001'
+PILOT = 'projects/穿越清朝当皇帝/episodes/ep001-pilot002'
 SAMPLE_RATE = 48000
 
 
-def load_timeline(folder):
+def load_timeline(folder, shot_frames=None):
     path = folder / 'sound/timeline.json'
     data = json.loads(path.read_text(encoding='utf-8'))
-    if data.get('fps') != 24 or data.get('duration') != 25:
-        raise ValueError('当前声音方案对应24FPS、25秒试片。')
+    if data.get('fps') != 24:
+        raise ValueError('声音方案帧率必须为24FPS。')
+    manifest = json.loads((folder / 'shots.json').read_text(encoding='utf-8'))
+    offsets, lengths, total = {}, {}, 0
+    for shot in manifest['shots']:
+        frames = (shot_frames or {}).get(shot['name'], episode.edit_settings(shot)['frames'])
+        if type(frames) is not int or frames <= 0:
+            raise ValueError('声音时间轴需要每镜头的有效剪辑帧数。')
+        offsets[shot['name']], lengths[shot['name']] = total / 24, frames / 24
+        total += frames
+    data.update(duration=total / 24, frames=total)
     previous = 0
     for cue in data['cues']:
-        start, end = cue['start'], cue['end']
+        name = cue['shot']
+        if name not in offsets:
+            raise ValueError('声音时间轴引用了不存在的镜头：' + name)
+        start, end = cue['offset'], cue['until']
         if not all(type(n) in (int, float) and math.isfinite(n) for n in (start, end)):
             raise ValueError('旁白时间必须是有限数字。')
+        if not 0 <= start < end <= lengths[name] or end - start <= 0.08:
+            raise ValueError('镜头%s的旁白时段超过实际剪辑长度，请调整offset/until。' % name)
+        start, end = offsets[name] + start, offsets[name] + end
         if not previous <= start < end <= data['duration'] or not cue['text'].strip():
             raise ValueError('旁白时间重叠、越界或文字为空。')
+        cue.update(start=start, end=end)
         previous = end
     if not data['cues']:
         raise ValueError('旁白时间轴为空。')
@@ -59,7 +75,20 @@ def choose_voice(requested, voices):
     raise RuntimeError('没有可用的普通话声音。请在系统设置的朗读/语音声音管理中下载中文声音，再运行 --list-voices。')
 
 
-def find_cut(settings, folder, timeline):
+def cut_report(source, folder):
+    path = source.parent / 'edit-report.json'
+    if not path.is_file():
+        raise ValueError('粗剪旁边缺少edit-report.json；请用新版 assemble 生成带原声的粗剪。')
+    report = json.loads(path.read_text(encoding='utf-8'))
+    manifest = json.loads((folder / 'shots.json').read_text(encoding='utf-8'))
+    if (report.get('manifest_sha256') != episode.fingerprint(folder / 'shots.json')
+            or report.get('audio') != 'native_required'
+            or [s['name'] for s in report['shots']] != [s['name'] for s in manifest['shots']]):
+        raise ValueError('粗剪不是当前完整版本或没有保留原声，请重新 assemble。')
+    return report
+
+
+def find_cut(settings, folder):
     expected = [shot['name'] for shot in json.loads((folder / 'shots.json').read_text(encoding='utf-8'))['shots']]
     candidates = sorted(episode.local_dir(settings, folder).glob('edit-*/edit-report.json'),
                         key=lambda p: p.stat().st_mtime, reverse=True)
@@ -67,12 +96,13 @@ def find_cut(settings, folder, timeline):
         try:
             report = json.loads(path.read_text(encoding='utf-8'))
             if ([shot['name'] for shot in report['shots']] == expected
-                    and report['metadata']['streams'][0]['frames'] == timeline['duration'] * 24
+                    and report.get('manifest_sha256') == episode.fingerprint(folder / 'shots.json')
+                    and report.get('audio') == 'native_required'
                     and (path.parent / 'rough-cut.mp4').is_file()):
                 return path.parent / 'rough-cut.mp4'
         except (ValueError, KeyError, TypeError):
             continue
-    raise ValueError('找不到完整的25秒粗剪。七段选好后先运行 bash scripts/pilot.sh assemble；'
+    raise ValueError('找不到当前版本的完整带原声粗剪。六段选好后先运行 bash scripts/pilot.sh assemble；'
                      '已有其他位置的粗剪可用 finish --input "/完整路径/rough-cut.mp4"。')
 
 
@@ -170,31 +200,46 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     (output / 'subtitles.ass').write_text(header + '\n'.join(lines) + '\n', encoding='utf-8')
 
 
-def finish(source, output, timeline, voice, rate):
+def finish(source, output, timeline, voice, rate, narration=True):
     source = source.resolve()
     info = episode.inspect_video(source)
-    if info['streams'][0]['frames'] != 600:
-        raise ValueError('声音方案要求25秒/600帧粗剪；当前为%s秒。请恢复默认剪辑时长，或另行调整声音时间轴。'
-                         % info['format']['duration'])
+    expected = timeline['frames']
+    duration = expected / 24
+    if info['streams'][0]['frames'] != expected:
+        raise ValueError('声音方案要求%d帧粗剪；当前为%s秒。请重新 assemble 并检查时间轴。'
+                         % (expected, info['format']['duration']))
     ffmpeg = episode.ffmpeg_executable()
     output.mkdir(parents=True, exist_ok=False)
     log = output / 'finish.log'
     runner.json_write(output / 'timeline.used.json', timeline)
     print('输入粗剪：' + str(source), flush=True)
-    print('中文声音：' + voice + '；输出：' + str(output), flush=True)
-    speech = narrate(ffmpeg, output, timeline, voice, rate, log)
+    print('中文声音：' + (voice if narration else '关闭旁白，仅听H3原声') + '；输出：' + str(output), flush=True)
+    print('按当前剪辑合成%.2f秒；保留原生音轨。' % duration, flush=True)
+    # Validate the native soundtrack before spending time generating narration.
+    episode.extract_audio(ffmpeg, source, output / 'native.wav', duration)
+    if narration:
+        speech = narrate(ffmpeg, output, timeline, voice, rate, log)
+    else:
+        speech = []
+        write_pcm(output / 'narration.wav', bytes(round(duration * SAMPLE_RATE) * 2))
     write_subtitles(output, timeline)
-    # Reproducible synthetic sound, explicitly a placeholder rather than a real cabin recording.
-    noise = ('anoisesrc=color=brown:amplitude=0.10:r=48000:d=25:seed=42,'
-             'highpass=f=35,lowpass=f=350,volume=0.35,'
-             "volume='if(between(t,22,24),1.8,1)':eval=frame,"
-             'afade=t=in:d=1,afade=t=out:st=24:d=1')
-    run_logged([ffmpeg, '-nostdin', '-v', 'warning', '-n', '-i', str(output / 'narration.wav'),
-                '-f', 'lavfi', '-i', noise, '-filter_complex',
-                '[0:a][1:a]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95:level=0',
-                '-t', '25', '-ac', '1', '-ar', '48000', '-c:a', 'pcm_s16le', str(output / 'mix.wav')], log)
-    if len(read_pcm(output / 'mix.wav')) != 25 * SAMPLE_RATE * 2:
-        raise RuntimeError('混音长度校验失败，查看：' + str(log))
+    # Only a quiet continuous bridge. H3's synchronized native track carries the actual effects.
+    noise = ('anoisesrc=color=brown:amplitude=0.06:r=48000:d=%.8f:seed=42,'
+             'highpass=f=35,lowpass=f=350,volume=0.25,'
+             'afade=t=in:d=0.5,afade=t=out:st=%.8f:d=0.5' % (duration, duration - 0.5))
+    intervals = '+'.join('between(t,%.8f,%.8f)' % (s['start'], s['start'] + s['spoken_seconds']) for s in speech)
+    duck = "volume='if(%s,0.55,1)':eval=frame" % intervals if intervals else 'anull'
+    mix = ('[0:a]%s[native];[1:a]pan=stereo|c0=c0|c1=c0[voice];'
+           '[2:a]aformat=channel_layouts=stereo[bed];'
+           '[native][voice][bed]amix=inputs=3:duration=first:normalize=0,'
+           'alimiter=limit=0.95:level=0' % duck)
+    run_logged([ffmpeg, '-nostdin', '-v', 'warning', '-n', '-i', str(output / 'native.wav'),
+                '-i', str(output / 'narration.wav'), '-f', 'lavfi', '-i', noise,
+                '-filter_complex', mix, '-t', str(duration), '-ac', '2', '-ar', '48000',
+                '-c:a', 'pcm_s16le', str(output / 'mix.wav')], log)
+    with wave.open(str(output / 'mix.wav'), 'rb') as audio:
+        if (audio.getnframes(), audio.getnchannels(), audio.getframerate()) != (round(duration * SAMPLE_RATE), 2, SAMPLE_RATE):
+            raise RuntimeError('混音长度/声道校验失败，查看：' + str(log))
     print('正在烧录字幕并合成声音……', flush=True)
     partial = output / 'sample.incomplete.mp4'
     run_logged([ffmpeg, '-nostdin', '-v', 'info', '-n', '-i', str(source),
@@ -202,12 +247,12 @@ def finish(source, output, timeline, voice, rate):
                 '-vf', 'subtitles=subtitles.ass', '-r', '24', '-fps_mode', 'cfr',
                 '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p',
                 '-video_track_timescale', '24000', '-c:a', 'aac', '-b:a', '192k',
-                '-t', '25', '-movflags', '+faststart', str(partial)], log, cwd=output)
+                '-t', str(duration), '-movflags', '+faststart', str(partial)], log, cwd=output)
     if re.search(r'fontselect: failed to find.*glyph', log.read_text(encoding='utf-8'), re.I):
         raise RuntimeError('字幕字体缺字，未标记成片。检查Mac mini中文字体；日志：' + str(log))
     metadata = episode.inspect_video(partial)
-    if metadata['streams'][0]['frames'] != 600:
-        raise RuntimeError('最终样片不是600帧，未标记成片。查看：' + str(log))
+    if metadata['streams'][0]['frames'] != expected:
+        raise RuntimeError('最终样片帧数与当前剪辑不一致，未标记成片。查看：' + str(log))
     # Decode the encoded audio too: a successful video encode alone is insufficient.
     run_logged([ffmpeg, '-nostdin', '-v', 'error', '-i', str(partial),
                 '-map', '0:a:0', '-f', 'null', '-'], log)
@@ -216,21 +261,23 @@ def finish(source, output, timeline, voice, rate):
     runner.json_write(output / 'finish-report.json', {
         'source': str(source), 'source_sha256': episode.fingerprint(source),
         'voice': voice, 'rate': rate, 'speech': speech, 'metadata': metadata,
-        'ambience': 'synthetic brown-noise cabin placeholder; no external sound recording',
-        'audio': 'Chinese off-screen narration + synthetic ambience; source audio excluded',
+        'ambience': 'native H3 synchronized audio plus quiet synthetic continuity bed',
+        'audio': 'native H3 audio + optional Chinese off-screen narration; narration ducking 0.55',
+        'narration_enabled': narration,
         'output': str(final), 'output_sha256': episode.fingerprint(final)})
-    print('带中文旁白、字幕和底噪的25秒样片：' + str(final), flush=True)
+    print('保留H3原声、带字幕的%.2f秒样片：%s' % (duration, final), flush=True)
     print('排查日志：' + str(log), flush=True)
     return final
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--input', help='指定完整25秒粗剪；默认查找本试片最近一次完整粗剪')
+    parser.add_argument('--input', help='指定新版完整带原声粗剪；旁边须有对应edit-report.json')
     parser.add_argument('--config', help='沿用h3_runner本机配置')
     parser.add_argument('--output', help='输出到一个尚不存在的新目录')
     parser.add_argument('--voice', help='指定 --list-voices 列出的完整普通话声音名称')
-    parser.add_argument('--rate', type=int, default=140, help='macOS say语速，默认140；超长句最多再提速25%%')
+    parser.add_argument('--rate', type=int, default=160, help='macOS say语速，默认160；超长句最多再提速25%%')
+    parser.add_argument('--no-narration', action='store_true', help='只听原生声音，保留说明字幕；不调用say')
     parser.add_argument('--list-voices', action='store_true', help='列出本机普通话声音后退出')
     parser.add_argument('--plan', action='store_true', help='仅查看旁白时间轴，不配音、不合成')
     args = parser.parse_args()
@@ -246,12 +293,14 @@ def main():
         return
     if not 80 <= args.rate <= 300:
         raise ValueError('--rate应在80到300之间。')
-    voice = choose_voice(args.voice, chinese_voices())
+    voice = choose_voice(args.voice, chinese_voices()) if not args.no_narration else None
     settings = runner.load_settings(args.config)
-    source = Path(args.input).expanduser().resolve() if args.input else find_cut(settings, folder, timeline)
+    source = Path(args.input).expanduser().resolve() if args.input else find_cut(settings, folder)
+    report = cut_report(source, folder)
+    timeline = load_timeline(folder, {s['name']: s['actual_frames'] for s in report['shots']})
     output = (Path(args.output).expanduser().resolve() if args.output else
               episode.local_dir(settings, folder) / ('sound-' + datetime.datetime.now().strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:6]))
-    finish(source, output, timeline, voice, args.rate)
+    finish(source, output, timeline, voice, args.rate, narration=not args.no_narration)
 
 
 if __name__ == '__main__':

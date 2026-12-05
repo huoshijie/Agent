@@ -7,6 +7,7 @@ import argparse
 import csv
 import datetime
 import html
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -309,7 +310,7 @@ def main():
     output = values["output_root"]
     output.mkdir(parents=True, exist_ok=True)
     run_dir = Path(tempfile.mkdtemp(prefix="qing-" + datetime.datetime.now().strftime("%Y%m%d-%H%M%S") + "-", dir=str(output)))
-    json_write(run_dir / "plan.json", {"title": profile["title"], "cases": cases, "seed": values["seed"], "image": str(image), "prompt": prompt, "server": client.base, "initial_server_status": status})
+    json_write(run_dir / "plan.json", {"title": profile["title"], "cases": cases, "seed": values["seed"], "image": str(image), "image_sha256": hashlib.sha256(image.read_bytes()).hexdigest(), "prompt": prompt, "server": client.base, "initial_server_status": status})
     (run_dir / "prompt.txt").write_text(prompt, encoding="utf-8")
     print("输出目录：" + str(run_dir), flush=True)
     print("统一1344×768、4步、种子%d；%d段依次生成。" % (values["seed"], len(cases)), flush=True)

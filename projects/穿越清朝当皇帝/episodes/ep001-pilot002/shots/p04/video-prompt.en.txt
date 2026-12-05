@@ -1,0 +1,7 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism. Begin from the exact composition and physical state of <Picture 1>, preserving identities, clothing, blue seats, daylight, cabin layout and existing objects. For the first two seconds the man aligns the already closed black folder with the open backpack. Between two and five seconds he slides it fully inside while the bag rests low on his lap. During the remaining time he settles the bag below tray level and straightens his shoulders, looking briefly toward the front of the cabin. The cup remains in the independent seatback holder throughout. Show a deliberate continuous movement in a medium close-up with slight natural camera drift; the tray is left clear. The image is the opening state; the action must visibly develop rather than hold as a still. Preserve plausible object contact and movement. There is no intelligible speech, narration, singing, on-screen text or subtitles in this generated clip.
+
+overall_soundscape: Audible steady engine rumble, a soft shuffle from the closed folder, fabric scraping as it enters the backpack, then a low bag-on-lap thud. An intermittent plastic rattle in the cabin continues under the movement. Generate synchronized physical and environmental sound throughout; keep the aircraft ambience present even when nobody speaks. No intelligible words in any language.
+
+non_diegetic_music: N/A

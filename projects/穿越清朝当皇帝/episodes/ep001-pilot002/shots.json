@@ -1,0 +1,115 @@
+{
+  "title": "第一集空难前奏：颠簸升级 / pilot002",
+  "revision": "pilot002-native-audio-v1",
+  "audio_mode": "native_required",
+  "shots": [
+    {
+      "name": "p01",
+      "title": "颠簸打断阅读",
+      "width": 1344,
+      "height": 768,
+      "frames": 226,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/p01/first-frame.png",
+      "prompt_file": "shots/p01/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 9
+      },
+      "start_state": "阅读资料，杯子在桌上",
+      "end_state": "压住滑动的纸张，抬头察觉异常",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "p02",
+      "title": "扶稳水杯",
+      "width": 1344,
+      "height": 768,
+      "frames": 209,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/p02/first-frame.png",
+      "prompt_file": "shots/p02/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 8.5
+      },
+      "start_state": "一手压纸，一手靠近杯子",
+      "end_state": "杯子放进独立固定杯托，手回到膝上",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "p03",
+      "title": "邻座察觉异常",
+      "width": 1344,
+      "height": 768,
+      "frames": 226,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/p03/first-frame.png",
+      "prompt_file": "shots/p03/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 9
+      },
+      "start_state": "邻座低头，未看男主",
+      "end_state": "抬头观察前方，神色凝重",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "p04",
+      "title": "收好工作资料",
+      "width": 1344,
+      "height": 768,
+      "frames": 175,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/p04/first-frame.png",
+      "prompt_file": "shots/p04/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 7
+      },
+      "start_state": "文件夹合拢在打开的包上方，杯已入杯托",
+      "end_state": "文件夹完全入包，背包离开桌面",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "p05",
+      "title": "扣好桌板",
+      "width": 1344,
+      "height": 768,
+      "frames": 158,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/p05/first-frame.png",
+      "prompt_file": "shots/p05/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 6.5
+      },
+      "start_state": "桌板清空，杯子在独立杯托",
+      "end_state": "桌板关紧，手移回扶手",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "p06",
+      "title": "更重的一次晃动",
+      "width": 1344,
+      "height": 768,
+      "frames": 226,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/p06/first-frame.png",
+      "prompt_file": "shots/p06/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 9
+      },
+      "start_state": "桌板已扣好，手搭扶手，男主警觉",
+      "end_state": "紧抓扶手，身体压回椅背，望向前方等待",
+      "status": "first_frame_ready_video_not_tested"
+    }
+  ]
+}
