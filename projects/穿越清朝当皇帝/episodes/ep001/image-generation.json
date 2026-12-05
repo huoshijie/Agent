@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-05",
+  "video_resolution": [
+    1344,
+    768
+  ],
+  "note": "原图保留工具原生尺寸，H3运行时通过width/height指定视频输出尺寸；不是本地H3或开源模型生成。",
+  "images": [
+    {
+      "shot": "s001",
+      "image": "shots/s001/first-frame.png",
+      "prompt": "shots/s001/image-prompt.used.txt",
+      "reference": null,
+      "width": 1660,
+      "height": 948,
+      "sha256": "41d25c120907900d02a5a4dc27185ed07efdfe272406510009167c8f73de4c4b",
+      "generator": "built-in image_gen",
+      "review": "assistant visually checked; user review pending"
+    },
+    {
+      "shot": "s002",
+      "image": "shots/s002/first-frame.png",
+      "prompt": "shots/s002/image-prompt.used.txt",
+      "reference": "characters/载湉/一岁.png",
+      "width": 1659,
+      "height": 948,
+      "sha256": "04ec1cf7ee10110d397cc6ba8c20689d47ebc5f1223d0a66b0cde9b519b975dc",
+      "generator": "built-in image_gen",
+      "review": "assistant visually checked; user review pending"
+    },
+    {
+      "shot": "s003",
+      "image": "shots/s003/first-frame.png",
+      "prompt": "shots/s003/image-prompt.used.txt",
+      "reference": "characters/载湉/一岁.png",
+      "width": 1659,
+      "height": 948,
+      "sha256": "45bbe2a0f4ca13bc62c818a2a3259ac2476612fcacd57c42ce1f22ed1edf6e6b",
+      "generator": "built-in image_gen",
+      "review": "assistant visually checked; user review pending"
+    },
+    {
+      "shot": "s004",
+      "image": "shots/s004/first-frame.png",
+      "prompt": "shots/s004/image-prompt.used.txt",
+      "reference": null,
+      "width": 1659,
+      "height": 948,
+      "sha256": "36e7439c52b54fc3dcc31a105a0d553bbd4be201a1226388e12f2a335049e474",
+      "generator": "built-in image_gen",
+      "review": "assistant visually checked; user review pending"
+    },
+    {
+      "shot": "s005",
+      "image": "shots/s005/first-frame.png",
+      "prompt": "shots/s005/image-prompt.used.txt",
+      "reference": "characters/载湉/一岁.png",
+      "width": 1659,
+      "height": 948,
+      "sha256": "239c650fdc4012c675ce32949d2f5d43b668bf47f5701a59c0d908eb67e84ea3",
+      "generator": "built-in image_gen",
+      "review": "assistant visually checked; user review pending"
+    },
+    {
+      "shot": "s006",
+      "image": "shots/s006/first-frame.png",
+      "prompt": "shots/s006/image-prompt.used.txt",
+      "reference": "characters/载湉/一岁.png",
+      "width": 1659,
+      "height": 948,
+      "sha256": "40341142d54cd664d65d8407fd81a842c9d66ef0606ae9b9cb39de83c2f1f4b3",
+      "generator": "built-in image_gen",
+      "review": "assistant visually checked; user review pending"
+    },
+    {
+      "shot": "s007",
+      "image": "shots/s007/first-frame.png",
+      "prompt": "shots/s007/image-prompt.used.txt",
+      "reference": null,
+      "width": 1659,
+      "height": 948,
+      "sha256": "5a8222ed62cee1ccc197d27d3d7115a29d5a644c4382449c89930e5f68712bc6",
+      "generator": "built-in image_gen",
+      "review": "assistant visually checked; user review pending"
+    },
+    {
+      "shot": "s008",
+      "image": "shots/s008/first-frame.png",
+      "prompt": "shots/s008/image-prompt.used.txt",
+      "reference": null,
+      "width": 1659,
+      "height": 948,
+      "sha256": "755f07d3f935b5a9236ab63fddf096220e2433d7607bbd0e74adbecd18f80809",
+      "generator": "built-in image_gen",
+      "review": "assistant visually checked; user review pending"
+    },
+    {
+      "shot": "s009",
+      "image": "shots/s009/first-frame.png",
+      "prompt": "shots/s009/image-prompt.used.txt",
+      "reference": "characters/载湉/一岁.png",
+      "width": 1659,
+      "height": 948,
+      "sha256": "1380e6cc043502c73e80a56a2f9af0db834b81d1b12e1d122fbce3838cf77344",
+      "generator": "built-in image_gen",
+      "review": "assistant visually checked; user review pending"
+    },
+    {
+      "shot": "s010",
+      "image": "shots/s010/first-frame.png",
+      "prompt": "shots/s010/image-prompt.used.txt",
+      "reference": "characters/载湉/一岁.png",
+      "width": 1659,
+      "height": 948,
+      "sha256": "eb25d034050091e5c8e45c920c3f79b5a3430bdda7e6e248b6b4cfb8d0bca5e8",
+      "generator": "built-in image_gen",
+      "review": "assistant visually checked; user review pending"
+    }
+  ]
+}
