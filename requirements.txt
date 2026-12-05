@@ -1,0 +1,2 @@
+# Bundled FFmpeg for video assembly; supports Python 3.9+ and Apple Silicon.
+imageio-ffmpeg==0.6.0

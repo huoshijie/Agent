@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+config.local.json
+.env
+.env.*
+*.mp4
+*.mov
+*.incomplete
+outputs/
+models/
+target/
+*.safetensors
+
+.venv/
+venv/

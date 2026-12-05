@@ -1,6 +1,44 @@
 # H3 Novel Video
 
-在自己的Apple Silicon Mac上，用本地mmh3服务制作《穿越清朝当皇帝》视频素材。统一 **1344×768、24 FPS、FastH3四步**。无需Python第三方依赖。
+在自己的Apple Silicon Mac上，用本地mmh3服务制作《穿越清朝当皇帝》视频素材。统一 **1344×768、24 FPS、FastH3四步**。视频生成仅使用Python标准库；视频拼接依赖通过requirements.txt统一安装。
+
+## 长期按集制作（新）
+
+系列目录：`projects/穿越清朝当皇帝/`，第一集在 `episodes/ep001/`。10个镜头约75秒，首帧均待制作，现有四岁男童图只作为后续年龄参考。根目录旧的时长测试仍可运行。
+
+每次先完成一个镜头：写/确认提示词 → 放入首帧 → 生成 → 看视频 → 选定版本 → 提交文本和首帧。Git提交不会触发生成，也不上传MP4。避免多台机器同时改同一镜头；开始前git pull，完成后git add明确的文件再commit/push。
+
+```bash
+# 1. 查看全集计划，无需模型和FFmpeg
+python3 episode.py plan
+# 2. 先将首帧放入本集shots/s001/first-frame.png，再只生成s001
+python3 episode.py generate s001
+# 3. 看完视频后，把选中的真实文件路径填入下方（示例路径不可原样执行）
+python3 episode.py select s001 "/实际输出目录/选中的视频.mp4"
+# 4. 只拼接已做好的前两个镜头，检查衔接（须先分别select）
+python3 episode.py assemble --shots s001 s002
+# 5. 全部10个镜头选好后拼整集，缺少选片会直接提示
+python3 episode.py assemble
+```
+
+`generate`输出仍在原有`~/Documents/qinchaohuangdi/video/qing-…/`，服务继续复用，原有status/stop命令保持有效。`select`把文件路径和SHA256记录到本机输出目录的`穿越清朝当皇帝/ep001/selected.local.json`；视频被替换时须重新选片。选片记录不随Git传到另一台电脑。
+
+首次使用建议在项目目录创建Python虚拟环境（Python 3.9或以上），统一安装依赖：
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+```
+
+以后每次重新打开终端，进入项目目录后执行 `source .venv/bin/activate`。再使用原有python3和bash命令即可。
+`requirements.txt`固定了已验证的`imageio-ffmpeg==0.6.0`，兼容Mac自带的Python 3.9及Apple Silicon。它的平台wheel包含FFmpeg程序，代码会自动定位；不用Homebrew，不用单独安装ffprobe，也不必设置PATH。该依赖只在拼接时加载，H3模型及mmh3仍使用原来部署。参考：[依赖包及支持平台](https://pypi.org/project/imageio-ffmpeg/0.6.0/)。
+拼接完成后通过包内FFmpeg读取首帧、校验尺寸/帧率并解码统计实际帧数和时长。程序不会伪造ffprobe命令。
+
+拼接会统一各段到1344×768、24FPS、H.264，保留原素材，按顺序直切。它会重新编码画面，**输出无声粗剪，不保留生成音频，尚无旁白、音乐和字幕**。后续再用剪映/DaVinci Resolve添加声音及字幕，或继续扩展脚本。
+每次剪辑输出到本机输出目录的`穿越清朝当皇帝/ep001/edit-…/rough-cut.mp4`，同时保存来源记录，不覆盖之前版本。实际片长按选中视频的实际长度决定。
+
+新增一集：复制ep001结构，更新分镜与shots.json，命令使用`python3 episode.py --episode "projects/穿越清朝当皇帝/episodes/ep002" plan`。镜头ID统一s001等；图片/提示词路径相对于该集目录。运行参数以shots.json为准，人物和剧情设定写在series.md。
 
 ## 现在直接运行
 

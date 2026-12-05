@@ -1,0 +1,110 @@
+import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import episode
+
+
+class EpisodeTests(unittest.TestCase):
+    def settings(self, directory):
+        return {'output_root': Path(directory)}
+
+    def test_manifest_has_ten_valid_shots_and_rejects_path_escape(self):
+        folder, manifest = episode.load_episode(episode.DEFAULT_EPISODE)
+        self.assertEqual(len(manifest['shots']), 10)
+        self.assertAlmostEqual(sum(s['frames'] for s in manifest['shots']) / 24, 75.0416667)
+        with self.assertRaises(ValueError):
+            episode.inside(folder, '../../outside.png')
+
+    def test_generation_without_first_frame_stops_before_inference(self):
+        folder, manifest = episode.load_episode(episode.DEFAULT_EPISODE)
+        with patch('episode.subprocess.run') as run:
+            with self.assertRaisesRegex(ValueError, '首帧尚未制作'):
+                episode.generate({}, folder, manifest, 's001')
+            run.assert_not_called()
+
+    def test_selection_preserves_manifest_order_and_detects_modified_files(self):
+        folder, manifest = episode.load_episode(episode.DEFAULT_EPISODE)
+        with tempfile.TemporaryDirectory() as temporary, contextlib.redirect_stdout(io.StringIO()):
+            settings = self.settings(temporary)
+            video = Path(temporary) / '有 空格.mp4'
+            video.write_bytes(b'placeholder; not an actual encoded video')
+            for name in ('s002', 's001'):
+                episode.select_take(settings, folder, name, video)
+            with self.assertRaisesRegex(ValueError, '未选片：s003'):
+                episode.selected_inputs(settings, folder, manifest)
+            inputs = episode.selected_inputs(settings, folder, manifest, ['s001', 's002'])
+            self.assertEqual([s['name'] for s, _ in inputs], ['s001', 's002'])
+            video.write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, '内容已改变'):
+                episode.selected_inputs(settings, folder, manifest, ['s001'])
+
+    def test_video_validation_uses_bundled_ffmpeg_without_ffprobe(self):
+        from unittest.mock import Mock
+        package = Mock()
+        def decoded():
+            yield {'size': (1344, 768), 'fps': 24}
+            yield b'first decoded frame'
+        package.read_frames.side_effect = lambda path: decoded()
+        package.count_frames_and_secs.return_value = (48, 2.0)
+        with patch('episode.ffmpeg_package', return_value=package):
+            metadata = episode.inspect_video(Path('test.mp4'))
+        self.assertEqual(metadata['format']['duration'], 2.0)
+        self.assertEqual(metadata['streams'][0]['frames'], 48)
+        package.count_frames_and_secs.assert_called_once_with('test.mp4')
+
+    def test_video_validation_rejects_wrong_size_rate_and_empty_video(self):
+        from unittest.mock import Mock
+        for size, fps in (((640, 360), 24), ((1344, 768), 30)):
+            with self.subTest(size=size, fps=fps):
+                package = Mock()
+                def decoded():
+                    yield {'size': size, 'fps': fps}
+                    yield b'frame'
+                package.read_frames.side_effect = lambda path: decoded()
+                with patch('episode.ffmpeg_package', return_value=package):
+                    with self.assertRaises(RuntimeError):
+                        episode.inspect_video(Path('test.mp4'))
+                package.count_frames_and_secs.assert_not_called()
+        package = Mock()
+        package.read_frames.return_value = iter([{'size': (1344, 768), 'fps': 24}])
+        # Use a generator to model the real library's closeable iterator.
+        def empty():
+            yield {'size': (1344, 768), 'fps': 24}
+        package.read_frames.side_effect = lambda path: empty()
+        with patch('episode.ffmpeg_package', return_value=package):
+            with self.assertRaises(StopIteration):
+                episode.inspect_video(Path('empty.mp4'))
+
+    def test_assembly_normalizes_and_uses_explicit_order(self):
+        folder, manifest = episode.load_episode(episode.DEFAULT_EPISODE)
+        commands = []
+        def fake_run(command, **kwargs):
+            commands.append(command)
+            Path(command[-1]).write_bytes(b'mocked output; not a real MP4')
+        metadata = {'streams': [{'width': 1344, 'height': 768, 'avg_frame_rate': '24/1'}],
+                    'format': {'duration': '12.0'}}
+        with tempfile.TemporaryDirectory() as temporary, contextlib.redirect_stdout(io.StringIO()):
+            settings = self.settings(temporary)
+            video = Path(temporary) / "selected 'take.mp4"
+            video.write_bytes(b'mock input')
+            for name in ('s001', 's002'):
+                episode.select_take(settings, folder, name, video)
+            with patch('episode.ffmpeg_executable', return_value='/mock/bin/ffmpeg'), \
+                 patch('episode.subprocess.run', side_effect=fake_run), \
+                 patch('episode.inspect_video', return_value=metadata):
+                episode.assemble(settings, folder, manifest, ['s002', 's001'])
+            report = next(Path(temporary).rglob('edit-report.json'))
+            self.assertEqual([s['name'] for s in json.loads(report.read_text())['shots']], ['s002', 's001'])
+            self.assertTrue((report.parent / 'rough-cut.mp4').is_file())
+            self.assertEqual(len(commands), 3)
+            self.assertTrue(all('-an' in cmd and '-nostdin' in cmd for cmd in commands))
+            self.assertIn('libx264', commands[0])
+
+
+if __name__ == '__main__':
+    unittest.main()
