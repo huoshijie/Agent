@@ -22,9 +22,9 @@ class EpisodeTests(unittest.TestCase):
 
     def test_generation_without_first_frame_stops_before_inference(self):
         folder, manifest = episode.load_episode(episode.DEFAULT_EPISODE)
-        with patch('episode.subprocess.run') as run:
+        with tempfile.TemporaryDirectory() as empty, patch('episode.subprocess.run') as run:
             with self.assertRaisesRegex(ValueError, '首帧尚未制作'):
-                episode.generate({}, folder, manifest, 's001')
+                episode.generate({}, Path(empty), manifest, 's001')
             run.assert_not_called()
 
     def test_selection_preserves_manifest_order_and_detects_modified_files(self):
@@ -86,7 +86,7 @@ class EpisodeTests(unittest.TestCase):
         def fake_run(command, **kwargs):
             commands.append(command)
             Path(command[-1]).write_bytes(b'mocked output; not a real MP4')
-        metadata = {'streams': [{'width': 1344, 'height': 768, 'avg_frame_rate': '24/1'}],
+        metadata = {'streams': [{'width': 1344, 'height': 768, 'avg_frame_rate': '24/1', 'frames': 288}],
                     'format': {'duration': '12.0'}}
         with tempfile.TemporaryDirectory() as temporary, contextlib.redirect_stdout(io.StringIO()):
             settings = self.settings(temporary)
@@ -96,7 +96,7 @@ class EpisodeTests(unittest.TestCase):
                 episode.select_take(settings, folder, name, video)
             with patch('episode.ffmpeg_executable', return_value='/mock/bin/ffmpeg'), \
                  patch('episode.subprocess.run', side_effect=fake_run), \
-                 patch('episode.inspect_video', return_value=metadata):
+                 patch('episode.inspect_video', side_effect=[metadata, metadata, {'streams': [{'frames': 576}], 'format': {'duration': 24.0}}]):
                 episode.assemble(settings, folder, manifest, ['s002', 's001'])
             report = next(Path(temporary).rglob('edit-report.json'))
             self.assertEqual([s['name'] for s in json.loads(report.read_text())['shots']], ['s002', 's001'])
@@ -104,6 +104,40 @@ class EpisodeTests(unittest.TestCase):
             self.assertEqual(len(commands), 3)
             self.assertTrue(all('-an' in cmd and '-nostdin' in cmd for cmd in commands))
             self.assertIn('libx264', commands[0])
+
+
+    def test_pilot_has_separate_manifest_and_25_second_edit(self):
+        _, manifest = episode.load_episode('projects/穿越清朝当皇帝/episodes/ep001-pilot001')
+        self.assertEqual([s['name'] for s in manifest['shots']], ['p01', 'p02', 'p03', 'p04', 'p05a', 'p05b', 'p06'])
+        self.assertEqual(sum(episode.edit_settings(s)['frames'] for s in manifest['shots']), 600)
+
+    def test_rejects_bad_trim_and_selection_preserves_default_duration(self):
+        for edit in ({'start': -1}, {'start': float('nan')}, {'duration': 0}, {'duration': float('inf')}, {'duration': 0.001}):
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                episode.edit_settings({'edit': edit})
+        folder, manifest = episode.load_episode('projects/穿越清朝当皇帝/episodes/ep001-pilot001')
+        with tempfile.TemporaryDirectory() as temporary, contextlib.redirect_stdout(io.StringIO()):
+            video = Path(temporary) / 'take.mp4'
+            video.write_bytes(b'mock')
+            settings = self.settings(temporary)
+            episode.select_take(settings, folder, 'p01', video, edit={'start': 0.125})
+            inputs = episode.selected_inputs(settings, folder, manifest, ['p01'])
+            edit = episode.edit_settings(inputs[0][0])
+            self.assertEqual(edit['start_frame'], 3)
+            self.assertEqual(edit['frames'], 120)
+
+    def test_short_take_does_not_become_a_successful_edit(self):
+        folder, manifest = episode.load_episode('projects/穿越清朝当皇帝/episodes/ep001-pilot001')
+        with tempfile.TemporaryDirectory() as temporary, contextlib.redirect_stdout(io.StringIO()):
+            video = Path(temporary) / 'short.mp4'; video.write_bytes(b'mock')
+            settings = self.settings(temporary)
+            episode.select_take(settings, folder, 'p01', video)
+            def fake_run(command, **kwargs):
+                Path(command[-1]).write_bytes(b'mocked video')
+            with patch('episode.ffmpeg_executable', return_value='/mock/ffmpeg'), patch('episode.subprocess.run', side_effect=fake_run), patch('episode.inspect_video', return_value={'streams': [{'frames': 24}]}):
+                with self.assertRaisesRegex(RuntimeError, '素材不足'):
+                    episode.assemble(settings, folder, manifest, ['p01'])
+            self.assertEqual(list(Path(temporary).rglob('rough-cut.mp4')), [])
 
 
 if __name__ == '__main__':

@@ -2,6 +2,19 @@
 
 在自己的Apple Silicon Mac上，用本地mmh3服务制作《穿越清朝当皇帝》视频素材。统一 **1344×768、24 FPS、FastH3四步**。视频生成仅使用Python标准库；视频拼接依赖通过requirements.txt统一安装。
 
+## 当前制作入口：25秒机舱试片
+
+完整路径与故障定位见 [目录与排查](目录与排查.md)。新版试片位于 `projects/穿越清朝当皇帝/episodes/ep001-pilot001/`，7段素材计划剪成25秒，角色使用用户照片衍生的自然美颜参考。旧的75秒方案保持独立。
+
+```bash
+# 以下在Mac mini上的实际目录运行；同步代码及图片后使用
+cd /Users/apple/Documents/qinchaohuangdi/Agent
+bash scripts/pilot.sh plan
+bash scripts/pilot.sh generate p01
+```
+
+详见 [试片运行说明](projects/穿越清朝当皇帝/episodes/ep001-pilot001/README.md)。每镜头看完后用 `select` 指定视频，可通过 `--start` / `--duration` 选择实际使用范围，再 `assemble` 输出无声粗剪。首帧就绪不代表视频已生成或连续性已验证。
+
 ## 长期按集制作（新）
 
 系列目录：`projects/穿越清朝当皇帝/`，第一集在 `episodes/ep001/`。10个镜头约75秒，首帧已全部生成并放入对应镜头目录，待用户审核；四岁男童图只作为后续年龄参考。根目录旧的时长测试仍可运行。

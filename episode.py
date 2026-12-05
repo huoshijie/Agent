@@ -4,6 +4,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -33,6 +34,9 @@ def load_episode(value):
     for shot in manifest['shots']:
         for key in ('image', 'prompt_file'):
             inside(folder, shot[key])
+        edit = edit_settings(shot)
+        if edit['end_frame'] is not None and edit['end_frame'] > shot['frames']:
+            raise ValueError('镜头剪辑范围超过计划生成帧数：' + shot['name'])
     return folder, manifest
 
 
@@ -60,13 +64,35 @@ def fingerprint(path):
     return digest.hexdigest()
 
 
-def select_take(settings, folder, name, video):
+def edit_settings(shot, record=None):
+    values = dict(shot.get('edit', {}))
+    values.update((record or {}).get('edit', {}))
+    start, duration = values.get('start', 0), values.get('duration')
+    if type(start) not in (int, float) or not math.isfinite(start) or start < 0:
+        raise ValueError('剪辑起点须为非负秒数。')
+    if duration is not None and (type(duration) not in (int, float) or not math.isfinite(duration) or duration <= 0):
+        raise ValueError('剪辑时长须为正秒数。')
+    # Align to the output timeline; round to nearest 24FPS frame.
+    start_frame = int(math.floor(start * 24 + 0.5))
+    count = None if duration is None else int(math.floor(duration * 24 + 0.5))
+    if duration is not None and count < 1:
+        raise ValueError('剪辑时长不足一帧。')
+    return {'start': start_frame / 24, 'duration': None if count is None else count / 24,
+            'start_frame': start_frame, 'frames': count,
+            'end_frame': None if count is None else start_frame + count}
+
+
+def select_take(settings, folder, name, video, edit=None):
     video = Path(video).expanduser().resolve()
     if not video.is_file() or video.suffix.lower() != '.mp4' or not video.stat().st_size:
         raise ValueError('请指定存在且非空的MP4文件。')
     path = selection_path(settings, folder)
     selected = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
-    selected[name] = {'file': str(video), 'sha256': fingerprint(video)}
+    record = {'file': str(video), 'sha256': fingerprint(video)}
+    if edit:
+        edit_settings({'edit': edit})
+        record['edit'] = edit
+    selected[name] = record
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix('.tmp')
     runner.json_write(temporary, selected)
@@ -87,7 +113,9 @@ def selected_inputs(settings, folder, manifest, only=None):
         video = Path(record['file'])
         if not video.is_file() or fingerprint(video) != record['sha256']:
             raise ValueError('选片丢失或内容已改变，请重新select：' + shot['name'])
-        inputs.append((shot, video))
+        effective = dict(shot)
+        effective['edit'] = {k: v for k, v in edit_settings(shot, record).items() if k in ('start', 'duration')}
+        inputs.append((effective, video))
     return inputs
 
 
@@ -123,7 +151,7 @@ def inspect_video(path):
         raise RuntimeError('拼接结果没有有效视频帧或时长。')
     return {'streams': [{'codec_type': 'video', 'width': 1344, 'height': 768,
                          'avg_frame_rate': '24/1', 'frames': count}],
-            'format': {'duration': seconds}, 'verified_by': 'imageio-ffmpeg'}
+            'format': {'duration': count / fps, 'decoder_seconds': seconds}, 'verified_by': 'imageio-ffmpeg'}
 
 
 def assemble(settings, folder, manifest, only=None):
@@ -133,14 +161,29 @@ def assemble(settings, folder, manifest, only=None):
     output.mkdir(parents=True)
     # Normalize each selected clip first: mixed codecs, frame rates and absent audio are safe.
     # All intermediate file names are generated here, avoiding concat quoting of user paths.
+    segments = []
     with tempfile.TemporaryDirectory(prefix='h3-edit-') as temporary:
         temp = Path(temporary)
         for i, (shot, video) in enumerate(inputs):
+            edit = edit_settings(shot)
+            trim = 'trim=start_frame=%d' % edit['start_frame']
+            if edit['end_frame'] is not None:
+                trim += ':end_frame=%d' % edit['end_frame']
+            filters = ('fps=24,scale=1344:768:force_original_aspect_ratio=decrease,'
+                       'pad=1344:768:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,'
+                       + trim + ',setpts=PTS-STARTPTS')
+            clip = temp / ('clip%03d.mp4' % i)
             subprocess.run([ffmpeg, '-nostdin', '-v', 'error', '-n', '-i', str(video),
-                            '-map', '0:v:0', '-an', '-vf',
-                            'scale=1344:768:force_original_aspect_ratio=decrease,pad=1344:768:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,format=yuv420p',
+                            '-map', '0:v:0', '-an', '-vf', filters, '-r', '24', '-fps_mode', 'cfr',
                             '-c:v', 'libx264', '-preset', 'fast', '-crf', '18',
-                            '-video_track_timescale', '24000', str(temp / ('clip%03d.mp4' % i))], check=True)
+                            '-video_track_timescale', '24000', str(clip)], check=True)
+            info = inspect_video(clip)
+            actual = info['streams'][0]['frames']
+            if edit['frames'] is not None and actual != edit['frames']:
+                raise RuntimeError('%s素材不足：要截取%d帧，实际得到%d帧。请重新选片或调整起点/时长。'
+                                   % (shot['name'], edit['frames'], actual))
+            segments.append({'name': shot['name'], 'file': str(video), 'sha256': fingerprint(video),
+                             'edit': edit, 'actual_frames': actual})
         listing = temp / 'concat.txt'
         listing.write_text(''.join("file 'clip%03d.mp4'\n" % i for i in range(len(inputs))), encoding='utf-8')
         incomplete = output / 'rough-cut.incomplete.mp4'
@@ -148,10 +191,12 @@ def assemble(settings, folder, manifest, only=None):
                         '-i', str(listing), '-map', '0:v:0', '-an', '-c:v', 'copy',
                         '-movflags', '+faststart', str(incomplete)], check=True)
         metadata = inspect_video(incomplete)
+        if metadata['streams'][0]['frames'] != sum(item['actual_frames'] for item in segments):
+            raise RuntimeError('拼接结果帧数与各段之和不一致，未标记为成片。')
         incomplete.replace(output / 'rough-cut.mp4')
     runner.json_write(output / 'edit-report.json', {
         'title': manifest['title'], 'audio': 'none; silent rough cut',
-        'shots': [{'name': s['name'], 'file': str(v), 'sha256': fingerprint(v)} for s, v in inputs],
+        'shots': segments,
         'metadata': metadata})
     print('无声粗剪已保存：' + str(output / 'rough-cut.mp4'))
     print('实际时长：%s秒。尚未添加旁白、音效和字幕。' % metadata['format']['duration'])
@@ -189,6 +234,8 @@ def main():
     select = commands.add_parser('select', help='选定一个镜头的视频版本，不生成')
     select.add_argument('shot')
     select.add_argument('video')
+    select.add_argument('--start', type=float, help='覆盖本镜头的剪辑起点，秒')
+    select.add_argument('--duration', type=float, help='覆盖本镜头的使用时长，秒')
     edit = commands.add_parser('assemble', help='把已选片按剧本顺序拼接为无声粗剪')
     edit.add_argument('--shots', nargs='+', help='只预览指定镜头，按所给顺序；不填则要求全集选片齐全')
     args = parser.parse_args()
@@ -198,14 +245,21 @@ def main():
         print(manifest['title'])
         for shot in manifest['shots']:
             image = inside(folder, shot['image'])
-            print('%s %s | %.2f秒 | %s' % (shot['name'], shot['title'], shot['frames']/24,
+            edit = edit_settings(shot)
+            label = '生成%.2f秒' % (shot['frames']/24)
+            if edit['duration'] is not None:
+                label += ' → 从%.2f秒截取%.2f秒' % (edit['start'], edit['duration'])
+            print('%s %s | %s | %s' % (shot['name'], shot['title'], label,
                                            '首帧已放入，请人工审核' if image.is_file() else '待制作首帧'))
-        print('全片预计 %.2f秒；1344×768，24FPS，4步。' % (sum(s['frames'] for s in manifest['shots'])/24))
+        print('生成素材合计 %.2f秒；1344×768，24FPS，4步。' % (sum(s['frames'] for s in manifest['shots'])/24))
+        if all(edit_settings(s)['duration'] is not None for s in manifest['shots']):
+            print('默认剪辑合计 %.2f秒；实际选片可覆盖剪辑起点和时长。' % sum(edit_settings(s)['duration'] for s in manifest['shots']))
     elif args.command == 'generate':
         return generate(settings, folder, manifest, args.shot)
     elif args.command == 'select':
         find_shot(manifest, args.shot)
-        select_take(settings, folder, args.shot, args.video)
+        edit = {key: getattr(args, key) for key in ('start', 'duration') if getattr(args, key) is not None}
+        select_take(settings, folder, args.shot, args.video, edit=edit)
     elif args.command == 'assemble':
         if args.shots and len(set(args.shots)) != len(args.shots):
             raise ValueError('预览镜头不能重复。')
