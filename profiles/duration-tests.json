@@ -1,0 +1,9 @@
+{
+  "title": "穿越清朝当皇帝：1344×768时长测试",
+  "cases": [
+    {"name": "T01_5s", "width": 1344, "height": 768, "frames": 124, "steps": 4, "note": "约5.17秒；本批次第一段，可能包含加载"},
+    {"name": "T02_8s", "width": 1344, "height": 768, "frames": 192, "steps": 4, "note": "8秒"},
+    {"name": "T03_10s", "width": 1344, "height": 768, "frames": 243, "steps": 4, "note": "约10.13秒"},
+    {"name": "T04_14s", "width": 1344, "height": 768, "frames": 345, "steps": 4, "note": "约14.38秒；长片段测试，32GB内存下可能失败或很慢"}
+  ]
+}

@@ -1,0 +1,95 @@
+# H3 Novel Video
+
+在自己的Apple Silicon Mac上，用本地mmh3服务制作《穿越清朝当皇帝》视频素材。统一 **1344×768、24 FPS、FastH3四步**。无需Python第三方依赖。
+
+## 现在直接运行
+
+先把本仓库放到Mac mini上，终端进入仓库目录。已有的mmh3项目应位于 `~/Documents/git/mmh3`，已完成编译和模型下载。仓库自带男童首帧，无需再次复制之前的绝对路径图片。
+
+先预览：
+
+```bash
+bash scripts/test-durations.sh --plan
+```
+
+开始时长测试：
+
+```bash
+bash scripts/test-durations.sh
+```
+
+| 测试 | 分辨率 | 帧数 | 预计时长 | 步数 |
+| --- | --- | --- | --- | --- |
+| T01 | 1344×768 | 124 | 5.17秒 | 4 |
+| T02 | 1344×768 | 192 | 8秒 | 4 |
+| T03 | 1344×768 | 243 | 10.13秒 | 4 |
+| T04 | 1344×768 | 345 | 14.38秒 | 4 |
+
+帧数符合mmh3的17n+5规则；H3官方单段约15秒范围并不保证32GB Mac能够完成最长片段。按由短到长依次生成；服务报告某段失败会记录原因并继续，连接丢失或服务崩溃时会停止后续提交。
+
+## 查看结果
+
+默认输出到 `~/Documents/qinchaohuangdi/video/qing-日期时间-随机后缀/`：
+
+- `compare.html`：用Safari打开，播放对比各段视频。
+- `summary.csv`：用Numbers打开，查看参数、服务耗时、端到端耗时及失败原因。
+- `*.mp4`：生成的视频，名称标出尺寸、帧数和步数。
+- `plan.json`、`*.request.json`、`*.events.jsonl`：本批次参数及任务日志。
+
+预计时长按帧数÷24计算；实际时长、帧率、尺寸以视频文件为准，可在QuickTime中按Command+I查看。首段可能包含加载；内存不足导致后续重新加载时，也会影响耗时，不要把服务耗时等同于纯采样速度。
+
+## 只生成开篇镜头S004
+
+```bash
+bash scripts/generate-shot004.sh
+```
+
+使用已有男童首帧，生成约5.17秒的“低头看手、缓慢抬头望向庭院”。分镜和旁白草稿见 [开篇试片](storyboards/episode001.md)。其余镜头的首帧还未制作，不能视为整集已完成。
+
+## 本机配置
+
+`config.example.json` 的默认项目路径与你目前的Mac mini目录对应。需要修改时：
+
+```bash
+cp config.example.json config.local.json
+```
+
+编辑 `config.local.json`。它被Git忽略，后续拉取更新不会覆盖。配置里的相对路径从本仓库根目录计算；`~`代表运行脚本的用户主目录。
+
+想使用中文提示词时，把本机配置的 `prompt_file` 改为 `prompts/shot004.zh.txt`。默认沿用之前测试的英文版本，保持时长对比只有帧数变化。环境变量 `MMH3_DIR`、`IMAGE_PATH`、`OUTPUT_ROOT`、`MMH3_PORT` 也可覆盖对应路径或端口。
+
+## 常驻服务
+
+第一次运行会自动启动本机 `127.0.0.1:8833` 服务，后续批次复用；如已有旧脚本启动的服务，也可复用，但须确认它使用相同模型目录。32GB不能保证全部模型组件同时常驻，mmh3仍可能按需释放和重新加载。
+
+```bash
+bash scripts/status.sh
+bash scripts/stop-server.sh
+```
+
+本脚本启动的服务会防止自动闲置睡眠，批次结束后仍保持运行。**不用时执行stop-server释放内存并恢复闲置睡眠**；停止服务也会中断当前生成。Control+C只停止客户端后续提交，已经提交的任务可能继续运行。
+
+服务日志和原始任务在输出目录的 `.mmh3-server-8833/` 中。下载到批次目录的MP4是另一个副本，因此会占用额外空间。若旧服务没有本脚本可识别的进程记录，应回到原来启动服务的位置停止它。
+
+## 代码共享
+
+模型权重、编译产物、小说全文和生成视频不进入Git。mmh3作为外部依赖单独安装，不复制到本仓库。自带首帧为本项目生成的虚构角色参考图，并非真实历史人物肖像。
+
+在另一台机器上通过Git克隆仓库，进入项目目录使用上述脚本。后续更新用 `git pull`，本机的 `config.local.json` 保留。尚未完成远端创建时，也可以使用ZIP传到Mac mini。
+
+## 验证
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+客户端有参数校验、模拟API任务失败及断连测试。实际模型推理只能在部署好的Mac mini上验证；此仓库不会把模拟测试当作视频生成成功。
+
+## 参考
+
+- [mmh3](https://github.com/mmh3-org/mmh3)
+- [服务API和模型缓存](https://github.com/mmh3-org/mmh3/blob/master/docs/server.md)
+- [帧数与分辨率参数](https://github.com/mmh3-org/mmh3/blob/master/docs/usage.md)
+- [FastH3四步配置](https://github.com/mmh3-org/mmh3/blob/master/docs/fasth3.md)
+
+本仓库代码采用MIT许可；外部模型、小说和相关素材按各自许可使用。

@@ -1,0 +1,6 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] 写实古装电影风格，一个连续镜头。保持首帧男童的面容、四岁年龄、深色帽子、藏蓝色清代冬袍和王府雪景一致。男童起初低头看着自己的双手，随后缓慢抬头，望向庭院，神情沉静若有所思。身体保持原地站立，双手自然放松。镜头轻轻向他的面部推进，背景雪花稀疏飘落，衣摆随微风轻微摆动。动作细微自然，保持同一个场景，不切镜头，不出现字幕和画面文字。
+
+overall_soundscape: 轻微冬风和衣料摩擦声。没有对白和旁白。
+non_diegetic_music: 无背景音乐。

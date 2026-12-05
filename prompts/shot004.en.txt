@@ -1,0 +1,6 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] A single continuous realistic cinematic shot. Preserve the four-year-old boy's face, age, dark hat, navy Qing winter robe and snowy courtyard from the first frame. Starting from looking down at his hands, the boy slowly raises his head and looks toward the courtyard with a quiet, thoughtful expression. He stays standing in the same place. His hands remain relaxed. The camera gently pushes toward his face. Sparse snow falls softly in the background. His clothing moves slightly in the breeze. Natural subtle motion, no scene cuts, no subtitles or on-screen text.
+
+overall_soundscape: Quiet winter wind and subtle fabric rustling. No dialogue or narration.
+non_diegetic_music: None.

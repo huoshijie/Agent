@@ -1,0 +1,8 @@
+{
+  "mmh3_dir": "~/Documents/git/mmh3",
+  "image": "assets/boy-first-frame.png",
+  "output_root": "~/Documents/qinchaohuangdi/video",
+  "prompt_file": "prompts/shot004.en.txt",
+  "port": 8833,
+  "seed": 42
+}
