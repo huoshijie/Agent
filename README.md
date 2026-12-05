@@ -15,6 +15,15 @@ bash scripts/pilot.sh generate p01
 
 详见 [试片运行说明](projects/穿越清朝当皇帝/episodes/ep001-pilot001/README.md)。每镜头看完后用 `select` 指定视频，可通过 `--start` / `--duration` 选择实际使用范围，再 `assemble` 输出无声粗剪。首帧就绪不代表视频已生成或连续性已验证。
 
+已有完整25秒粗剪后，新增本地中文旁白、字幕和合成机舱底噪入口：
+
+```bash
+# 在已经安装requirements.txt的Python环境中运行
+bash scripts/pilot.sh finish
+```
+
+默认查找本试片最近一次完整25秒粗剪，也可用`finish --input "/完整路径/rough-cut.mp4"`指定。成片路径在终端打印，文件名为`sample.mp4`，旁白是画外音。使用macOS自带say，不增加Python依赖；缺中文声音时先在系统设置下载。具体时间轴、选声音方法、输出与日志见试片README。这是A07剧情片段的声音样片，并非第一集开场；底噪为程序合成占位，尚无真实拟音或人物口型对白。
+
 ## 长期按集制作（新）
 
 系列目录：`projects/穿越清朝当皇帝/`，第一集在 `episodes/ep001/`。10个镜头约75秒，首帧已全部生成并放入对应镜头目录，待用户审核；四岁男童图只作为后续年龄参考。根目录旧的时长测试仍可运行。
@@ -48,7 +57,7 @@ python3 -m pip install -r requirements.txt
 `requirements.txt`固定了已验证的`imageio-ffmpeg==0.6.0`，兼容Mac自带的Python 3.9及Apple Silicon。它的平台wheel包含FFmpeg程序，代码会自动定位；不用Homebrew，不用单独安装ffprobe，也不必设置PATH。该依赖只在拼接时加载，H3模型及mmh3仍使用原来部署。参考：[依赖包及支持平台](https://pypi.org/project/imageio-ffmpeg/0.6.0/)。
 拼接完成后通过包内FFmpeg读取首帧、校验尺寸/帧率并解码统计实际帧数和时长。程序不会伪造ffprobe命令。
 
-拼接会统一各段到1344×768、24FPS、H.264，保留原素材，按顺序直切。它会重新编码画面，**输出无声粗剪，不保留生成音频，尚无旁白、音乐和字幕**。后续再用剪映/DaVinci Resolve添加声音及字幕，或继续扩展脚本。
+拼接会统一各段到1344×768、24FPS、H.264，保留原素材，按顺序直切。`assemble`会重新编码画面，**输出无声粗剪，不保留生成音频**。当前新增的`pilot.sh finish`只为独立的25秒pilot001补旁白、字幕和底噪，旧版ep001尚未配置声音流程。
 每次剪辑输出到本机输出目录的`穿越清朝当皇帝/ep001/edit-…/rough-cut.mp4`，同时保存来源记录，不覆盖之前版本。实际片长按选中视频的实际长度决定。
 
 新增一集：复制ep001结构，更新分镜与shots.json，命令使用`python3 episode.py --episode "projects/穿越清朝当皇帝/episodes/ep002" plan`。镜头ID统一s001等；图片/提示词路径相对于该集目录。运行参数以shots.json为准，人物和剧情设定写在series.md。
