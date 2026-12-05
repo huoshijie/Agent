@@ -34,6 +34,18 @@ bash scripts/pilot.sh generate p01
 
 批量与成片：
 
+合并为一个shell文件的后台入口：
+
+```bash
+cd /Users/apple/Documents/qinchaohuangdi/Agent
+nohup bash scripts/pilot-all.sh > pilot-nohup.log 2>&1 < /dev/null &
+tail -f pilot-nohup.log
+```
+
+自动选择当前虚拟环境或仓库.venv，依次执行下列全部步骤；自动保持唤醒，失败即停。按Ctrl+C退出tail不会停止后台流程。重开终端后仍可用同一路径查看日志；完整日志和status.txt位于本版输出根的workflows/日期时间-PID/。不要重复启动同一任务。断开远程连接通常不影响nohup进程，电脑关机或重启会中止运行。
+
+只需重做后期时加--skip-generation；可加--rate 170或--voice "完整声音名"。脚本不自动git pull或安装依赖，首次前须准备好requirements.txt和本机普通话声音。--dry-run只显示命令，不生成、不创建输出目录。依次手动执行的等价命令如下：
+
 ```bash
 bash scripts/pilot.sh generate-all
 bash scripts/pilot.sh collect

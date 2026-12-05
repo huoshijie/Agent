@@ -36,6 +36,19 @@ bash scripts/pilot.sh generate p01
 
 ### 一次生成全部，再合成
 
+可以用合并脚本在后台完成全部步骤，无需手动激活环境：它优先使用当前虚拟环境或仓库.venv，也可通过PILOT_PYTHON指定Python完整路径。
+
+```bash
+cd /Users/apple/Documents/qinchaohuangdi/Agent
+nohup bash scripts/pilot-all.sh > pilot-nohup.log 2>&1 < /dev/null &
+```
+
+查看进度：`tail -f pilot-nohup.log`，按Ctrl+C只结束查看日志。脚本自动防止空闲睡眠，依次生成、收集、带原声拼接，并制作原声字幕版及中文旁白字幕版；两份sample.mp4路径都会写入日志。完整日志与状态另存于本版输出目录的`workflows/日期时间-PID/`，避免只依赖覆盖式nohup日志。任一步失败就停止，不自动重试或重复提交任务；已经提交给mmh3的任务可能继续运行。
+
+依赖与中文声音会在生成前检查；脚本不自动安装软件或拉取Git。相同任务不要重复后台启动。只想使用已经生成的视频重做后期：`nohup bash scripts/pilot-all.sh --skip-generation > pilot-nohup.log 2>&1 < /dev/null &`。配音可加`--rate 170`或`--voice "完整声音名"`；`--dry-run`只显示命令。
+
+下面是对应的逐步命令：
+
 ```bash
 bash scripts/pilot.sh generate-all
 bash scripts/pilot.sh collect
