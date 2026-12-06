@@ -1,15 +1,17 @@
 For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
 
-integrated_multimodal_description: [Shot 1] Live-action, medium close-up of the young man in <Picture 1>, wearing the same charcoal jacket and grey shirt in the same blue aircraft seat. The reference is the opening frame of one continuous eight-second shot.
+integrated_multimodal_description: [Shot 1] Live-action, one continuous eight-second medium shot, beginning with the exact composition of <Picture 1>. The young man in the charcoal jacket and grey shirt sits beside the aircraft window, reading the open folder on his lowered tray. His navy-clad neighbor is partly cropped at the left edge. Behind them, seatbacks hide most passengers, leaving only portions of their heads visible. Preserve these positions, faces, clothing, lighting and occlusions throughout.
 
-From zero to two seconds, he reads the open folder on the tray in a relaxed seated posture.
+From zero to one and a half seconds, the young man reads with lowered eyes and relaxed shoulders, his hands beside the open folder. The neighbor breathes naturally; the visible background heads make slight resting movements.
 
-From two to four seconds, a sudden cabin jolt moves his shoulders with the seat; he abruptly stops reading and lifts his head.
+From one and a half to two and a half seconds, a single abrupt downward cabin jolt interrupts the calm. The camera briefly shudders with the cabin. All visible seated occupants react to this same impulse: their heads and shoulders bob together, with their upper bodies lagging slightly against the fixed seats. The tray rattles with a low thud, and a small ripple crosses the water in the upright cup. The seatbacks stay fixed within the cabin layout.
 
-From four to eight seconds, he looks toward the front of the cabin, eyes widening and jaw tightening as he listens. The camera briefly vibrates with the jolt, then slowly pushes toward his face. His hands stay beside the folder, without moving the cup or packing objects.
+From two and a half to four and a half seconds, the young man's reading stops. He lifts his head sharply, raises his eyebrows and widens his eyes; his lips part briefly for a sharp intake of breath, then close. His fingers tense against the folder edges. The partially visible neighbor hunches his visible shoulder and lifts his head slightly, without turning fully into view. One passenger's partially visible head just behind the young man's left shoulder bobs above the seatback and remains raised; the seatback continues to hide that passenger's face and hands. A short nonverbal gasp comes from the rear seats.
 
-Keep the same face, hair and clothes throughout. The tray remains open, and the cup remains upright on it. No cuts, on-screen text or subtitles.
+From four and a half to eight seconds, the young man looks up toward the front of the cabin rather than returning to his reading. His jaw stays tight and his shoulders remain braced; the neighbor also holds a tense posture. The raised background head remains visible above the same seatback. The cabin settles after the jolt, leaving an uneasy pause in which the engine drone remains audible.
 
-overall_soundscape: The cabin has a continuous, clearly audible engine drone and ventilation hiss. A short low thud and a brief plastic tray rattle coincide with the jolt. The man exhales sharply after being startled. Only nonverbal breathing is requested; no intelligible speech.
+The camera holds the original composition apart from the brief jolt, keeping the neighbor and background heads in frame. Keep the folder open, the tray lowered and the cup upright in their original positions. No cuts, packing, spills, newly revealed faces, on-screen text or subtitles.
+
+overall_soundscape: A clearly audible engine drone and ventilation hiss continue throughout. The jolt produces a short low thud and a dry plastic tray rattle at the same instant as the shared body movement. The young man's sharp intake of breath is followed by one quieter, wordless gasp from the rear seats, with faint clothing rustle as the occupants brace. No intelligible speech is requested.
 
 non_diegetic_music: N/A

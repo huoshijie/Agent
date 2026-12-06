@@ -1,11 +1,11 @@
 {
   "title": "H3官方范式提示词对照 / lab001",
-  "revision": "h3-lab001-v1",
+  "revision": "h3-lab001-v2",
   "audio_mode": "native_required",
   "shots": [
     {
       "name": "A",
-      "title": "动作与原声音效",
+      "title": "多人反应与原声音效",
       "width": 1344,
       "height": 768,
       "frames": 192,
@@ -17,13 +17,13 @@
         "start": 0,
         "duration": 8
       },
-      "hypothesis": "能否看清一次颠簸引起的身体运动与抬头反应，并听到对应桌板响？",
+      "hypothesis": "同一次颠簸能否带动男主、左侧邻座和后排可见头部，并生成同步震响与短促吸气？",
       "expected_dialogue": "",
       "music_requested": false
     },
     {
       "name": "B",
-      "title": "加入中文广播",
+      "title": "多人反应与中文广播",
       "width": 1344,
       "height": 768,
       "frames": 192,
@@ -35,13 +35,13 @@
         "start": 0,
         "duration": 8
       },
-      "hypothesis": "在A的动作和环境声基础上，能否清楚说出指定中文广播，男主不张嘴？",
+      "hypothesis": "在A的多人反应基础上，中文广播能否清楚出现，且男主闭嘴听、背景遮挡不变？",
       "expected_dialogue": "请系好安全带。",
       "music_requested": false
     },
     {
       "name": "C",
-      "title": "广播与低弦配乐",
+      "title": "多人反应、广播与低弦",
       "width": 1344,
       "height": 768,
       "frames": 192,
@@ -53,7 +53,7 @@
         "start": 0,
         "duration": 8
       },
-      "hypothesis": "在B的基础上，轻低弦能否进入，同时不盖住中文广播和动作音效？",
+      "hypothesis": "在B的基础上，低弦能否进入且不盖住广播、吸气与颠簸音效？",
       "expected_dialogue": "请系好安全带。",
       "music_requested": true
     }
