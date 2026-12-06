@@ -1,0 +1,61 @@
+{
+  "title": "H3官方范式提示词对照 / lab001",
+  "revision": "h3-lab001-v1",
+  "audio_mode": "native_required",
+  "shots": [
+    {
+      "name": "A",
+      "title": "动作与原声音效",
+      "width": 1344,
+      "height": 768,
+      "frames": 192,
+      "steps": 4,
+      "seed": 42,
+      "image": "assets/first-frame.png",
+      "prompt_file": "cases/A/prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 8
+      },
+      "hypothesis": "能否看清一次颠簸引起的身体运动与抬头反应，并听到对应桌板响？",
+      "expected_dialogue": "",
+      "music_requested": false
+    },
+    {
+      "name": "B",
+      "title": "加入中文广播",
+      "width": 1344,
+      "height": 768,
+      "frames": 192,
+      "steps": 4,
+      "seed": 42,
+      "image": "assets/first-frame.png",
+      "prompt_file": "cases/B/prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 8
+      },
+      "hypothesis": "在A的动作和环境声基础上，能否清楚说出指定中文广播，男主不张嘴？",
+      "expected_dialogue": "请系好安全带。",
+      "music_requested": false
+    },
+    {
+      "name": "C",
+      "title": "广播与低弦配乐",
+      "width": 1344,
+      "height": 768,
+      "frames": 192,
+      "steps": 4,
+      "seed": 42,
+      "image": "assets/first-frame.png",
+      "prompt_file": "cases/C/prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 8
+      },
+      "hypothesis": "在B的基础上，轻低弦能否进入，同时不盖住中文广播和动作音效？",
+      "expected_dialogue": "请系好安全带。",
+      "music_requested": true
+    }
+  ]
+}

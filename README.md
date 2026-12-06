@@ -1,6 +1,27 @@
 # H3 Novel Video
 
-用本地Mac mini上的mmh3制作《穿越清朝当皇帝》视频。当前唯一默认试片是 **pilot002：空难前奏，六镜头约49秒，1344×768、24FPS、FastH3四步，保留H3原生声音**。
+用本地Mac mini上的mmh3制作《穿越清朝当皇帝》视频。当前建议先运行 **h3-lab001：官方范式提示词对照测试**，验证动作、中文广播和配乐，再推进长片。
+
+## 当前测试：同一首帧的三组8秒原生音画
+
+按官方h3-prompt-writing的I2VA结构编写，参考awesome-seedance的时间段和角色约束。A只测颠簸动作与环境音，B增加中文广播，C再增加低弦配乐。同一首帧、种子42、1344×768、192帧、FastH3四步，原生音画保持不变，不加系统配音或后期音效。
+
+```bash
+cd /Users/apple/Documents/qinchaohuangdi/Agent
+# 开发Mac提交推送后先同步
+git pull
+bash scripts/test-prompts.sh --plan
+nohup bash scripts/test-prompts.sh > prompt-test-nohup.log 2>&1 < /dev/null &
+tail -f prompt-test-nohup.log
+```
+
+查看终端打印的compare.html，每组独立播放。三条是同一镜头的不同方案，不是连续剧情。也可以先用`--case A`只测试一条；A满意后用`--case B --case C`测余下两条。已经有三组结果时，用`--skip-generation`重新汇总对比页，不重复生成。
+
+脚本自动选择现有Python环境、防止空闲睡眠、复用mmh3；不增加依赖、不需要系统say声音。不要同时运行两份生成任务。详细目录、提示词、写作依据与验收方式见 [新测试说明](projects/穿越清朝当皇帝/prompt-tests/h3-lab001/README.md)。生成成功与人工效果验收分开记录，模型实际是否遵循仍需测试。
+
+## 之前的49秒试片
+
+pilot002保留作历史比较；episode.py和pilot.sh的原入口仍指向它，本轮请使用上面的test-prompts.sh。
 
 旧25秒pilot001配置已删除，scripts/pilot.sh和episode.py默认入口均已切换到新版。Mac mini输出目录中的旧MP4不删除，新版使用独立目录，旧版选片和粗剪不会混入。
 

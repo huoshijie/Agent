@@ -1,0 +1,17 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, medium close-up of the young man in <Picture 1>, wearing the same charcoal jacket and grey shirt in the same blue aircraft seat. The reference is the opening frame of one continuous eight-second shot.
+
+From zero to two seconds, he reads the open folder on the tray in a relaxed seated posture.
+
+From two to four seconds, a sudden cabin jolt moves his shoulders with the seat; he abruptly stops reading and lifts his head.
+
+At about three seconds, an off-screen female flight attendant with a calm, mid-pitched Mandarin voice (S1) speaks through the slightly muffled cabin PA: <d>[Chinese] 请系好安全带。</d> The seated man's lips remain completely closed while he listens.
+
+From four to eight seconds, he looks toward the front of the cabin, eyes widening and jaw tightening as he listens. The camera briefly vibrates with the jolt, then slowly pushes toward his face. His hands stay beside the folder, without moving the cup or packing objects.
+
+Keep the same face, hair and clothes throughout. The tray remains open, and the cup remains upright on it. No cuts, on-screen text or subtitles.
+
+overall_soundscape: The cabin has a continuous, clearly audible engine drone and ventilation hiss. A short low thud and a brief plastic tray rattle coincide with the jolt. The man exhales sharply after being startled. The PA announcement is clearly audible above the cabin ambience.
+
+non_diegetic_music: N/A
