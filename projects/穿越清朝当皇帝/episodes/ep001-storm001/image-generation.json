@@ -1,0 +1,106 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-12-06",
+  "images": [
+    {
+      "shot": "s01",
+      "file": "shots/s01/first-frame.png",
+      "sha256": "d4b106c6dc6e9f9f2526e59091406ee74439cd4773929e40370e50470b3b18b6",
+      "width": 1672,
+      "height": 941,
+      "tool": "built-in image_gen",
+      "generated_source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-36a5e7a9-b14d-488e-9482-70a9d90efc01.png",
+      "prompt_file": "shots/s01/image-prompt.used.txt",
+      "reference": []
+    },
+    {
+      "shot": "s02",
+      "file": "shots/s02/first-frame.png",
+      "sha256": "acd5ad1d638cedea18323a44341af6532cec3ea76099471ddd91469c48c1ad9b",
+      "width": 1672,
+      "height": 941,
+      "tool": "built-in image_gen",
+      "generated_source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-8065c682-795f-4a0c-b678-db039bbafe77.png",
+      "prompt_file": "shots/s02/image-prompt.used.txt",
+      "reference": [
+        "s01 aircraft identity"
+      ]
+    },
+    {
+      "shot": "s03",
+      "file": "shots/s03/first-frame.png",
+      "sha256": "454e58e3ffab400fe47cd1226a853a8dd7c7247cb907ccfb9e7579253cfbc29d",
+      "width": 1672,
+      "height": 941,
+      "tool": "built-in image_gen",
+      "generated_source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-3df200b6-2f2f-4e61-a4b6-8d048a5fcbb6.png",
+      "prompt_file": "shots/s03/image-prompt.used.txt",
+      "reference": []
+    },
+    {
+      "shot": "s04",
+      "file": "shots/s04/first-frame.png",
+      "sha256": "313d4648cc3bfc7bcce65744a9bfbdd7557be158e2f867793c69ed72ce549b35",
+      "width": 1672,
+      "height": 941,
+      "tool": "built-in image_gen",
+      "generated_source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-abecc3a3-6934-41da-a018-0ef771406b5e.png",
+      "prompt_file": "shots/s04/image-prompt.used.txt",
+      "reference": [
+        "h3-lab001 first frame identity and composition"
+      ]
+    },
+    {
+      "shot": "s05",
+      "file": "shots/s05/first-frame.png",
+      "sha256": "353e14b0bb0057c6620a8ee1f26a6fc0f4d608da8859a082c720323fd2d9d908",
+      "width": 1672,
+      "height": 941,
+      "tool": "built-in image_gen",
+      "generated_source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-27f87f5e-4e00-4bce-88c5-19c2a9a653a4.png",
+      "prompt_file": "shots/s05/image-prompt.used.txt",
+      "reference": [
+        "s03 cockpit"
+      ]
+    },
+    {
+      "shot": "s06",
+      "file": "shots/s06/first-frame.png",
+      "sha256": "d72ccb314bacf61f620410b7f92376048e94fad17a29c34726bc0d33de31b153",
+      "width": 1672,
+      "height": 941,
+      "tool": "built-in image_gen",
+      "generated_source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-8dbbfbdb-cc91-450c-a238-b5e3cc78bc0e.png",
+      "prompt_file": "shots/s06/image-prompt.used.txt",
+      "reference": [
+        "s01 aircraft identity"
+      ]
+    },
+    {
+      "shot": "s07",
+      "file": "shots/s07/first-frame.png",
+      "sha256": "6e34c33859faa0592cccad8b1f1b6fc44129e6b25bbb383fec1e1e98a647879b",
+      "width": 1672,
+      "height": 941,
+      "tool": "built-in image_gen",
+      "generated_source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-a1160ba9-57a6-4d82-8f35-2d96639607dd.png",
+      "prompt_file": "shots/s07/image-prompt.used.txt",
+      "reference": [
+        "s04 night cabin"
+      ]
+    },
+    {
+      "shot": "s08",
+      "file": "shots/s08/first-frame.png",
+      "sha256": "f41058ccfb6d7f80dfd17178b55df76933de540b712eda5f34148d35d837d6ab",
+      "width": 1672,
+      "height": 941,
+      "tool": "built-in image_gen",
+      "generated_source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-56cc5b4c-e222-473a-9a19-0fb1fde36cd2.png",
+      "prompt_file": "shots/s08/image-prompt.used.txt",
+      "reference": [
+        "s06 aircraft identity"
+      ]
+    }
+  ]
+}

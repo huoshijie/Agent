@@ -1,0 +1,15 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, one continuous eight-second medium cabin shot beginning exactly with <Picture 1>. The same young Chinese man with black hair, charcoal jacket and grey shirt occupies the same blue window-side seat at night. Preserve his face, the cropped navy-clad neighbor at screen left, the partially visible background heads, lowered tray, open folder and upright water cup. Cool dim cabin light and the warm reading lamp remain consistent; the window shows dark storm clouds.
+
+From zero to one and a half seconds, he reads with lowered eyes and relaxed shoulders. The neighbor breathes naturally; background heads make slight resting movements.
+
+From one and a half to two and a half seconds, one abrupt cabin jolt moves all visible seated heads and shoulders with the same physical impulse. The camera briefly shudders; seatbacks stay fixed in the cabin layout. The tray rattles and a small ripple crosses the water without overturning the cup.
+
+From two and a half to four and a half seconds, the young man stops reading, sharply lifts his head, widens his eyes and takes one audible breath in, briefly parting then closing his lips. His two hands slide the short visible distance from beside the folder to the tray edges and stay there. The left neighbor hunches his visible shoulder a fraction later. One partially visible head behind the man's left shoulder rises slightly above its seatback and stays raised; that passenger's face and hands remain hidden. A softer wordless gasp comes from behind.
+
+At four and a half seconds, an off-screen adult female attendant with a steady, mid-pitched Mandarin voice and clear announcement delivery (S3) speaks through the slightly muffled cabin PA: <d>[Chinese] 请系好安全带。</d> The young man keeps his lips closed while listening and looks toward the cabin front through the end. The camera keeps the original framing so the background reaction remains visible. End with his hands braced on the tray edges, folder open and cup upright. No cuts, new faces, packing, spills, on-screen text or extra dialogue.
+
+overall_soundscape: A continuous enclosed engine drone and ventilation hiss fill the cabin. A low thud and dry tray rattle coincide with the shared jolt. The young man inhales sharply, followed slightly later by one quieter rear-seat gasp and brief clothing rustle; the ambience leaves room for the PA.
+
+non_diegetic_music: N/A

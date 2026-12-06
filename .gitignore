@@ -16,3 +16,4 @@ target/
 venv/
 /pilot-nohup.log
 /prompt-test-nohup.log
+/storm60-nohup.log

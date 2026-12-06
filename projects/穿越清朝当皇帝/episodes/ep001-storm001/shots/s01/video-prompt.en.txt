@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, one continuous eight-second wide aerial shot beginning exactly with <Picture 1>. Show the same intact white twin-engine wide-body passenger jet, with one dark-blue stripe below the passenger windows, a solid dark-blue tail, swept wings and retracted landing gear, nose toward screen right, surrounded by immense blue-black thunderclouds at night. Preserve the reference aircraft geometry, navigation lights, flight direction and cloud lighting.
+
+From zero to two seconds, the jet continues forward in approximately level flight. The camera tracks alongside at matching speed with small amplitude, keeping the whole aircraft in frame while cloud layers slide backward at different depths.
+
+From two to five seconds, one lightning pulse inside the cloud wall ahead and to screen right briefly reveals its tall billowing structure. A cold reflection passes over the fuselage and dies away; low thunder rolls beneath the wind around three and a half seconds. The airplane keeps moving through the event instead of freezing for the flash.
+
+From five to eight seconds, a thin veil of rain crosses the near wing as the aircraft approaches denser cloud. End with the airplane still intact and clearly visible, approaching the rain wall. Maintain night exposure with readable metal and cloud volume; do not turn the sky into daylight. One tracking direction only, no cuts, logos, subtitles, speech, fire, explosions or extra aircraft.
+
+overall_soundscape: A continuous low twin-engine roar underlies a broad high-altitude wind rush. One distant thunder roll grows after the cloud flash, then recedes. Rain hiss becomes slightly stronger near the end; there are no human voices.
+
+non_diegetic_music: N/A

@@ -1,8 +1,25 @@
 # H3 Novel Video
 
-用本地Mac mini上的mmh3制作《穿越清朝当皇帝》视频。当前建议先运行 **h3-lab001：官方范式提示词对照测试**，验证动作、中文广播和配乐，再推进长片。
+用本地Mac mini上的mmh3制作《穿越清朝当皇帝》视频。当前新增 **storm001：雷雨夜航60秒**；h3-lab001提示词对照测试保留。
 
-## 当前测试：同一首帧的三组8秒原生音画
+## 当前制作：雷雨夜航60秒 / storm001
+
+新增独立8镜开场，首帧与中英文提示词已准备：雷雨夜航→近处闪电→通信干扰→乘客受惊→操纵异常→失控没入云中。成片60秒，1344×768、24FPS、四步，最长192帧，保留H3原声。TTS只预留配置位置，尚未接入；不自动叠加音乐或未经核对的字幕。h3-lab001 A/B/C和旧pilot002保持原样。
+
+开发Mac提交推送后，在Mac mini运行：
+
+```bash
+cd /Users/apple/Documents/qinchaohuangdi/Agent
+git pull
+bash scripts/storm60.sh check
+bash scripts/storm60.sh plan
+nohup bash scripts/storm60.sh all > storm60-nohup.log 2>&1 < /dev/null &
+tail -f storm60-nohup.log
+```
+
+先只测试第一镜可运行`bash scripts/storm60.sh generate s01`；all会重新生成全部8镜。已生成全部镜头时用`all --skip-generation`只收集和拼接。视频生成失败即停，不自动重抽。输出路径与每镜导演稿见[本版说明](projects/穿越清朝当皇帝/episodes/ep001-storm001/README.md)，[分镜总览](projects/穿越清朝当皇帝/episodes/ep001-storm001/分镜总览.md)，[8张首帧预览](projects/穿越清朝当皇帝/episodes/ep001-storm001/first-frames.html)。
+
+## 提示词测试：同一首帧的三组8秒原生音画
 
 按官方h3-prompt-writing的I2VA结构编写，参考awesome-seedance的时间段和角色约束。A只测颠簸动作与环境音，B增加中文广播，C再增加低弦配乐。同一首帧、种子42、1344×768、192帧、FastH3四步，原生音画保持不变，不加系统配音或后期音效。
 

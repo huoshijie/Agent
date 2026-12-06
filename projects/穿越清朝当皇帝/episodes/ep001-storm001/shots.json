@@ -1,0 +1,160 @@
+{
+  "title": "第一集：雷雨夜航 / storm001（60秒原生音画）",
+  "revision": "storm001-v1",
+  "audio_mode": "native_required",
+  "story_note": "小说改编的虚构雷雨、通信干扰与操纵异常连锁事件；不作为真实航空事故成因解释。",
+  "shots": [
+    {
+      "name": "s01",
+      "title": "雷雨夜航",
+      "width": 1344,
+      "height": 768,
+      "frames": 192,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/s01/first-frame.png",
+      "prompt_file": "shots/s01/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 8
+      },
+      "start_state": "飞机平稳夜航，前方雷雨云墙",
+      "end_state": "云墙逼近，闪电照亮航路，飞机仍完整",
+      "expected_dialogue": "",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "s02",
+      "title": "近处闪电掠过",
+      "width": 1344,
+      "height": 768,
+      "frames": 192,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/s02/first-frame.png",
+      "prompt_file": "shots/s02/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 8
+      },
+      "start_state": "同一飞机贴近雨墙，机身仍平稳",
+      "end_state": "闪光消退，飞机开始短促震动",
+      "expected_dialogue": "",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "s03",
+      "title": "通信受到干扰",
+      "width": 1344,
+      "height": 768,
+      "frames": 175,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/s03/first-frame.png",
+      "prompt_file": "shots/s03/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 7
+      },
+      "start_state": "两名飞行员面向前方，仪表亮着",
+      "end_state": "副驾驶确认通信中断，机长注意仪表",
+      "expected_dialogue": "通信中断了。",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "s04",
+      "title": "男主与乘客第一次受惊",
+      "width": 1344,
+      "height": 768,
+      "frames": 192,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/s04/first-frame.png",
+      "prompt_file": "shots/s04/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 8
+      },
+      "start_state": "夜间男主低头阅读，邻座放松，后排被遮挡",
+      "end_state": "男主停止阅读看向前方，邻座与后排保持警觉",
+      "expected_dialogue": "请系好安全带。",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "s05",
+      "title": "机组发现操纵异常",
+      "width": 1344,
+      "height": 768,
+      "frames": 175,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/s05/first-frame.png",
+      "prompt_file": "shots/s05/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 7
+      },
+      "start_state": "机长双手握原有驾驶盘，副驾驶靠近无线电",
+      "end_state": "机长持续控制，姿态未恢复，警告持续",
+      "expected_dialogue": "操纵没有反应！",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "s06",
+      "title": "飞机失去平稳姿态",
+      "width": 1344,
+      "height": 768,
+      "frames": 192,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/s06/first-frame.png",
+      "prompt_file": "shots/s06/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 8
+      },
+      "start_state": "飞机浅坡度侧倾，完整可见",
+      "end_state": "侧倾增大，机头开始下沉，进入下方云隙",
+      "expected_dialogue": "",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "s07",
+      "title": "客舱第二次猛烈下坠",
+      "width": 1344,
+      "height": 768,
+      "frames": 175,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/s07/first-frame.png",
+      "prompt_file": "shots/s07/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 7
+      },
+      "start_state": "男主已抬头，双手握桌板边缘，其他人警觉",
+      "end_state": "男主僵直抓紧，其他乘客紧绷，危险未解除",
+      "expected_dialogue": "",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "s08",
+      "title": "消失在雷雨云中",
+      "width": 1344,
+      "height": 768,
+      "frames": 175,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/s08/first-frame.png",
+      "prompt_file": "shots/s08/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 7
+      },
+      "start_state": "远处飞机侧倾，机头向右下方，尚完整可见",
+      "end_state": "飞机被雨幕和云遮住，只剩雷雨；不表现撞地或爆炸",
+      "expected_dialogue": "",
+      "status": "first_frame_ready_video_not_tested"
+    }
+  ]
+}

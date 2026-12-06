@@ -1,0 +1,33 @@
+{
+  "audio_source": "h3_native",
+  "post_tts": {
+    "enabled": false,
+    "backend": null
+  },
+  "post_music": null,
+  "post_sfx": [],
+  "note": "TTS仅预留配置位置，尚未接入；本版不加系统旁白、后期音乐或音效。对白时间是目标，不是自动识别。",
+  "expected_dialogue": [
+    {
+      "shot": "s03",
+      "speaker": "S1",
+      "text": "通信中断了。",
+      "offset": 3.0,
+      "until": 5.2
+    },
+    {
+      "shot": "s04",
+      "speaker": "S3",
+      "text": "请系好安全带。",
+      "offset": 4.5,
+      "until": 7.0
+    },
+    {
+      "shot": "s05",
+      "speaker": "S2",
+      "text": "操纵没有反应！",
+      "offset": 2.8,
+      "until": 5.0
+    }
+  ]
+}

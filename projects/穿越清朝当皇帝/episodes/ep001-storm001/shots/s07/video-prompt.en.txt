@@ -1,0 +1,15 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, one continuous 7.29-second medium cabin shot beginning with <Picture 1>. The same young Chinese man is already looking up with both hands on the visible tray edges. Preserve his face, hair, charcoal jacket, grey shirt, blue window seat, open folder, lowered tray, upright cup, dim night lighting, cropped left neighbor and seatback-occluded background heads. Begin tense; do not restart the earlier reading action.
+
+From zero to one second, he watches the front of the cabin with lips closed and shoulders braced. The neighbor and raised background head remain alert.
+
+From one to two and a half seconds, a second stronger downward jolt briefly lifts the occupants' visible heads and shoulders before they settle back against their seats. The camera shudders once with the same impulse. Keep all occupants seated and the seatbacks fixed within the cabin. A low thud and tray vibration occur with the shared movement; the water ripples but the cup stays upright.
+
+From two and a half to four and a half seconds, the man's fingers tighten around the tray edges, his jaw sets and he draws short uneven breaths. His eyebrows lift and his eyes search toward the front. The left neighbor hunches slightly later; the visible heads behind them react at slightly different moments instead of moving like a synchronized chorus. Two brief wordless gasps come from the rear, separated rather than shouted together. Hidden faces and hands remain hidden.
+
+From four and a half seconds to the 7.29-second end, hold the frightened aftermath. He remains braced, breathing shallowly rather than screaming continuously, and does not resume reading or relax. The camera holds the original composition, retaining the background. Keep the folder and cup in place, with no packing, standing, flying passengers, new limbs, intelligible dialogue, subtitles or cuts.
+
+overall_soundscape: The enclosed engine drone becomes slightly uneven beneath ventilation hiss. One heavier low thud and tray rattle coincide with the jolt; close breathing is followed by two staggered, quieter rear-seat gasps. Clothing rustles as the occupants brace, then the sound settles to engines and shallow breathing without intelligible words.
+
+non_diegetic_music: N/A

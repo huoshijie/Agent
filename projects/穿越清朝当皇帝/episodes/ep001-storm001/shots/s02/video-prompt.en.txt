@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, one continuous eight-second closer aerial view beginning with <Picture 1>. Track the same intact white twin-engine wide-body passenger jet, with one dark-blue stripe below the passenger windows, a solid dark-blue tail, swept wings and retracted landing gear from the same side, nose pointing screen right, in the same nighttime storm. Keep both engines attached, wing shapes stable and the whole silhouette readable.
+
+From zero to two seconds, the aircraft pushes through fine diagonal rain while the camera tracks at matching speed. Keep the opening flight attitude nearly level and the cloud ahead dark.
+
+From two to four seconds, a single short branched lightning discharge illuminates the cloud above and behind the fuselage. Show a brief sharp flash followed by darkness returning, not a persistent glowing bolt. The white metal catches the light once; the flash does not become fire, an explosion or a physical object inside the aircraft. A nearby thunder crack follows the light with a short delay.
+
+From four to eight seconds, the aircraft makes one small whole-body bump, then continues forward into thicker rain. The camera absorbs the brief disturbance and settles. End on the airplane intact but increasingly veiled by rain, ready to cut inside. Do not change the aircraft into another type or add engines, debris, text, voices or cuts.
+
+overall_soundscape: Engine roar and rain hiss remain continuous. A nearby thunder crack follows the lightning flash, with a short low rumble trailing it. One low buffeting thud coincides with the brief aircraft bump; no dialogue or music is heard.
+
+non_diegetic_music: N/A

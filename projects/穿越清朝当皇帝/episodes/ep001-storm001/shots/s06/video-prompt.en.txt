@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, one continuous eight-second elevated rear-quarter aerial shot beginning with <Picture 1>. Preserve the same intact white twin-engine wide-body passenger jet, with one dark-blue stripe below the passenger windows, a solid dark-blue tail, swept wings and retracted landing gear, tail toward screen left and nose toward screen right, among the same dark rain clouds. Begin with the exact shallow bank shown in the reference.
+
+From zero to two seconds, track the aircraft at a stable distance so its whole shape remains visible. The jet continues forward while rain veils stream past.
+
+From two to five seconds, its bank gradually deepens in the same direction as the reference; the nose then drops from the initial attitude into a downward flight path. Show the fuselage, wings, tail and attached engines moving as one connected aircraft. The camera follows the path without rolling enough to hide the aircraft's changing attitude. A distant cloud flash briefly outlines the plane.
+
+From five to eight seconds, the jet moves diagonally toward screen right and lower in frame into a darker gap between clouds. Keep it intact and still visible at the end, with a clearly less stable attitude than at the start. This is an unfolding loss of control, not a looping aerobatic maneuver, spin or completed crash. No detached parts, bending fuselage, extra wings, flames, ground, text, speech or cuts.
+
+overall_soundscape: Broad storm wind and rain surround a continuous low engine roar. The wind rises as the bank and downward path develop, with a brief low buffeting pulse near five seconds. Engine pitch wavers slightly rather than stopping abruptly; no explosion or human voice is heard.
+
+non_diegetic_music: N/A

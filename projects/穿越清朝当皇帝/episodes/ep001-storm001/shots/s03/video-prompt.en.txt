@@ -1,0 +1,15 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, a continuous 7.29-second rear-center cockpit shot beginning with <Picture 1>. Two Chinese pilots sit in their original seats at night: an older captain on the left, a younger first officer on the right, both in white uniform shirts and dark headsets. Preserve their identities, two existing control yokes, instrument layout, rain-streaked windscreen and dim amber-green lighting. Their faces remain mostly turned away from the camera.
+
+From zero to two seconds, both monitor the storm ahead as rain streams over the windscreen. The camera holds its rear position with slight airframe vibration.
+
+From two to three seconds, a cold exterior flash crosses the windscreen. One center display flickers once and returns; the other displays remain lit. A brief electrical click gives way to rough radio static. The right-seat first officer leans slightly toward the existing radio controls, reacting to the noise without sweeping his hand across the entire panel.
+
+From three to five and a quarter seconds, the right-seat first officer, a young adult male with a mid-pitched Mandarin voice and clipped, restrained delivery (S1), says through his headset microphone: <d>[Chinese] 通信中断了。</d> Keep the sentence clearly audible above the static. The captain does not speak over him.
+
+From five and a quarter seconds to the 7.29-second end, the first officer glances toward the captain and then back to the instruments. The captain stiffens and focuses on the flight display. End with both engaged, not looking at the camera. Preserve the cockpit geometry; no full-screen blackout, new controls, extra crew, explanatory screen text, subtitles, random speech or cuts.
+
+overall_soundscape: Continuous low engine vibration, ventilation and rain against the windscreen establish the enclosed cockpit. One electrical click leads into radio static without intelligible radio chatter. A faint repeating electronic caution tone begins near the end, below the cockpit voices.
+
+non_diegetic_music: N/A

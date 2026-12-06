@@ -1,0 +1,15 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, one continuous 7.29-second rear cockpit shot beginning with <Picture 1>. Keep the older Chinese captain on the left, younger first officer on the right, white shirts, headsets, existing yokes and instrument arrangement. Rain and blue-black storm remain beyond the windscreen. The captain's two hands already hold his existing yoke; the first officer's hand rests by the radio console. Preserve these contact points.
+
+From zero to two seconds, the captain leans forward and tightens his shoulders as a caution tone repeats. The first officer watches the center instruments and braces in his own seat.
+
+From two to two and three-quarter seconds, the captain makes one restrained corrective movement with the existing yoke. The tilted blue-brown attitude indication does not return to level, and the airframe vibration continues. Do not turn the controls into a different mechanism or make the cockpit roll independently around the pilots.
+
+From about two and three-quarter to five seconds, the left-seat captain, a middle-aged man with a low, slightly rough Mandarin voice and urgent but controlled delivery (S2), says: <d>[Chinese] 操纵没有反应！</d> The first officer does not speak over him; he looks briefly toward the captain, then back at the instruments.
+
+From five seconds to the 7.29-second end, the captain holds the yoke firmly without repeated theatrical jerking. Both remain braced and focused, with no visible recovery of the tilted indication. Keep the camera behind them, with small airframe vibration only. No readable warning captions, subtitles, English alarms, additional crew, fire, cuts or new gestures after the line.
+
+overall_soundscape: Rain on the windscreen and the low engine vibration remain continuous. Short electronic caution pulses repeat without spoken English warning messages. Clothing creaks briefly as the captain braces, while the low cockpit ambience stays below the spoken line.
+
+non_diegetic_music: N/A

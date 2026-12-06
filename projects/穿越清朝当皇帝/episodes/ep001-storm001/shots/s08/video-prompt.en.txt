@@ -1,0 +1,15 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action, one continuous 7.29-second distant aerial shot beginning with <Picture 1>. Show the same intact white twin-engine wide-body passenger jet, with one dark-blue stripe below the passenger windows, a solid dark-blue tail, swept wings and retracted landing gear small within a vast blue-black storm, tail to screen left and nose toward screen right and slightly down, as established by the reference. The camera holds a distant viewpoint rather than chasing the plane into cloud.
+
+From zero to two seconds, the banked aircraft continues diagonally down toward screen right. Keep its whole silhouette visible and connected; it does not turn back toward the camera.
+
+From two to five seconds, thick rain and a dark cloud curtain ahead progressively obscure the nose, then the wings and fuselage as the airplane physically travels behind them. Keep a faint tail and navigation light visible briefly. Engine sound grows more distant as the storm wind remains in the foreground.
+
+From five to six and a half seconds, the last tail light is swallowed by the moving cloud. A dim intracloud pulse illuminates only the rain and cloud where it disappeared; it does not reveal a second aircraft or a wreck. The airplane disappears by occlusion, not transparency or a dissolve.
+
+From six and a half seconds to the 7.29-second end, hold on moving storm cloud and rain with no aircraft silhouette remaining. End unresolved in the sky. There is no impact, fireball, debris, ground, rescue, transition to another era, voice, title, subtitle or cut within this shot.
+
+overall_soundscape: Foreground wind and rain continue while the distant engine roar gradually recedes as the aircraft enters cloud. One low thunder roll passes through the final cloud glow and trails away. End on storm ambience only, without a crash sound, explosion, speech or music.
+
+non_diegetic_music: N/A
