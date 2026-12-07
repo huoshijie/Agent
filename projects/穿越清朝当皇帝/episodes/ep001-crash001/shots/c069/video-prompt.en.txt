@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 7.2917-second shot beginning exactly with <Picture 1>. Keep this left-seat captain’s exact face, four-bar white shirt, headset, existing yoke, hands and instrument-lit cockpit geometry. He faces forward toward screen left. Do not add controls or turn the cockpit into another vehicle.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 6.2 seconds: His eyes lift sharply to a point beyond the windscreen. Sweat catches the instrument light; his jaw locks and he makes one restrained input with the existing yoke. Keep the action readable within the existing framing.
+
+There is no intelligible speech in this shot; breathing or nonverbal sounds follow the action only.
+
+By 6.4 seconds: He is focused on an immediate obstacle ahead. Sustain that endpoint through the remaining generated tail to 7.2917 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Breath, control creak and urgent warning pulses. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A

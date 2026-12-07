@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 8.0000-second shot beginning exactly with <Picture 1>. Keep the exact phone-and-hands insert over the hero’s backpack and lap, jacket cuffs and night-cabin lighting. No face is visible. Maintain two anatomically coherent hands and a simple waveform/red-control interface without readable text. All spoken words come from outside this crop.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 7.2 seconds: He brings his thumb toward the phone interface, pauses and withdraws it without completing a send gesture. His other hand steadies the device over his lap. Do not add readable chat text. Keep the action readable within the existing framing.
+
+There is no intelligible speech in this shot; breathing or nonverbal sounds follow the action only.
+
+By 7.4 seconds: The phone is held still, with his thumb hovering uncertainly. Sustain that endpoint through the remaining generated tail to 8.0000 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Small sleeve and phone-handling noises over low cabin hum. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A

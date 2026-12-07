@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 7.2917-second shot beginning exactly with <Picture 1>. Readable close-up of the same middle-aged Chinese man with dark-rim glasses and navy jacket at his blue aisle seat. Hero is offscreen toward screen right. Preserve the starting expression and dim cabin lighting, without adding another face into the foreground.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 6.2 seconds: He follows the departing attendant with his eyes without turning fully around. A swallow and a slow blink replace his earlier conversational smile. Keep the action readable within the existing framing.
+
+There is no intelligible speech in this shot; breathing or nonverbal sounds follow the action only.
+
+By 6.4 seconds: He has recognized the attendant’s strain. Sustain that endpoint through the remaining generated tail to 7.2917 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. A small swallow and quieter breathing under the cabin hum. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A

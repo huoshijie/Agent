@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 7.2917-second shot beginning exactly with <Picture 1>. Keep the same attendant, neat bun, navy uniform, pale scarf, night cabin and already-visible seatback hand. Seated listeners remain offscreen toward screen right. Preserve the exact opening grip and expression; do not require a long walk in this tight composition.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 6.2 seconds: She listens for a beat, then gives the short composed response. Her mouth softens into a small professional smile while her eyes remain tense; her grip stays firm. Keep the action readable within the existing framing.
+
+Around 1.0–3.3 seconds, The visible 乘务员 speaks with lip movements synchronized only to this line, using an adult female Mandarin voice, clear middle pitch and professional precise articulation (S4). Other visible characters listen without mouthing the words. Deliver exactly this Mandarin line, naturally paced, and finish before the edit boundary: <d>[Chinese] 机组正在处理，您先坐好。</d> No English translation, added reply, ad-lib or on-screen subtitle.
+
+By 6.4 seconds: Her smile holds, with concern visible in the eyes. Sustain that endpoint through the remaining generated tail to 7.2917 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Clear restrained voice with cabin sound beneath it. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A

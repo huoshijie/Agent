@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 7.2917-second shot beginning exactly with <Picture 1>. Preserve the whole cabin opening layout: hero at window-side screen right in charcoal jacket and grey shirt, cropped navy neighbor at left, blue seats, open folder, lowered tray and upright cup. Background faces and hands hidden behind seatbacks remain hidden. All visible occupants share any physical cabin impulse but make individual slightly staggered voluntary reactions.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 6.2 seconds: One call bell sounds, then another farther back. The hero looks toward the aisle; separate background heads lift at slightly different moments while occlusion stays intact. Keep the action readable within the existing framing.
+
+There is no intelligible speech in this shot; breathing or nonverbal sounds follow the action only.
+
+By 6.4 seconds: More passengers are alert, without a mass synchronized turn. Sustain that endpoint through the remaining generated tail to 7.2917 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Two spaced call bells, small gasps and steady ventilation. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A

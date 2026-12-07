@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 8.0000-second shot beginning exactly with <Picture 1>. The same young Chinese man sits in the same blue window seat, charcoal jacket and grey shirt. The window stays at screen right. The tray is already latched, folder stowed and cup removed; his backpack stays low on his lap and his hands stay on his own armrests. Preserve the cropped neighbor and all background occlusion.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 7.2 seconds: A low uneven vibration passes through the seat. His hands tighten on the armrests and his eyes flick once toward the front; keep the tray latched and backpack low on his lap. Keep the action readable within the existing framing.
+
+There is no intelligible speech in this shot; breathing or nonverbal sounds follow the action only.
+
+By 7.4 seconds: He is braced for another disturbance. Sustain that endpoint through the remaining generated tail to 8.0000 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. Uneven engine vibration, a faint panel rattle and shallow breathing. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A

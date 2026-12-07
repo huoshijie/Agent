@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 8.0000-second shot beginning exactly with <Picture 1>. Keep this same already-burning crash site on the steep wet forested mountain, white/blue wreck fragments, orange fire pockets, smoke and rain. No people or bodies are visible. Preserve wreck locations and do not introduce another impact or flying intact airplane.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 7.2 seconds: Hold a still more distant view of the same burning slope. A remembered ordinary sentence is heard offscreen while the fire and smoke continue; no people are visible and no new action resolves the disaster. Keep the action readable within the existing framing.
+
+Around 1.0–2.7 seconds, The remembered girlfriend says in an off-screen voiceover, using a young adult female Mandarin voice, warm middle pitch, ordinary affectionate conversational delivery (S3). No visible person mouths these words. Deliver exactly this Mandarin line, naturally paced, and finish before the edit boundary: <d>[Chinese] 到了先告诉我一声。</d> No English translation, added reply, ad-lib or on-screen subtitle.
+
+By 7.4 seconds: End on persistent fire in the dark rain, leaving the modern-life loss unresolved. Sustain that endpoint through the remaining generated tail to 8.0000 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: A continuous bed of rain hiss, localized fire crackle and distant storm rumble persists throughout, with the fire quieter at wider camera distances. The remembered female voice is clear and intimate above distant fire and rain; no music. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A

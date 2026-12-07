@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 8.0000-second shot beginning exactly with <Picture 1>. Maintain the same left-seat captain and right-seat first officer, white pilot shirts, headsets, instrument panel, yokes and rain-streaked night windscreen. Movements stay small and anatomically coherent, with existing controls only.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 7.2 seconds: Warning pulses become more urgent. Both pilots lean forward slightly and fix their gaze beyond the rain-streaked windscreen; their existing grips and control positions remain coherent. Keep the action readable within the existing framing.
+
+There is no intelligible speech in this shot; breathing or nonverbal sounds follow the action only.
+
+By 7.4 seconds: Both are scanning the space ahead with obvious urgency. Sustain that endpoint through the remaining generated tail to 8.0000 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Faster nonverbal warning pulses, rain and low engine strain. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A

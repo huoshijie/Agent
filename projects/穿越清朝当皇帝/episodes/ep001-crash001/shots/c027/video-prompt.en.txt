@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 7.2917-second shot beginning exactly with <Picture 1>. Chest-up close-up of the same young Chinese man in charcoal jacket and grey shirt in the same blue window seat. Preserve the exact opening expression, face and warm reading light against the cool dim cabin; window remains at screen right. Hands and tray stay outside this crop. The neighbor is offscreen to screen left. Never reset an anxious face to a cheerful neutral pose.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 6.2 seconds: He takes a caught breath, tries and fails to form a reassuring smile, then looks toward the neighbor at screen left. A blink is followed by an expectant stillness. Keep the action readable within the existing framing.
+
+There is no intelligible speech in this shot; breathing or nonverbal sounds follow the action only.
+
+By 6.4 seconds: He is waiting anxiously for reassurance. Sustain that endpoint through the remaining generated tail to 7.2917 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. A sharp intake of breath over low cabin hum. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A

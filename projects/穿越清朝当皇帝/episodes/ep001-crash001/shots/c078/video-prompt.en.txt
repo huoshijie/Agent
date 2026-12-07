@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 5.1667-second shot beginning exactly with <Picture 1>. Keep exactly this one white wide-body twinjet, single dark-blue window stripe, blue tail, two attached engines and retracted gear in the opening, in storm night. Flight remains toward screen right. Start at the referenced airplane-to-mountain separation wherever visible, then progress according to the action. The explicit impact shot may physically destroy the aircraft after contact; other shots end before contact.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 4.2 seconds: From the close pre-impact opening, the nose strikes the mountainside once. The connected forward fuselage follows into the slope, with a brief orange ignition spreading from the actual contact region and debris thrown along the impact direction. No people or gore are visible. Keep the action readable within the existing framing.
+
+There is no intelligible speech in this shot; breathing or nonverbal sounds follow the action only.
+
+By 4.4 seconds: The impact has occurred and fire is beginning on the slope; no intact jet continues flying. Sustain that endpoint through the remaining generated tail to 5.1667 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: Exterior storm wind, rain and aircraft engine roar remain continuous, with impact sounds only in the explicitly described collision. One decisive impact and brief tearing roar, then a muffled low aftermath rather than repeated explosions. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A

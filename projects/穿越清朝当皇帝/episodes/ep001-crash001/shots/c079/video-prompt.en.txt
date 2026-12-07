@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 8.0000-second shot beginning exactly with <Picture 1>. Keep this same already-burning crash site on the steep wet forested mountain, white/blue wreck fragments, orange fire pockets, smoke and rain. No people or bodies are visible. Preserve wreck locations and do not introduce another impact or flying intact airplane.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 7.2 seconds: Begin after the impact, with already-burning wreckage. Flames grow along the visible debris and smoke folds upward while rain creates localized steam. The camera remains outside at a respectful medium-wide distance. Keep the action readable within the existing framing.
+
+There is no intelligible speech in this shot; breathing or nonverbal sounds follow the action only.
+
+By 7.4 seconds: Several connected fire pockets continue burning on the slope. Sustain that endpoint through the remaining generated tail to 8.0000 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: A continuous bed of rain hiss, localized fire crackle and distant storm rumble persists throughout, with the fire quieter at wider camera distances. Fire crackle, rain hiss and a low residual rumble; no screams or rescue voices. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A

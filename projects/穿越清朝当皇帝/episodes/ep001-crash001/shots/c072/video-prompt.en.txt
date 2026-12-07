@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 7.2917-second shot beginning exactly with <Picture 1>. Preserve the over-shoulder opening with the hero’s cheek and charcoal collar at left foreground, intact aircraft window at screen right, storm night and mountain outside. Do not turn this into an exterior camera or break the glass.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 6.2 seconds: From the over-shoulder window composition, the hero’s visible cheek turns slightly toward the rain. One cold flash reveals the dark mountainside approaching outside; window and cabin wall stay intact. Keep the action readable within the existing framing.
+
+There is no intelligible speech in this shot; breathing or nonverbal sounds follow the action only.
+
+By 6.4 seconds: His attention is fixed on the looming shape outside. Sustain that endpoint through the remaining generated tail to 7.2917 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. Enclosed wind rumble and a short breath, without dialogue. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A

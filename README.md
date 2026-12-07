@@ -1,8 +1,28 @@
 # H3 Novel Video
 
-用本地Mac mini上的mmh3制作《穿越清朝当皇帝》视频。当前新增 **storm001：雷雨夜航60秒**；h3-lab001提示词对照测试保留。
+用本地Mac mini上的mmh3制作《穿越清朝当皇帝》视频。当前制作 **crash001：夜航尽头，10分钟空难扩展版**；旧storm001与h3-lab001提示词测试保留。
 
-## 当前制作：雷雨夜航60秒 / storm001
+## 当前制作：夜航尽头10分钟 / crash001
+
+12场、81镜、600秒；逐镜H3提示词与29张独立首帧已就绪，包含男主、邻座、母子、乘务员的情绪阶段，结尾为撞山与大火。静态首帧已生成，H3视频需要在Mac mini实测。继续使用1344×768、24FPS、FastH3四步，保留H3原生音画；TTS仅预留，不自动烧录未核对字幕。
+
+[剧本与分镜](projects/穿越清朝当皇帝/episodes/ep001-crash001/剧本与分镜.md) · [首帧库](projects/穿越清朝当皇帝/episodes/ep001-crash001/first-frames.html) · [运行与目录说明](projects/穿越清朝当皇帝/episodes/ep001-crash001/README.md)
+
+开发Mac提交推送后，在Mac mini运行：
+
+```bash
+cd /Users/apple/Documents/qinchaohuangdi/Agent
+git pull
+bash scripts/crash10.sh check
+bash scripts/crash10.sh plan
+# 先看一场45秒；检查中文、口型、人物表演及环境声
+nohup bash scripts/crash10.sh scene A01 > crash10-A01-nohup.log 2>&1 < /dev/null &
+tail -f crash10-A01-nohup.log
+```
+
+A05可重点测试恐惧表演，A12测试撞山与大火：把scene后面的场次改为A05或A12。`scene`依次生成本场、收集、拼接；失败即停。`all`会重新生成全部81镜再拼接，`all --skip-generation`只收集已有匹配原片并拼接；完整命令见本版说明。各场共用本版选片记录，最终`assemble`可直接拼接已经选好的全片。旧入口保持原样，不用pilot.sh运行本版。
+
+## 历史制作：雷雨夜航60秒 / storm001
 
 新增独立8镜开场，首帧与中英文提示词已准备：雷雨夜航→近处闪电→通信干扰→乘客受惊→操纵异常→失控没入云中。成片60秒，1344×768、24FPS、四步，最长192帧，保留H3原声。TTS只预留配置位置，尚未接入；不自动叠加音乐或未经核对的字幕。h3-lab001 A/B/C和旧pilot002保持原样。
 
@@ -38,7 +58,7 @@ tail -f prompt-test-nohup.log
 
 ## 之前的49秒试片
 
-pilot002保留作历史比较；episode.py和pilot.sh的原入口仍指向它，本轮请使用上面的test-prompts.sh。
+pilot002保留作历史比较；episode.py和pilot.sh的原入口仍指向它。当前crash001使用crash10.sh；test-prompts.sh只用于历史A/B/C对照实验。
 
 旧25秒pilot001配置已删除，scripts/pilot.sh和episode.py默认入口均已切换到新版。Mac mini输出目录中的旧MP4不删除，新版使用独立目录，旧版选片和粗剪不会混入。
 

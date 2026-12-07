@@ -1,0 +1,613 @@
+{
+  "mode": "H3 native audio preserved by episode.py",
+  "post_tts": {
+    "enabled": false,
+    "backend": null,
+    "status": "reserved interface only, no speech synthesis implemented in this version"
+  },
+  "music": "N/A",
+  "voice_profiles": {
+    "S1": {
+      "name": "关绪青",
+      "voice": "a young adult male Mandarin voice, natural mid-low pitch, intimate and unforced"
+    },
+    "S2": {
+      "name": "邻座",
+      "voice": "a middle-aged male Mandarin voice, low pitch, slightly grainy and restrained"
+    },
+    "S3": {
+      "name": "女友",
+      "voice": "a young adult female Mandarin voice, warm middle pitch, ordinary affectionate conversational delivery"
+    },
+    "S4": {
+      "name": "乘务员",
+      "voice": "an adult female Mandarin voice, clear middle pitch and professional precise articulation"
+    },
+    "S5": {
+      "name": "母亲",
+      "voice": "an adult female Mandarin voice, soft middle pitch, natural maternal delivery"
+    },
+    "S6": {
+      "name": "孩子",
+      "voice": "a young boy Mandarin voice, light child pitch, natural articulation"
+    },
+    "S7": {
+      "name": "机长",
+      "voice": "a middle-aged male Mandarin voice, low pitch, slightly rough, concise controlled articulation"
+    },
+    "S8": {
+      "name": "副驾驶",
+      "voice": "a young adult male Mandarin voice, middle pitch, clipped precise articulation"
+    }
+  },
+  "cues": [
+    {
+      "shot": "c001",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Exterior storm wind, rain and aircraft engine roar remain continuous, with impact sounds only in the explicitly described collision. Distant low thunder recedes beneath continuous engine roar and wind.",
+      "verified": false
+    },
+    {
+      "shot": "c002",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Small paper and pen movement beneath steady enclosed engine and ventilation hum.",
+      "verified": false
+    },
+    {
+      "shot": "c003",
+      "speaker": "S3",
+      "expected_dialogue": "到北京了先告诉我一声，别一忙起来又忘了。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. A small phone-speaker playback texture is audible under the clear recorded voice.",
+      "verified": false
+    },
+    {
+      "shot": "c004",
+      "speaker": "S3",
+      "expected_dialogue": "回来以后，陪我去看房子。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Quiet recorded phone audio over the same cabin hum; no notification chimes.",
+      "verified": false
+    },
+    {
+      "shot": "c005",
+      "speaker": "S1",
+      "expected_dialogue": "知道了，回来就去。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Close natural speech and a soft breath; no dramatic music.",
+      "verified": false
+    },
+    {
+      "shot": "c006",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Steady cabin hum and faint paper movement below frame.",
+      "verified": false
+    },
+    {
+      "shot": "c007",
+      "speaker": "S2",
+      "expected_dialogue": "上飞机还工作？",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Relaxed nearby speech over continuous cabin ambience.",
+      "verified": false
+    },
+    {
+      "shot": "c008",
+      "speaker": "S1",
+      "expected_dialogue": "明天一早就要用，再看一遍。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Light close speech, faint sleeve movement and engine hum.",
+      "verified": false
+    },
+    {
+      "shot": "c009",
+      "speaker": "S2",
+      "expected_dialogue": "出差？第一次？",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Natural conversational cadence; no added passenger chatter.",
+      "verified": false
+    },
+    {
+      "shot": "c010",
+      "speaker": "S1",
+      "expected_dialogue": "嗯，毕业没多久。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Soft speech and a quiet exhale.",
+      "verified": false
+    },
+    {
+      "shot": "c011",
+      "speaker": "S1",
+      "expected_dialogue": "想把这趟做好。回去以后，也好商量结婚的事。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Clear conversational speech over the steady cabin bed.",
+      "verified": false
+    },
+    {
+      "shot": "c012",
+      "speaker": "S2",
+      "expected_dialogue": "那更得睡会儿，明天才有精神。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Gentle speech, fabric settling against seat and ventilation hum.",
+      "verified": false
+    },
+    {
+      "shot": "c013",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. A brief soft tray rattle aligns with the bump, then the normal engine bed returns.",
+      "verified": false
+    },
+    {
+      "shot": "c014",
+      "speaker": "S1",
+      "expected_dialogue": "吓我一跳。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Brief inhalation, soft speech and residual seat creak.",
+      "verified": false
+    },
+    {
+      "shot": "c015",
+      "speaker": "S2",
+      "expected_dialogue": "碰上气流了吧。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Unhurried speech and ordinary cabin hum.",
+      "verified": false
+    },
+    {
+      "shot": "c016",
+      "speaker": "S4",
+      "expected_dialogue": "遇到颠簸，请系好安全带。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Clear attendant voice, quiet clothing movement and ventilation.",
+      "verified": false
+    },
+    {
+      "shot": "c017",
+      "speaker": "S6",
+      "expected_dialogue": "妈妈，怎么了？",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Young child speech over a soft cabin bed.",
+      "verified": false
+    },
+    {
+      "shot": "c018",
+      "speaker": "S5",
+      "expected_dialogue": "有点晃，坐好就行。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Quiet maternal speech with engine and ventilation hum.",
+      "verified": false
+    },
+    {
+      "shot": "c019",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Rain on windscreen, low engines, ventilation and intermittent nonverbal radio static.",
+      "verified": false
+    },
+    {
+      "shot": "c020",
+      "speaker": "S8",
+      "expected_dialogue": "刚才那句没听清。",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Headset speech and broken static without recognizable English words.",
+      "verified": false
+    },
+    {
+      "shot": "c021",
+      "speaker": "S7",
+      "expected_dialogue": "再联系一次。",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Low clipped voice over rain and engine vibration.",
+      "verified": false
+    },
+    {
+      "shot": "c022",
+      "speaker": "S8",
+      "expected_dialogue": "呼叫管制，收到请回答。",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. The line ends in a short receiver hiss, with no fabricated response.",
+      "verified": false
+    },
+    {
+      "shot": "c023",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. One dry electrical click and a rougher receiver hiss beneath the rain.",
+      "verified": false
+    },
+    {
+      "shot": "c024",
+      "speaker": "S8",
+      "expected_dialogue": "信号不稳定。",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Short speech against intermittent static; no alarm chorus.",
+      "verified": false
+    },
+    {
+      "shot": "c025",
+      "speaker": "S7",
+      "expected_dialogue": "继续联系。",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Low voice, a faint grip-related creak and steady engine vibration.",
+      "verified": false
+    },
+    {
+      "shot": "c026",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. One low buffeting thud, tray rattle and a short distant gasp.",
+      "verified": false
+    },
+    {
+      "shot": "c027",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. A sharp intake of breath over low cabin hum.",
+      "verified": false
+    },
+    {
+      "shot": "c028",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Quiet breathing and one faint seat creak.",
+      "verified": false
+    },
+    {
+      "shot": "c029",
+      "speaker": "S1",
+      "expected_dialogue": "刚才……也算正常吗？",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Uneven close speech and a small swallow.",
+      "verified": false
+    },
+    {
+      "shot": "c030",
+      "speaker": "S2",
+      "expected_dialogue": "先坐稳。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Low brief speech under the cabin engine bed.",
+      "verified": false
+    },
+    {
+      "shot": "c031",
+      "speaker": "S1",
+      "expected_dialogue": "我还以为，就晃一下。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. A soft unfinished-sounding cadence and shallow breath.",
+      "verified": false
+    },
+    {
+      "shot": "c032",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Two spaced call bells, small gasps and steady ventilation.",
+      "verified": false
+    },
+    {
+      "shot": "c033",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. A short footstep and fabric rustle over the cabin hum.",
+      "verified": false
+    },
+    {
+      "shot": "c034",
+      "speaker": "S1",
+      "expected_dialogue": "我们还要这样飞多久？",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Close hesitant speech over low engine noise.",
+      "verified": false
+    },
+    {
+      "shot": "c035",
+      "speaker": "S4",
+      "expected_dialogue": "机组正在处理，您先坐好。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Clear restrained voice with cabin sound beneath it.",
+      "verified": false
+    },
+    {
+      "shot": "c036",
+      "speaker": "S1",
+      "expected_dialogue": "会不会有事？",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. A quieter question followed by a held breath.",
+      "verified": false
+    },
+    {
+      "shot": "c037",
+      "speaker": "S4",
+      "expected_dialogue": "请配合我们的指令。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Clear speech, a slight breath before the line and faint clothing movement.",
+      "verified": false
+    },
+    {
+      "shot": "c038",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. One small latch click and sleeve rustle, with engines still continuous.",
+      "verified": false
+    },
+    {
+      "shot": "c039",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. A small swallow and quieter breathing under the cabin hum.",
+      "verified": false
+    },
+    {
+      "shot": "c040",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Repeating short nonverbal caution pulses, rain and engine vibration.",
+      "verified": false
+    },
+    {
+      "shot": "c041",
+      "speaker": "S7",
+      "expected_dialogue": "响应不对。",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. One short caution pulse under a low controlled voice.",
+      "verified": false
+    },
+    {
+      "shot": "c042",
+      "speaker": "S8",
+      "expected_dialogue": "再确认一次。",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Clear short speech, soft receiver hiss and cockpit hum.",
+      "verified": false
+    },
+    {
+      "shot": "c043",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Rain, short caution pulses and low airframe vibration; no spoken English alarm.",
+      "verified": false
+    },
+    {
+      "shot": "c044",
+      "speaker": "S7",
+      "expected_dialogue": "联系上了吗？",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Low tense question over repeating caution and rain.",
+      "verified": false
+    },
+    {
+      "shot": "c045",
+      "speaker": "S8",
+      "expected_dialogue": "没有。",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. One clipped word, followed by receiver static.",
+      "verified": false
+    },
+    {
+      "shot": "c046",
+      "speaker": "S7",
+      "expected_dialogue": "我们正在处置异常，请保持就座。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Slightly filtered PA speech above enclosed engine and ventilation hum.",
+      "verified": false
+    },
+    {
+      "shot": "c047",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Small sleeve and phone-handling noises over low cabin hum.",
+      "verified": false
+    },
+    {
+      "shot": "c048",
+      "speaker": "S2",
+      "expected_dialogue": "给家里人？",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Quiet nearby question and tense cabin ambience.",
+      "verified": false
+    },
+    {
+      "shot": "c049",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. A small breath that never becomes a word.",
+      "verified": false
+    },
+    {
+      "shot": "c050",
+      "speaker": "S2",
+      "expected_dialogue": "先别吓他们。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Low gentle speech over engine hum.",
+      "verified": false
+    },
+    {
+      "shot": "c051",
+      "speaker": "S1",
+      "expected_dialogue": "我没想吓她。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Close fragile speech and a faint caught breath.",
+      "verified": false
+    },
+    {
+      "shot": "c052",
+      "speaker": "S1",
+      "expected_dialogue": "我就是……想听听她的声音。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Uneven intimate speech, a swallow and the continuous cabin bed.",
+      "verified": false
+    },
+    {
+      "shot": "c053",
+      "speaker": "S3",
+      "expected_dialogue": "回来以后，陪我去看房子。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Slight phone-speaker coloration on the remembered ordinary sentence.",
+      "verified": false
+    },
+    {
+      "shot": "c054",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. Uneven engine vibration, a faint panel rattle and shallow breathing.",
+      "verified": false
+    },
+    {
+      "shot": "c055",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. A low impact pulse and a sharp gasp align with the jolt; no explosion.",
+      "verified": false
+    },
+    {
+      "shot": "c056",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. A child’s sob and the mother’s short breath over ongoing cabin vibration.",
+      "verified": false
+    },
+    {
+      "shot": "c057",
+      "speaker": "S2",
+      "expected_dialogue": "坐稳！",
+      "native_sound_request": "Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. One urgent close shout followed by audible breathing.",
+      "verified": false
+    },
+    {
+      "shot": "c058",
+      "speaker": "S1",
+      "expected_dialogue": "刚才……刚才掉下去了。",
+      "native_sound_request": "Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. Broken breath-supported speech with a faint seat creak.",
+      "verified": false
+    },
+    {
+      "shot": "c059",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. A breath and swallow, without intelligible speech.",
+      "verified": false
+    },
+    {
+      "shot": "c060",
+      "speaker": "S4",
+      "expected_dialogue": "所有人保持就座！",
+      "native_sound_request": "Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. Clear projected attendant voice, scattered quieter gasps and enclosed engine noise.",
+      "verified": false
+    },
+    {
+      "shot": "c061",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Engine hum becomes steadier while his interrupted breath stays close.",
+      "verified": false
+    },
+    {
+      "shot": "c062",
+      "speaker": "S1",
+      "expected_dialogue": "是不是……稳了？",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Soft hesitant speech against a quieter engine bed.",
+      "verified": false
+    },
+    {
+      "shot": "c063",
+      "speaker": "S2",
+      "expected_dialogue": "再等等。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Two restrained words, close breathing and faint ventilation.",
+      "verified": false
+    },
+    {
+      "shot": "c064",
+      "speaker": "S6",
+      "expected_dialogue": "妈妈，我们什么时候到？",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. A small tearful child’s voice with one sniffle.",
+      "verified": false
+    },
+    {
+      "shot": "c065",
+      "speaker": "S5",
+      "expected_dialogue": "快了。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. A quiet maternal reply followed by uneven breathing.",
+      "verified": false
+    },
+    {
+      "shot": "c066",
+      "speaker": "S1",
+      "expected_dialogue": "我……",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. A small handling sound and one unfinished breathy word; no notification chatter.",
+      "verified": false
+    },
+    {
+      "shot": "c067",
+      "speaker": "S1",
+      "expected_dialogue": "我还没回去呢。",
+      "native_sound_request": "A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Fragile close speech followed by a breath rather than a long sob.",
+      "verified": false
+    },
+    {
+      "shot": "c068",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Faster nonverbal warning pulses, rain and low engine strain.",
+      "verified": false
+    },
+    {
+      "shot": "c069",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Breath, control creak and urgent warning pulses.",
+      "verified": false
+    },
+    {
+      "shot": "c070",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Exterior storm wind, rain and aircraft engine roar remain continuous, with impact sounds only in the explicitly described collision. Storm wind and a low thunder roll, with continuous distant engine sound.",
+      "verified": false
+    },
+    {
+      "shot": "c071",
+      "speaker": "S8",
+      "expected_dialogue": "前面！",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. One urgent Mandarin call over rain and warning tones.",
+      "verified": false
+    },
+    {
+      "shot": "c072",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. Enclosed wind rumble and a short breath, without dialogue.",
+      "verified": false
+    },
+    {
+      "shot": "c073",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. A failed breathy attempt at a word and shallow rapid breathing.",
+      "verified": false
+    },
+    {
+      "shot": "c074",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. One caught breath under the now louder airframe rumble.",
+      "verified": false
+    },
+    {
+      "shot": "c075",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous enclosed cockpit bed of low engine vibration, ventilation and rain against the windscreen persists, leaving space for radio static and voices. Engine strain, one warning pulse and a hard breath; no new speech.",
+      "verified": false
+    },
+    {
+      "shot": "c076",
+      "speaker": "S1",
+      "expected_dialogue": "我想回家。",
+      "native_sound_request": "Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. Very quiet intimate words over a subdued cabin rumble.",
+      "verified": false
+    },
+    {
+      "shot": "c077",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Exterior storm wind, rain and aircraft engine roar remain continuous, with impact sounds only in the explicitly described collision. Rising aerodynamic roar, rain and engine strain.",
+      "verified": false
+    },
+    {
+      "shot": "c078",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Exterior storm wind, rain and aircraft engine roar remain continuous, with impact sounds only in the explicitly described collision. One decisive impact and brief tearing roar, then a muffled low aftermath rather than repeated explosions.",
+      "verified": false
+    },
+    {
+      "shot": "c079",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous bed of rain hiss, localized fire crackle and distant storm rumble persists throughout, with the fire quieter at wider camera distances. Fire crackle, rain hiss and a low residual rumble; no screams or rescue voices.",
+      "verified": false
+    },
+    {
+      "shot": "c080",
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "A continuous bed of rain hiss, localized fire crackle and distant storm rumble persists throughout, with the fire quieter at wider camera distances. Steady fire, rain and distant thunder, without another impact.",
+      "verified": false
+    },
+    {
+      "shot": "c081",
+      "speaker": "S3",
+      "expected_dialogue": "到了先告诉我一声。",
+      "native_sound_request": "A continuous bed of rain hiss, localized fire crackle and distant storm rumble persists throughout, with the fire quieter at wider camera distances. The remembered female voice is clear and intimate above distant fire and rain; no music.",
+      "verified": false
+    }
+  ],
+  "subtitle_status": "expected draft only; not transcribed or automatically burned"
+}

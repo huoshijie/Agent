@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 8.0000-second shot beginning exactly with <Picture 1>. Readable close-up of the same middle-aged Chinese man with dark-rim glasses and navy jacket at his blue aisle seat. Hero is offscreen toward screen right. Preserve the starting expression and dim cabin lighting, without adding another face into the foreground.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 7.2 seconds: He begins to form a reassurance, then stops before producing a word. His eyes stay wet and wide; he presses his mouth closed, glances forward and cannot meet the hero’s eyes for long. Keep the action readable within the existing framing.
+
+There is no intelligible speech in this shot; breathing or nonverbal sounds follow the action only.
+
+By 7.4 seconds: He offers no denial or reassuring smile. Sustain that endpoint through the remaining generated tail to 8.0000 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: Enclosed engine rumble, ventilation and intermittent airframe rattle continue beneath the close breathing, with no unrelated background conversation. A breath and swallow, without intelligible speech. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A

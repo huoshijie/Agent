@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 7.2917-second shot beginning exactly with <Picture 1>. Chest-up close-up of the same young Chinese man in charcoal jacket and grey shirt in the same blue window seat. Preserve the exact opening expression, face and warm reading light against the cool dim cabin; window remains at screen right. Hands and tray stay outside this crop. The neighbor is offscreen to screen left. Never reset an anxious face to a cheerful neutral pose.
+
+During the first 0.6 seconds, let the referenced opening continue with environmental motion and, for visible people, natural breathing and a small blink; no sudden pose reset. From 0.6 seconds through 6.2 seconds: He lifts his eyes to the neighbor at screen left, gives a slightly embarrassed smile and answers. One small head inclination follows the explanation; keep his face readable. Keep the action readable within the existing framing.
+
+Around 1.0–3.5 seconds, The visible 关绪青 speaks with lip movements synchronized only to this line, using a young adult male Mandarin voice, natural mid-low pitch, intimate and unforced (S1). Other visible characters listen without mouthing the words. Deliver exactly this Mandarin line, naturally paced, and finish before the edit boundary: <d>[Chinese] 明天一早就要用，再看一遍。</d> No English translation, added reply, ad-lib or on-screen subtitle.
+
+By 6.4 seconds: He remains engaged in the conversation, less guarded. Sustain that endpoint through the remaining generated tail to 7.2917 seconds. No essential action or new line begins in that tail. Keep one composition, no cuts, freeze frames, teleporting props, new characters or unrequested camera swings. Restrained small camera vibration is allowed only when the described physical disturbance occurs.
+
+overall_soundscape: A continuous enclosed engine drone and soft ventilation hiss underlie the entire shot, quieter than the featured voice or small prop sounds. Light close speech, faint sleeve movement and engine hum. Local acoustic perspective stays consistent with this camera position, and spoken words remain clear above ambience. No additional intelligible background chatter or synthetic spoken alarms.
+
+non_diegetic_music: N/A
