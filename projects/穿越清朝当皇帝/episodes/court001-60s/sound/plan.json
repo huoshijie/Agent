@@ -1,0 +1,101 @@
+{
+  "mode": "H3 native audio; FFmpeg trims and concatenates only",
+  "voices": {
+    "S1": {
+      "name": "慈禧",
+      "description": "an elderly Chinese woman with a low-mid pitched Mandarin voice, slightly dry timbre, deliberate clipped diction and restrained imperious delivery"
+    },
+    "S2": {
+      "name": "成年光绪",
+      "description": "a young adult Chinese man with a mid-low pitched Mandarin voice, tight chest resonance, clear diction and a naturally forceful delivery"
+    },
+    "S3": {
+      "name": "奏事大臣",
+      "description": "an elderly Chinese man with a low, slightly breathy Mandarin voice, hesitant measured delivery and a brief catch of breath"
+    }
+  },
+  "post_tts": {
+    "enabled": false,
+    "backend": null,
+    "status": "reserved only; no external speech synthesis used"
+  },
+  "music": "N/A",
+  "subtitles": {
+    "enabled": false,
+    "status": "Expected dialogue is a script, not verified transcription; no automatic burn-in."
+  },
+  "cues": [
+    {
+      "shot": "q01",
+      "timeline_start": 0,
+      "timeline_end": 8,
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Quiet enclosed palace air and a faint distant courtyard ambience persist throughout. Silk sleeves, small bead contacts and one distant footstep have short stone-floor reverberation; the sound remains sparse, without modern machinery or intelligible background voices.",
+      "verified": false
+    },
+    {
+      "shot": "q02",
+      "timeline_start": 8,
+      "timeline_end": 16,
+      "speaker": "S1",
+      "expected_dialogue": "传旨，今日御膳，摆满汉全席。",
+      "native_sound_request": "A continuous quiet palace air bed sits beneath the action. A slight headdress-jewel tick and a single soft finger contact on the chair arm are audible in the same short indoor reverberation; no cheering, servants calling or banquet sounds begin yet.",
+      "verified": false
+    },
+    {
+      "shot": "q03",
+      "timeline_start": 16,
+      "timeline_end": 23,
+      "speaker": "S3",
+      "expected_dialogue": "太后，赈灾的银子，还没拨下来……",
+      "native_sound_request": "Low enclosed hall air continues without a modern hum. One close inhale, a small swallow and sleeve friction accompany the existing tablet grip, with light stone-floor resonance; surrounding people remain wordless.",
+      "verified": false
+    },
+    {
+      "shot": "q04",
+      "timeline_start": 23,
+      "timeline_end": 31,
+      "speaker": "S1",
+      "expected_dialogue": "哀家说的是御膳。照办。",
+      "native_sound_request": "The same sparse palace air and short indoor resonance continue. A small sleeve brush and a soft hand-to-armrest contact punctuate the restrained movement, followed by a clearly quieter pause without unrelated chatter.",
+      "verified": false
+    },
+    {
+      "shot": "q05",
+      "timeline_start": 31,
+      "timeline_end": 38,
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Quiet palace air is abruptly joined by one short chair scrape, a strong robe rustle and a sharp intake of breath as he rises. One softer offscreen gasp follows slightly later; there is no gunshot, explosion or spoken line.",
+      "verified": false
+    },
+    {
+      "shot": "q06",
+      "timeline_start": 38,
+      "timeline_end": 46,
+      "speaker": "S2",
+      "expected_dialogue": "祸国殃民的畜生，老子结果了你",
+      "native_sound_request": "Sparse palace air remains beneath tense breathing and a small robe/bead movement. The space has a short natural hall reverberation, without crowd chanting, laughter or any gunshot that could mask the words.",
+      "verified": false
+    },
+    {
+      "shot": "q07",
+      "timeline_start": 46,
+      "timeline_end": 53,
+      "speaker": "",
+      "expected_dialogue": "",
+      "native_sound_request": "Sparse hall air is broken by one short, clear sequence of automatic gun reports followed by naturally decaying palace echoes. A few staggered gasps, abrupt silk movement and one court-tablet knock accompany the reactions; the gunfire ends promptly, with no unrelated explosive barrage.",
+      "verified": false
+    },
+    {
+      "shot": "q08",
+      "timeline_start": 53,
+      "timeline_end": 60,
+      "speaker": "S2",
+      "expected_dialogue": "从今日起，朕亲政。",
+      "native_sound_request": "The firing is over; only very low palace air, subdued breathing and small robe movements remain in short natural indoor resonance. There are no new reports, screaming chorus, cheers or intelligible replies.",
+      "verified": false
+    }
+  ]
+}

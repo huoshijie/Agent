@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 7.2917-second shot beginning exactly in the pose shown in <Picture 1>. A slightly wider aftermath view of the exact same hall and left/right arrangement. Cixi is already slumped sideways in the same throne with eyes closed and remains motionless, her robe and chair concealing any injury. Guangxu remains standing at screen left with the same face, hat, robe and dark prop now held low. The same nearby officials are already crouched or kneeling with lowered heads. Do not reset to the calm court or seated emperor.
+
+From 0.0 to 1.0 seconds, he slowly lets his gaze move once across the nearest officials without moving away from his chair position. From 1.0 to 4.8 seconds, he gives the specified short order in a lower, controlled voice rather than another scream. His prop stays lowered and never points toward the camera. Cixi does not breathe, blink, sit upright or speak. The officials remain wordless and afraid, with only a small swallow or a slight shoulder settlement. From 4.8 to 6.4 seconds, his lips close, he holds his upright posture and the hall stays quiet. Keep the composition stable through the generated tail, with no new action or extra gunshot.
+
+The visible speaker, a young adult Chinese man with a mid-low pitched Mandarin voice, tight chest resonance, clear diction and a naturally forceful delivery (S2), speaks with natural lip movements synchronized only to the specified Mandarin line: <d>[Chinese] 从今日起，朕亲政。</d> Every other visible character remains wordless and does not mouth this line. Preserve the Chinese wording exactly, with no English translation, extra line or on-screen subtitle.
+
+End with: End on the standing emperor and silent court, Cixi still slumped, without returning to the opening or adding another attack. Sustain that endpoint naturally through 7.2917 seconds, without a frozen still or any new essential event in the tail after the 7-second edit boundary. No unrequested cuts, actor replacements, costume changes, duplicated weapons or sudden prop appearance.
+
+overall_soundscape: The firing is over; only very low palace air, subdued breathing and small robe movements remain in short natural indoor resonance. There are no new reports, screaming chorus, cheers or intelligible replies.
+
+non_diegetic_music: N/A

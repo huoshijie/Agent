@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 8.0000-second shot beginning exactly in the pose shown in <Picture 1>. A medium close-up of the same adult Guangxu already standing beside his lower side chair, same face, fine moustache, black court cap, black/gold dragon robe and pearl necklaces. He faces screen right toward Cixi offscreen and holds the exact same compact dark movie prop in a settled forward presentation across the lower frame. The camera is oblique to the prop, never directly in front of its muzzle. Preserve both natural hands, the prop shape and the existing position.
+
+From 0.0 to 0.8 seconds, his gaze locks, inner brows draw together and a short breath prepares the line. From 0.8 to 6.2 seconds, he delivers the specified accusation with visible anger, the first phrase tight and bitten out, the second louder and complete. His eyes stay on the offscreen Cixi; natural lip and jaw movements carry the performance rather than wild head shaking. His stance and prop remain steady without a complex repositioning. From 6.2 to 7.4 seconds, his lips close and his jaw stays tense. No shot is fired during the dialogue or its remaining tail.
+
+The visible speaker, a young adult Chinese man with a mid-low pitched Mandarin voice, tight chest resonance, clear diction and a naturally forceful delivery (S2), speaks with natural lip movements synchronized only to the specified Mandarin line: <d>[Chinese] 祸国殃民的畜生，老子结果了你</d> Every other visible character remains wordless and does not mouth this line. Preserve the Chinese wording exactly, with no English translation, extra line or on-screen subtitle.
+
+End with: The accusation is complete; Guangxu stays standing, facing right, his mouth closed and prop steady. Sustain that endpoint naturally through 8.0000 seconds, without a frozen still or any new essential event in the tail after the 8-second edit boundary. No unrequested cuts, actor replacements, costume changes, duplicated weapons or sudden prop appearance.
+
+overall_soundscape: Sparse palace air remains beneath tense breathing and a small robe/bead movement. The space has a short natural hall reverberation, without crowd chanting, laughter or any gunshot that could mask the words.
+
+non_diegetic_music: N/A

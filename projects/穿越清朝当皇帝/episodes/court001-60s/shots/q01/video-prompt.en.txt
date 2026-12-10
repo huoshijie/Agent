@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 8.0000-second shot beginning exactly in the pose shown in <Picture 1>. An oblique wide view of the same morning Qing court. Cixi sits upright on the raised principal throne at screen right. The adult Guangxu sits on the separate lower side chair at screen left behind a small table that obscures his lap. Adult male officials kneel in two staggered rows across the central floor, with several backs and partially hidden heads nearer the camera. Preserve both principal faces, their black-and-gold embroidered robes, pearl necklaces, headwear, all furniture, vermilion columns, warm high-window light and thin incense haze.
+
+From 0.0 to 1.0 seconds, continue the referenced calm waiting pose without freezing. From 1.0 to 5.5 seconds, the camera pushes in with small amplitude at slow speed, preserving the left/right arrangement. One nearby official gathers his already-visible sleeve a little; two other visible shoulders settle at different moments. Hidden hands and faces stay hidden. The emperor quietly keeps his attention toward the raised throne while Cixi holds her posture. From 5.5 to 7.4 seconds, let the small movements subside into waiting, with incense still drifting. No bowing wave, marching crowd or synchronized mass turn.
+
+There is no intelligible speech in this shot. Only the nonverbal sounds and physical sound events described above are heard; no invented Mandarin or English line.
+
+End with: The court is still waiting for an order, with both principals seated and nobody standing or firing. Sustain that endpoint naturally through 8.0000 seconds, without a frozen still or any new essential event in the tail after the 8-second edit boundary. No unrequested cuts, actor replacements, costume changes, duplicated weapons or sudden prop appearance.
+
+overall_soundscape: Quiet enclosed palace air and a faint distant courtyard ambience persist throughout. Silk sleeves, small bead contacts and one distant footstep have short stone-floor reverberation; the sound remains sparse, without modern machinery or intelligible background voices.
+
+non_diegetic_music: N/A

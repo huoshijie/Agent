@@ -1,0 +1,14 @@
+[
+  {
+    "file": "references/cixi-original.png",
+    "role": "慈禧：用户第一张参考图",
+    "source": "/var/folders/my/18dlwynj3_l9dvl6mnfd6_bw0000gn/T/codex-clipboard-d9bea3a6-2618-4268-b8c8-0c2dab09c5d3.png",
+    "sha256": "6030f2d24435dff8ccdc3c076441e90ed7f954c0daf5ecf76bf878761207ff10"
+  },
+  {
+    "file": "references/guangxu-original.jpeg",
+    "role": "成年光绪：用户第二张参考图",
+    "source": "/Users/huoshijie/Downloads/downloaded-image-2.jpeg",
+    "sha256": "1eb795b1376d6a9861b88b989f91bbeb872359b934b5dac7f116d4eae0310095"
+  }
+]

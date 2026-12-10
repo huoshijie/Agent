@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 7.2917-second shot beginning exactly in the pose shown in <Picture 1>. The same adult Guangxu sits in his lower side chair, black rounded court cap, fine narrow moustache, pearl court beads and dark black/gold embroidered dragon robe. He looks toward Cixi offscreen at screen right. The same compact matte-black unbranded submachine-gun movie prop is already lying across his lap, barrel directed toward screen right, supported by one visible hand; the other hand begins on his chair arm. No weapon materializes from empty air.
+
+From 0.0 to 0.8 seconds, he fixes his eyes toward screen right and tightens his jaw, lips closed. From 0.8 to 3.3 seconds, he rises abruptly from the chair in one coherent movement, retaining the already-visible prop in his supporting hand and keeping it low rather than firing. His free hand leaves the existing armrest naturally as he stands. From 3.3 to 5.8 seconds, his robe settles and he steadies his stance facing the same offscreen target. The camera tilts up with small amplitude at normal speed only enough to keep his face and upper body framed. By 6.4 seconds he is fully upright and still; no new dialogue or aiming manipulation is added.
+
+There is no intelligible speech in this shot. Only the nonverbal sounds and physical sound events described above are heard; no invented Mandarin or English line.
+
+End with: Guangxu stands at his original side-chair position, lips closed, holding the same prop low and facing Cixi. Sustain that endpoint naturally through 7.2917 seconds, without a frozen still or any new essential event in the tail after the 7-second edit boundary. No unrequested cuts, actor replacements, costume changes, duplicated weapons or sudden prop appearance.
+
+overall_soundscape: Quiet palace air is abruptly joined by one short chair scrape, a strong robe rustle and a sharp intake of breath as he rises. One softer offscreen gasp follows slightly later; there is no gunshot, explosion or spoken line.
+
+non_diegetic_music: N/A

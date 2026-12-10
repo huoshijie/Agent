@@ -1,0 +1,202 @@
+{
+  "tool": "built-in image_gen",
+  "images": [
+    {
+      "shot": "q01",
+      "source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-12ae49a1-d195-4125-9aa4-0107012e94f2.png",
+      "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. Image 1 is the elderly Empress Dowager Cixi identity/costume reference, ornate black floral headdress, pearl strands and richly embroidered dark robe. Image 2 is the adult Guangxu Emperor identity/costume reference, black rounded Qing court cap, delicate narrow moustache, court-bead necklace and muted gold dragon robe. Compose a wide oblique view from the court entrance. Cixi sits upright on the raised principal throne at SCREEN RIGHT; Guangxu sits on a separate lower side-chair at SCREEN LEFT, looking toward Cixi. A small side table obscures his lap at this distance. Kneeling adult male officials in dark-blue Qing court robes and red-topped hats form two staggered rows across the center, some faces partially visible, hands holding court tablets. All are calm and awaiting the order. Cixi and Guangxu are spatially separated but recognizable, no extra emperor or duplicated principal characters. No weapon visible in this establishing composition.",
+      "reference_images": [
+        "/var/folders/my/18dlwynj3_l9dvl6mnfd6_bw0000gn/T/codex-clipboard-d9bea3a6-2618-4268-b8c8-0c2dab09c5d3.png",
+        "/Users/huoshijie/Downloads/downloaded-image-2.jpeg"
+      ],
+      "tool": "built-in image_gen",
+      "prompt_history": [
+        {
+          "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. Image 1 is the elderly Empress Dowager Cixi identity/costume reference, ornate black floral headdress, pearl strands and richly embroidered dark robe. Image 2 is the adult Guangxu Emperor identity/costume reference, black rounded Qing court cap, delicate narrow moustache, court-bead necklace and muted gold dragon robe. Compose a wide oblique view from the court entrance. Cixi sits upright on the raised principal throne at SCREEN RIGHT; Guangxu sits on a separate lower side-chair at SCREEN LEFT, looking toward Cixi. A small side table obscures his lap at this distance. Kneeling adult male officials in dark-blue Qing court robes and red-topped hats form two staggered rows across the center, some faces partially visible, hands holding court tablets. All are calm and awaiting the order. Cixi and Guangxu are spatially separated but recognizable, no extra emperor or duplicated principal characters. No weapon visible in this establishing composition.",
+          "reference_images": [
+            "/var/folders/my/18dlwynj3_l9dvl6mnfd6_bw0000gn/T/codex-clipboard-d9bea3a6-2618-4268-b8c8-0c2dab09c5d3.png",
+            "/Users/huoshijie/Downloads/downloaded-image-2.jpeg"
+          ],
+          "status": "used_for_saved_image"
+        }
+      ],
+      "file": "shots/q01/first-frame.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "e90a7ad3a79a82c3739c508d63126b38c6b42aeda3cefd45615915f346027b2a"
+    },
+    {
+      "shot": "q02",
+      "source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-57dfb810-418f-45f4-bd32-ca5d2783cb66.png",
+      "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. The supplied portrait is Cixi's facial identity and ceremonial costume guide. New chest-up medium close-up: this SAME elderly Chinese woman sits upright on a dark-gold throne at screen right, facing slightly toward SCREEN LEFT where the court and emperor are offscreen. Same ornate black floral headdress with pearl ornaments, elaborate dark embroidered robe and long pearl necklaces. Her mouth is closed, chin slightly high, gaze firm and entitled, one natural hand resting on the throne arm at lower frame edge. Background is softly defocused vermilion column and gold carving. No other sharp foreground face. Do not make her young, glamorous, screaming or already injured.",
+      "reference_images": [
+        "/var/folders/my/18dlwynj3_l9dvl6mnfd6_bw0000gn/T/codex-clipboard-d9bea3a6-2618-4268-b8c8-0c2dab09c5d3.png",
+        "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-12ae49a1-d195-4125-9aa4-0107012e94f2.png"
+      ],
+      "tool": "built-in image_gen",
+      "prompt_history": [
+        {
+          "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. The supplied portrait is Cixi's facial identity and ceremonial costume guide. New chest-up medium close-up: this SAME elderly Chinese woman sits upright on a dark-gold throne at screen right, facing slightly toward SCREEN LEFT where the court and emperor are offscreen. Same ornate black floral headdress with pearl ornaments, elaborate dark embroidered robe and long pearl necklaces. Her mouth is closed, chin slightly high, gaze firm and entitled, one natural hand resting on the throne arm at lower frame edge. Background is softly defocused vermilion column and gold carving. No other sharp foreground face. Do not make her young, glamorous, screaming or already injured.",
+          "reference_images": [
+            "/var/folders/my/18dlwynj3_l9dvl6mnfd6_bw0000gn/T/codex-clipboard-d9bea3a6-2618-4268-b8c8-0c2dab09c5d3.png"
+          ],
+          "status": "failed_network_no_saved_image"
+        },
+        {
+          "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. The supplied portrait is Cixi's facial identity and ceremonial costume guide. New chest-up medium close-up: this SAME elderly Chinese woman sits upright on a dark-gold throne at screen right, facing slightly toward SCREEN LEFT where the court and emperor are offscreen. Same ornate black floral headdress with pearl ornaments, elaborate dark embroidered robe and long pearl necklaces. Her mouth is closed, chin slightly high, gaze firm and entitled, one natural hand resting on the throne arm at lower frame edge. Background is softly defocused vermilion column and gold carving. No other sharp foreground face. Do not make her young, glamorous, screaming or already injured.",
+          "reference_images": [
+            "/var/folders/my/18dlwynj3_l9dvl6mnfd6_bw0000gn/T/codex-clipboard-d9bea3a6-2618-4268-b8c8-0c2dab09c5d3.png",
+            "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-12ae49a1-d195-4125-9aa4-0107012e94f2.png"
+          ],
+          "status": "used_for_saved_image"
+        }
+      ],
+      "file": "shots/q02/first-frame.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "7d1d5abf997942b5d55320c0432d4149444a0a1285760ed05308580d3911b0e8"
+    },
+    {
+      "shot": "q03",
+      "source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-d965d60c-7be1-467d-aef3-cfbfb21c3b5a.png",
+      "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. The supplied reference is the exact palace, light and costume continuity guide. Reframe to a readable front three-quarter medium close-up of ONE elderly male Qing minister from the kneeling rows, a distinct man about 60 with greying narrow beard, dark-blue embroidered official robe, red-topped court hat, holding one plain ivory-colored court tablet with two natural hands. He remains kneeling on the same stone floor, looking slightly UP toward SCREEN RIGHT where Cixi's dais is outside frame. Lips closed, brows drawn with apprehension, a swallowed worry before speaking. Two other officials can appear softly defocused behind, no emperor-like young face, no extra hands, no one standing.",
+      "reference_images": [
+        "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-12ae49a1-d195-4125-9aa4-0107012e94f2.png"
+      ],
+      "tool": "built-in image_gen",
+      "prompt_history": [
+        {
+          "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. The supplied reference is the exact palace, light and costume continuity guide. Reframe to a readable front three-quarter medium close-up of ONE elderly male Qing minister from the kneeling rows, a distinct man about 60 with greying narrow beard, dark-blue embroidered official robe, red-topped court hat, holding one plain ivory-colored court tablet with two natural hands. He remains kneeling on the same stone floor, looking slightly UP toward SCREEN RIGHT where Cixi's dais is outside frame. Lips closed, brows drawn with apprehension, a swallowed worry before speaking. Two other officials can appear softly defocused behind, no emperor-like young face, no extra hands, no one standing.",
+          "reference_images": [
+            "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-12ae49a1-d195-4125-9aa4-0107012e94f2.png"
+          ],
+          "status": "used_for_saved_image"
+        }
+      ],
+      "file": "shots/q03/first-frame.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "4ef80bdeeffe13cbd8d8958177d3492210d3e64ff68c879630854c7271546821"
+    },
+    {
+      "shot": "q04",
+      "source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-28e678f1-0816-4c55-9380-4173fd438dc3.png",
+      "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. Use Image 1 as EXACT Cixi facial identity, headdress, pearl jewelry, embroidered black/gold robe, throne upholstery and lighting reference. Create a tighter chest-up close-up of the SAME elderly woman, on the same chair. Her head and BOTH eyes now turn slightly and unmistakably toward SCREEN LEFT to address the offscreen kneeling court, not toward screen right or the lens. Her chin is high, lips closed and eyes coldly narrowed before a dismissive reply. Keep one natural hand near the existing armrest at the lower edge; no pointing yet. Same gold carving and defocused red column behind, no new person, weapon, injury or younger face.",
+      "reference_images": [
+        "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-57dfb810-418f-45f4-bd32-ca5d2783cb66.png"
+      ],
+      "tool": "built-in image_gen",
+      "prompt_history": [
+        {
+          "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. Use Image 1 as EXACT Cixi facial identity, headdress, pearl jewelry, embroidered black/gold robe, throne upholstery and lighting reference. Create a tighter chest-up close-up of the SAME elderly woman, on the same chair. Her head and BOTH eyes now turn slightly and unmistakably toward SCREEN LEFT to address the offscreen kneeling court, not toward screen right or the lens. Her chin is high, lips closed and eyes coldly narrowed before a dismissive reply. Keep one natural hand near the existing armrest at the lower edge; no pointing yet. Same gold carving and defocused red column behind, no new person, weapon, injury or younger face.",
+          "reference_images": [
+            "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-57dfb810-418f-45f4-bd32-ca5d2783cb66.png"
+          ],
+          "status": "used_for_saved_image"
+        }
+      ],
+      "file": "shots/q04/first-frame.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "315e4a5bf71b7b3f83cdbe65a437ed6c8625527a0cba3cf8a2d30f573128e522"
+    },
+    {
+      "shot": "q05",
+      "source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-2085de9f-870a-416a-8ec1-64cbdfff7452.png",
+      "prompt": "Edit this image with ONE background correction only. Keep the seated Guangxu in the left foreground EXACTLY as is: same face, gaze toward screen right, black cap, black/gold robe, pearls, two hands, original side chair and same already-visible compact dark movie prop across his lap. In the upper-right BACKGROUND only, remove the distracting empty large throne seat and replace that region with softly defocused golden carved wall paneling, consistent with the surrounding red/gold Qing palace and morning lighting. Do not add a person there, do not move or remove the foreground side chair, and do not alter the gun or seated pose. Maintain same landscape 16:9 framing, no text or wounds.",
+      "reference_images": [
+        "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-d0d0b473-bae8-41c6-9287-c2df294acb37.png"
+      ],
+      "tool": "built-in image_gen",
+      "prompt_history": [
+        {
+          "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. The supplied portrait is the adult Guangxu Emperor's exact facial identity and court-costume guide. Medium shot from his front-right side: the SAME young adult Chinese man with fine narrow moustache, black rounded court cap, dark embroidered dragon robe in muted gold and pearl court necklace, seated on a separate lower dark-gold side-chair at SCREEN LEFT, looking toward SCREEN RIGHT at Cixi offscreen. A single compact matte-black unbranded submachine-gun movie prop rests horizontally across his lap, supported by one natural hand; his other hand rests on his own chair arm. The prop is already present in the still, not materializing later; no muzzle flash or aiming at camera. His jaw is tense and lips closed, posture ready to rise but still fully seated. Keep robe folds and two natural hands legible. No additional weapon, bandolier, modern soldier outfit or modern room.",
+          "reference_images": [
+            "/Users/huoshijie/Downloads/downloaded-image-2.jpeg"
+          ],
+          "status": "used_for_saved_image"
+        },
+        {
+          "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. Edit Image 1 with the palace continuity of Image 2. Keep Image 1's EXACT Guangxu face, adult age, moustache, black court cap, black/gold dragon robe, pearl necklace, lower side chair, same already-visible matte-black compact submachine-gun movie prop resting across his lap with barrel toward screen right, and anatomically natural hands. Change his gaze and head orientation ONLY enough so that he now looks unmistakably toward SCREEN RIGHT at Cixi offscreen, not toward screen left. Both eyes follow that right-side eye line. Keep him fully seated, lips closed and jaw tight, ready to rise. Crop or softly blur the distant throne so an empty main throne is not a distracting plot statement. No firing, no new prop or new person.",
+          "reference_images": [
+            "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-5a3d3846-f976-42c5-9785-92d9ab75adff.png",
+            "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-12ae49a1-d195-4125-9aa4-0107012e94f2.png"
+          ],
+          "status": "used_for_saved_image"
+        }
+      ],
+      "file": "shots/q05/first-frame.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "908d92e5b375fcd5ca06103c832acdbc73c1f4222f7b070a6d463bc71ddf7b45"
+    },
+    {
+      "shot": "q06",
+      "source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-b667aab8-fd06-4db9-bcdf-3ce092aa5800.png",
+      "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. Image 1 provides EXACT adult Guangxu identity, hat, fine narrow moustache, black/gold dragon robe, pearl necklaces, matte-black compact submachine-gun movie prop and color/light. Image 2 is palace layout continuity. New medium shot from head to below waist: Guangxu is NOW FULLY STANDING at screen left beside the same lower chair. He faces and looks firmly toward SCREEN RIGHT at Cixi offscreen. Two natural hands already hold the SAME movie prop across lower frame, barrel directed toward screen right and away from the camera. The prop is the identical black metal compact model with same straight magazine and barrel proportions, not an assault rifle or wooden-stock replacement. Mouth closed, brows drawn, jaw tight, ready to deliver an angry line; no muzzle flash or firing yet. Frame him large enough to read his face and keep the background throne outside crop, with only soft red-column/gold-carving context. No second emperor or extra weapon.",
+      "reference_images": [
+        "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-d0d0b473-bae8-41c6-9287-c2df294acb37.png",
+        "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-12ae49a1-d195-4125-9aa4-0107012e94f2.png"
+      ],
+      "tool": "built-in image_gen",
+      "prompt_history": [
+        {
+          "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. Image 1 provides EXACT adult Guangxu identity, hat, fine narrow moustache, black/gold dragon robe, pearl necklaces, matte-black compact submachine-gun movie prop and color/light. Image 2 is palace layout continuity. New medium shot from head to below waist: Guangxu is NOW FULLY STANDING at screen left beside the same lower chair. He faces and looks firmly toward SCREEN RIGHT at Cixi offscreen. Two natural hands already hold the SAME movie prop across lower frame, barrel directed toward screen right and away from the camera. The prop is the identical black metal compact model with same straight magazine and barrel proportions, not an assault rifle or wooden-stock replacement. Mouth closed, brows drawn, jaw tight, ready to deliver an angry line; no muzzle flash or firing yet. Frame him large enough to read his face and keep the background throne outside crop, with only soft red-column/gold-carving context. No second emperor or extra weapon.",
+          "reference_images": [
+            "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-d0d0b473-bae8-41c6-9287-c2df294acb37.png",
+            "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-12ae49a1-d195-4125-9aa4-0107012e94f2.png"
+          ],
+          "status": "used_for_saved_image"
+        }
+      ],
+      "file": "shots/q06/first-frame.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "57c406bf105f1ebc97949af6d31221bb6d232333f72d027a0c2f044026de4aea"
+    },
+    {
+      "shot": "q07",
+      "source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-eb8ab969-6c8b-4145-8f5c-ae13d364d2eb.png",
+      "prompt": "Edit this image with ONE local correction only: replace Guangxu's visible modern athletic sneakers at bottom left with plain period-style black cloth Qing court boots with dark simple soles. Preserve EXACTLY everything else: same adult Guangxu face, standing pose, black/gold robe, hat, single compact dark movie prop pointing toward screen right, Cixi seated upright at right, officials, palace, light, camera framing and no firing. Do not change either face, weapon, hands, headdress or body positions. One landscape 16:9 photorealistic still, no blood or text.",
+      "reference_images": [
+        "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-39b749ed-1b79-430d-8d41-86d8c3c0899d.png"
+      ],
+      "tool": "built-in image_gen",
+      "prompt_history": [
+        {
+          "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. Image 1 is the authoritative hall layout and both principal identities; Image 2 provides EXACT adult Guangxu face, costume and the ONE compact matte-black movie submachine gun. Create a SIDE-ON MEDIUM-WIDE composition before any gunshot: Guangxu is fully standing at SCREEN LEFT near his original lower chair, face recognizably the same, two natural hands already holding the same compact black prop pointed toward SCREEN RIGHT. Elderly Cixi is still UPRIGHT AND UNINJURED on the raised principal gold throne at SCREEN RIGHT, same face, floral headdress, dark embroidered robe and pearls as Image 1. Keep both faces legible, Cixi glancing toward screen left, three or four kneeling dark-blue-robed officials only at near frame edges, clear empty sightline between principals. Same warm morning beams, red pillars, thin incense and stone floor. This is precisely the opening BEFORE a short fictional movie burst; NO muzzle flash, smoke blast, collapse, wounds, blood, corpses or modern soldiers yet. Maintain one correct weapon, no duplicate gun or heads, no modern extra furniture.",
+          "reference_images": [
+            "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-12ae49a1-d195-4125-9aa4-0107012e94f2.png",
+            "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-d0d0b473-bae8-41c6-9287-c2df294acb37.png"
+          ],
+          "status": "used_for_saved_image"
+        }
+      ],
+      "file": "shots/q07/first-frame.png",
+      "width": 1671,
+      "height": 941,
+      "sha256": "eb387d5d5f7551200f8b1fd493194f3068b6905d7c40f5a9d9fc85efca43f84b"
+    },
+    {
+      "shot": "q08",
+      "source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-c9c01a76-5342-4cf2-b22c-92d9ff978861.png",
+      "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. Use the reference as the EXACT composition, both principal identities, clothing, one compact dark movie prop, kneeling officials, red/gold palace and warm morning light. Create a slightly WIDER AFTERMATH first frame, not the firing instant. Guangxu remains STANDING at SCREEN LEFT next to his original lower chair, same adult face, hat, moustache, dark dragon robe and pearls; the same one prop is NOW LOWERED with barrel angled safely down toward the floor, not aimed at anyone or camera. His lips are closed, face stern and controlled, his footwear is plain black Qing cloth boots without modern athletic soles. Cixi at SCREEN RIGHT has ALREADY SLUMPED SIDEWAYS into the throne arm, head tilted and eyes fully CLOSED, completely limp and still, same elderly face, headdress, pearls and long robe, no upright attentive posture. Robe/chair conceal any injury, NO blood, visible wounds, exposed injuries or gore. The same nearby officials are kneeling and hunching with heads lowered, naturally frightened, no new people or standing officials. No muzzle flashes, explosion or second weapon. This is the opening for the final quiet order, AFTER the fictional attack.",
+      "reference_images": [
+        "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-eb8ab969-6c8b-4145-8f5c-ae13d364d2eb.png"
+      ],
+      "tool": "built-in image_gen",
+      "prompt_history": [
+        {
+          "prompt": "Use case: historical-scene / identity-preserve. Create ONE landscape 16:9 live-action photorealistic cinematic FIRST FRAME for an alternate-history Qing court short, in natural muted color, not a collage or storyboard grid. This is the visible opening pose before later motion. Preserve faces from the supplied portraits as the named character references, with natural skin and age, not a new actor. Same morning palace hall: vermilion columns, carved dark-gold wood, golden throne upholstery, grey stone floor, warm soft daylight from high windows, thin incense haze. Maintain believable human anatomy, robe materials and fixed furniture. No captions, added logos, modern screens, blood or wounds. Keep all readable writing outside the scene. Use the reference as the EXACT composition, both principal identities, clothing, one compact dark movie prop, kneeling officials, red/gold palace and warm morning light. Create a slightly WIDER AFTERMATH first frame, not the firing instant. Guangxu remains STANDING at SCREEN LEFT next to his original lower chair, same adult face, hat, moustache, dark dragon robe and pearls; the same one prop is NOW LOWERED with barrel angled safely down toward the floor, not aimed at anyone or camera. His lips are closed, face stern and controlled, his footwear is plain black Qing cloth boots without modern athletic soles. Cixi at SCREEN RIGHT has ALREADY SLUMPED SIDEWAYS into the throne arm, head tilted and eyes fully CLOSED, completely limp and still, same elderly face, headdress, pearls and long robe, no upright attentive posture. Robe/chair conceal any injury, NO blood, visible wounds, exposed injuries or gore. The same nearby officials are kneeling and hunching with heads lowered, naturally frightened, no new people or standing officials. No muzzle flashes, explosion or second weapon. This is the opening for the final quiet order, AFTER the fictional attack.",
+          "reference_images": [
+            "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-eb8ab969-6c8b-4145-8f5c-ae13d364d2eb.png"
+          ]
+        }
+      ],
+      "file": "shots/q08/first-frame.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "bec9489c1674a9f2c558d5e6f523765439e8d1c3bd680ebfd6838dd1463f691e"
+    }
+  ]
+}

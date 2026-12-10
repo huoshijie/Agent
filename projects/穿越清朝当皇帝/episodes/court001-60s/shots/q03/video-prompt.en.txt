@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 7.2917-second shot beginning exactly in the pose shown in <Picture 1>. A front three-quarter medium close-up of the same elderly male official kneeling on the grey stone floor, dark-blue embroidered court robe, red-topped Qing hat, narrow greying beard and one plain pale court tablet held in both visible hands. His eye line rises toward Cixi offscreen at screen right. Keep the other officials softly defocused, with no extra emperor face in this composition.
+
+From 0.0 to 0.8 seconds, he swallows and draws a small breath, tightening his existing two-handed hold on the tablet. From 0.8 to 5.8 seconds, he gives the hesitant report, lifting his eyes only briefly before lowering them on the unfinished-sounding end. The words are not interrupted by another person or by an edit. Two partly visible officials behind him lower their eyes a fraction later; they do not mouth his line. From 5.8 to 6.4 seconds, he closes his lips and waits fearfully, still kneeling. No new prostration or standing.
+
+The visible speaker, an elderly Chinese man with a low, slightly breathy Mandarin voice, hesitant measured delivery and a brief catch of breath (S3), speaks with natural lip movements synchronized only to the specified Mandarin line: <d>[Chinese] 太后，赈灾的银子，还没拨下来……</d> Every other visible character remains wordless and does not mouth this line. Preserve the Chinese wording exactly, with no English translation, extra line or on-screen subtitle.
+
+End with: The official remains kneeling, tablet held steady, eyes lowered after an unwelcome report. Sustain that endpoint naturally through 7.2917 seconds, without a frozen still or any new essential event in the tail after the 7-second edit boundary. No unrequested cuts, actor replacements, costume changes, duplicated weapons or sudden prop appearance.
+
+overall_soundscape: Low enclosed hall air continues without a modern hum. One close inhale, a small swallow and sleeve friction accompany the existing tablet grip, with light stone-floor resonance; surrounding people remain wordless.
+
+non_diegetic_music: N/A

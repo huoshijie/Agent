@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 7.2917-second shot beginning exactly in the pose shown in <Picture 1>. A side-on medium-wide view in the same hall: the same adult Guangxu stands at screen left beside his lower chair, already holding the same dark prop toward the raised throne at screen right. Cixi is initially upright and uninjured on that throne, in the same headdress, pearls and robe. A few officials remain kneeling at the frame edges, and all geometry matches the prior palace. This first frame is before firing and before Cixi collapses.
+
+From 0.0 to 1.6 seconds, hold the tense pre-fire arrangement with natural breathing only. Around 1.6 to 2.5 seconds, one short automatic burst produces a few brief muzzle flashes and a single compact sequence of gun reports; do not turn this into sustained spraying or repeat it later. Cixi is fatally struck: her upper torso jolts back against the existing chair, then loses support and slumps sideways into its arm, her headpiece swaying once before settling. There are no visible wounds, blood or exposed injuries. The nearest visible official hunches and lowers his head at the first report; two farther visible heads duck a fraction later, retaining occlusion. From 2.5 to 5.8 seconds, Guangxu stays in place as the burst stops, Cixi remains slumped and motionless, and the officials hold their alarmed poses. By 6.4 seconds the action has settled. No one stands up again, no second burst, no slow-motion replay or cut.
+
+There is no intelligible speech in this shot. Only the nonverbal sounds and physical sound events described above are heard; no invented Mandarin or English line.
+
+End with: Cixi is slumped motionless in her throne, Guangxu remains standing at left, and the court has recoiled in fear. Sustain that endpoint naturally through 7.2917 seconds, without a frozen still or any new essential event in the tail after the 7-second edit boundary. No unrequested cuts, actor replacements, costume changes, duplicated weapons or sudden prop appearance.
+
+overall_soundscape: Sparse hall air is broken by one short, clear sequence of automatic gun reports followed by naturally decaying palace echoes. A few staggered gasps, abrupt silk movement and one court-tablet knock accompany the reactions; the gunfire ends promptly, with no unrelated explosive barrage.
+
+non_diegetic_music: N/A

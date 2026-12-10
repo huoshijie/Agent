@@ -1,0 +1,184 @@
+{
+  "title": "朝堂惊变 / court001-60s（架空历史原生音画）",
+  "revision": "court001-v1",
+  "audio_mode": "native_required",
+  "story_note": "用户提供慈禧与成年光绪肖像为人物参考。架空历史：满汉全席命令与赈灾奏报发生冲突，光绪持现代冲锋枪击倒慈禧并宣布亲政；非真实史实。",
+  "shots": [
+    {
+      "name": "q01",
+      "title": "早朝的秩序",
+      "width": 1344,
+      "height": 768,
+      "frames": 192,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/q01/first-frame.png",
+      "prompt_file": "shots/q01/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 8
+      },
+      "timeline_start": 0,
+      "timeline_end": 8,
+      "expected_speaker": "",
+      "expected_dialogue": "",
+      "start_state": "An oblique wide view of the same morning Qing court. Cixi sits upright on the raised principal throne at screen right. The adult Guangxu sits on the separate lower side chair at screen left behind a small table that obscures his lap. Adult male officials kneel in two staggered rows across the central floor, with several backs and partially hidden heads nearer the camera. Preserve both principal faces, their black-and-gold embroidered robes, pearl necklaces, headwear, all furniture, vermilion columns, warm high-window light and thin incense haze.",
+      "end_state": "The court is still waiting for an order, with both principals seated and nobody standing or firing.",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "q02",
+      "title": "满汉全席的命令",
+      "width": 1344,
+      "height": 768,
+      "frames": 192,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/q02/first-frame.png",
+      "prompt_file": "shots/q02/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 8
+      },
+      "timeline_start": 8,
+      "timeline_end": 16,
+      "expected_speaker": "S1",
+      "expected_dialogue": "传旨，今日御膳，摆满汉全席。",
+      "start_state": "A chest-up medium close-up of the same elderly Cixi, seated on the same raised dark-gold throne, ornate black floral headdress, hanging ornaments, dark embroidered robe and pearl necklaces. She addresses the court offscreen toward screen left. Preserve her age, facial proportions, the hand already on the throne arm, soft warm daylight and defocused red/gold hall.",
+      "end_state": "Cixi remains seated, chin high and mouth closed, expecting the order to be obeyed.",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "q03",
+      "title": "不敢说完的奏报",
+      "width": 1344,
+      "height": 768,
+      "frames": 175,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/q03/first-frame.png",
+      "prompt_file": "shots/q03/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 7
+      },
+      "timeline_start": 16,
+      "timeline_end": 23,
+      "expected_speaker": "S3",
+      "expected_dialogue": "太后，赈灾的银子，还没拨下来……",
+      "start_state": "A front three-quarter medium close-up of the same elderly male official kneeling on the grey stone floor, dark-blue embroidered court robe, red-topped Qing hat, narrow greying beard and one plain pale court tablet held in both visible hands. His eye line rises toward Cixi offscreen at screen right. Keep the other officials softly defocused, with no extra emperor face in this composition.",
+      "end_state": "The official remains kneeling, tablet held steady, eyes lowered after an unwelcome report.",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "q04",
+      "title": "只谈御膳",
+      "width": 1344,
+      "height": 768,
+      "frames": 192,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/q04/first-frame.png",
+      "prompt_file": "shots/q04/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 8
+      },
+      "timeline_start": 23,
+      "timeline_end": 31,
+      "expected_speaker": "S1",
+      "expected_dialogue": "哀家说的是御膳。照办。",
+      "start_state": "A tighter close-up of the exact same Cixi from q02, on the same throne in the same embroidered robe, headdress and pearls. She looks offscreen toward screen left at the kneeling court. Her visible hand begins near its existing throne arm position; preserve the initial expression, skin texture and light.",
+      "end_state": "Her brief dismissal is complete; she stays seated and expects obedience.",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "q05",
+      "title": "光绪突然起身",
+      "width": 1344,
+      "height": 768,
+      "frames": 175,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/q05/first-frame.png",
+      "prompt_file": "shots/q05/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 7
+      },
+      "timeline_start": 31,
+      "timeline_end": 38,
+      "expected_speaker": "",
+      "expected_dialogue": "",
+      "start_state": "The same adult Guangxu sits in his lower side chair, black rounded court cap, fine narrow moustache, pearl court beads and dark black/gold embroidered dragon robe. He looks toward Cixi offscreen at screen right. The same compact matte-black unbranded submachine-gun movie prop is already lying across his lap, barrel directed toward screen right, supported by one visible hand; the other hand begins on his chair arm. No weapon materializes from empty air.",
+      "end_state": "Guangxu stands at his original side-chair position, lips closed, holding the same prop low and facing Cixi.",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "q06",
+      "title": "光绪斥责",
+      "width": 1344,
+      "height": 768,
+      "frames": 192,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/q06/first-frame.png",
+      "prompt_file": "shots/q06/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 8
+      },
+      "timeline_start": 38,
+      "timeline_end": 46,
+      "expected_speaker": "S2",
+      "expected_dialogue": "祸国殃民的畜生，老子结果了你",
+      "start_state": "A medium close-up of the same adult Guangxu already standing beside his lower side chair, same face, fine moustache, black court cap, black/gold dragon robe and pearl necklaces. He faces screen right toward Cixi offscreen and holds the exact same compact dark movie prop in a settled forward presentation across the lower frame. The camera is oblique to the prop, never directly in front of its muzzle. Preserve both natural hands, the prop shape and the existing position.",
+      "end_state": "The accusation is complete; Guangxu stays standing, facing right, his mouth closed and prop steady.",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "q07",
+      "title": "朝堂枪响",
+      "width": 1344,
+      "height": 768,
+      "frames": 175,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/q07/first-frame.png",
+      "prompt_file": "shots/q07/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 7
+      },
+      "timeline_start": 46,
+      "timeline_end": 53,
+      "expected_speaker": "",
+      "expected_dialogue": "",
+      "start_state": "A side-on medium-wide view in the same hall: the same adult Guangxu stands at screen left beside his lower chair, already holding the same dark prop toward the raised throne at screen right. Cixi is initially upright and uninjured on that throne, in the same headdress, pearls and robe. A few officials remain kneeling at the frame edges, and all geometry matches the prior palace. This first frame is before firing and before Cixi collapses.",
+      "end_state": "Cixi is slumped motionless in her throne, Guangxu remains standing at left, and the court has recoiled in fear.",
+      "status": "first_frame_ready_video_not_tested"
+    },
+    {
+      "name": "q08",
+      "title": "新的命令",
+      "width": 1344,
+      "height": 768,
+      "frames": 175,
+      "steps": 4,
+      "seed": 42,
+      "image": "shots/q08/first-frame.png",
+      "prompt_file": "shots/q08/video-prompt.en.txt",
+      "edit": {
+        "start": 0,
+        "duration": 7
+      },
+      "timeline_start": 53,
+      "timeline_end": 60,
+      "expected_speaker": "S2",
+      "expected_dialogue": "从今日起，朕亲政。",
+      "start_state": "A slightly wider aftermath view of the exact same hall and left/right arrangement. Cixi is already slumped sideways in the same throne with eyes closed and remains motionless, her robe and chair concealing any injury. Guangxu remains standing at screen left with the same face, hat, robe and dark prop now held low. The same nearby officials are already crouched or kneeling with lowered heads. Do not reset to the calm court or seated emperor.",
+      "end_state": "End on the standing emperor and silent court, Cixi still slumped, without returning to the opening or adding another attack.",
+      "status": "first_frame_ready_video_not_tested"
+    }
+  ]
+}

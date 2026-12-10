@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 8.0000-second shot beginning exactly in the pose shown in <Picture 1>. A tighter close-up of the exact same Cixi from q02, on the same throne in the same embroidered robe, headdress and pearls. She looks offscreen toward screen left at the kneeling court. Her visible hand begins near its existing throne arm position; preserve the initial expression, skin texture and light.
+
+From 0.0 to 1.0 seconds, her eyes narrow slightly while her head remains still. From 1.0 to 5.5 seconds, she gives the specified reply quietly but firmly, placing a small pause between its two sentences. Her visible hand makes one short palm-down dismissal just above the existing armrest and returns to it. From 5.5 to 7.4 seconds, her lips close and she holds the cold gaze, waiting without a reassuring smile. Keep the camera static; no standing, large pointing gesture or additional response.
+
+The visible speaker, an elderly Chinese woman with a low-mid pitched Mandarin voice, slightly dry timbre, deliberate clipped diction and restrained imperious delivery (S1), speaks with natural lip movements synchronized only to the specified Mandarin line: <d>[Chinese] 哀家说的是御膳。照办。</d> Every other visible character remains wordless and does not mouth this line. Preserve the Chinese wording exactly, with no English translation, extra line or on-screen subtitle.
+
+End with: Her brief dismissal is complete; she stays seated and expects obedience. Sustain that endpoint naturally through 8.0000 seconds, without a frozen still or any new essential event in the tail after the 8-second edit boundary. No unrequested cuts, actor replacements, costume changes, duplicated weapons or sudden prop appearance.
+
+overall_soundscape: The same sparse palace air and short indoor resonance continue. A small sleeve brush and a soft hand-to-armrest contact punctuate the restrained movement, followed by a clearly quieter pause without unrelated chatter.
+
+non_diegetic_music: N/A

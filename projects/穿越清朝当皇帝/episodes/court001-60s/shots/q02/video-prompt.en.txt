@@ -1,0 +1,13 @@
+For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.
+
+integrated_multimodal_description: [Shot 1] Live-action cinematic realism, one continuous 8.0000-second shot beginning exactly in the pose shown in <Picture 1>. A chest-up medium close-up of the same elderly Cixi, seated on the same raised dark-gold throne, ornate black floral headdress, hanging ornaments, dark embroidered robe and pearl necklaces. She addresses the court offscreen toward screen left. Preserve her age, facial proportions, the hand already on the throne arm, soft warm daylight and defocused red/gold hall.
+
+From 0.0 to 1.0 seconds, her closed mouth and slightly raised chin hold while her eyes settle toward the waiting court. From 1.0 to 6.0 seconds, she gives the specified order in an unhurried, matter-of-fact way, moving only her lips, jaw and a small natural brow emphasis. Her visible finger taps the existing chair arm once, without a broad arm sweep. From 6.0 to 7.4 seconds, her mouth closes and she waits for compliance, maintaining eye contact offscreen. Do not make her rise, smile warmly, shout or address the camera.
+
+The visible speaker, an elderly Chinese woman with a low-mid pitched Mandarin voice, slightly dry timbre, deliberate clipped diction and restrained imperious delivery (S1), speaks with natural lip movements synchronized only to the specified Mandarin line: <d>[Chinese] 传旨，今日御膳，摆满汉全席。</d> Every other visible character remains wordless and does not mouth this line. Preserve the Chinese wording exactly, with no English translation, extra line or on-screen subtitle.
+
+End with: Cixi remains seated, chin high and mouth closed, expecting the order to be obeyed. Sustain that endpoint naturally through 8.0000 seconds, without a frozen still or any new essential event in the tail after the 8-second edit boundary. No unrequested cuts, actor replacements, costume changes, duplicated weapons or sudden prop appearance.
+
+overall_soundscape: A continuous quiet palace air bed sits beneath the action. A slight headdress-jewel tick and a single soft finger contact on the chair arm are audible in the same short indoor reverberation; no cheering, servants calling or banquet sounds begin yet.
+
+non_diegetic_music: N/A
