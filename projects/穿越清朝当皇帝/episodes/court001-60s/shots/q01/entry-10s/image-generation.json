@@ -1,0 +1,15 @@
+{
+  "tool": "image_gen.imagegen",
+  "generated_file": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-bdeb3e1a-51f0-4d04-919d-49059931b7e6.png",
+  "sha256": "aa96aa41810049abd77f06c19ce0c2869ecfb2259b0e1fc1c4f9eb91822a8b1e",
+  "size": [
+    1672,
+    941
+  ],
+  "references": [
+    "../first-frame.png",
+    "../../../references/cixi-original.png",
+    "../../../references/guangxu-original.jpeg"
+  ],
+  "prompt_file": "image-prompt.en.txt"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "q01-entry-10s",
+  "mode": "image_to_video",
+  "requested_seconds": 10,
+  "fps": 24,
+  "width": 1280,
+  "height": 736,
+  "frames": 243,
+  "steps": 4,
+  "output_size": [
+    1280,
+    720
+  ],
+  "output_seconds": 10.125,
+  "crop": [
+    1280,
+    720,
+    0,
+    8
+  ],
+  "resolution": "720p",
+  "duration_policy": "retain_all_generated_frames",
+  "sound": "H3 native dialogue, ambience and instrumental music; no TTS",
+  "subtitle_timing": "script_estimate_not_ASR",
+  "overlays": [
+    {
+      "kind": "name",
+      "text": "慈禧皇太后",
+      "start": 3.5,
+      "end": 10.125,
+      "position": [
+        1040,
+        325
+      ]
+    },
+    {
+      "kind": "name",
+      "text": "光绪皇帝",
+      "start": 6.5,
+      "end": 10.125,
+      "position": [
+        290,
+        290
+      ]
+    },
+    {
+      "kind": "caption",
+      "text": "老佛爷万岁万岁万万岁！",
+      "start": 3.5,
+      "end": 6.3
+    },
+    {
+      "kind": "caption",
+      "text": "皇上万岁万岁万万岁！",
+      "start": 6.5,
+      "end": 9.5
+    }
+  ]
+}
