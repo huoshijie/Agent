@@ -21,11 +21,13 @@
     "verification_scope": "服务器报告done并成功下载；帧数与秒数为对应请求的计划值，尚未通过解码逐帧验证原片。"
   },
   "frame_rules": {
-    "output_frames_formula": "floor(requested_seconds * fps + 0.5)",
-    "generation_frames_formula": "5 + 17 * ceil((output_frames - 5) / 17)",
+    "output_frames_formula": "generation_frames",
+    "generation_frames_formula": "5 + 17 * ceil((requested_frames - 5) / 17)",
     "generation_seconds_formula": "generation_frames / fps",
     "canvas_dimension_multiple": 32,
-    "preserve_requested_output_duration": "生成原片后，可按output_frames截取；截取不得切断关键动作或台词。"
+    "requested_frames_formula": "floor(requested_seconds * fps + 0.5)",
+    "output_seconds_formula": "output_frames / fps",
+    "duration_output_policy": "text_to_video.py保留完整生成帧和完整时长，不截掉片尾；画布裁边仍按各档位crop执行。"
   },
   "selection_policy": {
     "strategy": "highest_resolution_that_fits",

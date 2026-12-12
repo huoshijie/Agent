@@ -76,8 +76,8 @@ def make_plan(text_file, seconds, resolution='auto', profile_path=None):
         raise ValueError('TXT内容为空。')
     if not math.isfinite(seconds) or not 3 <= seconds <= 15:
         raise ValueError('单次测试时长须在3至15秒之间；较长或1080p任务可能触发旧mmh3限制。')
-    output_frames = int(math.floor(seconds * 24 + 0.5))
-    frames = 5 + 17 * math.ceil((output_frames - 5) / 17)
+    requested_frames = int(math.floor(seconds * 24 + 0.5))
+    frames = 5 + 17 * math.ceil((requested_frames - 5) / 17)
     requested_resolution = resolution
     selection = None
     if resolution == 'auto':
@@ -108,10 +108,11 @@ def make_plan(text_file, seconds, resolution='auto', profile_path=None):
                   'No unrequested on-screen text or extra dialogue.\n%s\n\n'
                   'overall_soundscape: Natural ambient and physical action sounds appropriate to the described location and actions continue throughout. '
                   'Keep explicitly requested speech clear, without unrelated background conversation.\n\n'
-                  'non_diegetic_music: N/A') % (frames / 24, output_frames / 24, text)
+                  'non_diegetic_music: N/A') % (frames / 24, requested_frames / 24, text)
     return dict(mode='text-to-video', text_file=str(path), input_text=text, prompt=prompt,
-                requested_seconds=seconds, output_seconds=output_frames / 24,
-                output_frames=output_frames, generation_frames=frames,
+                requested_seconds=seconds, requested_frames=requested_frames,
+                requested_aligned_seconds=requested_frames / 24,
+                output_seconds=frames / 24, output_frames=frames, generation_frames=frames,
                 generation_seconds=frames / 24, generation_width=generated_width,
                 generation_height=generated_height, output_width=width, output_height=height,
                 steps=4, resolution=resolution, resolution_requested=requested_resolution,
@@ -139,14 +140,14 @@ def finish_video(raw, output, plan, ffmpeg, log_path):
     if tuple(meta['size']) != (plan['generation_width'], plan['generation_height']):
         raise RuntimeError('原片尺寸与请求不一致：%s；不会通过放大伪装成1080p。' % (meta['size'],))
     count, _ = package.count_frames_and_secs(str(raw))
-    if count < plan['output_frames'] or abs(meta['fps'] - 24) > 0.01:
-        raise RuntimeError('原片帧数不足或帧率不是24FPS。')
+    if count != plan['generation_frames'] or abs(meta['fps'] - 24) > 0.01:
+        raise RuntimeError('原片帧数与计划不一致或帧率不是24FPS；不会通过截断或补帧修正。')
     crop_settings = plan.get('crop', {})
     x = crop_settings.get('left', (plan['generation_width'] - plan['output_width']) // 2)
     y = crop_settings.get('top', (plan['generation_height'] - plan['output_height']) // 2)
     crop = 'crop=%d:%d:%d:%d' % (plan['output_width'], plan['output_height'], x, y)
     command = [ffmpeg, '-nostdin', '-y', '-i', str(raw), '-map', '0:v:0', '-map', '0:a:0?',
-               '-vf', crop, '-t', '%.9f' % plan['output_seconds'], '-r', '24',
+               '-vf', crop,
                '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p',
                '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(output)]
     with log_path.open('w', encoding='utf-8') as log:
@@ -164,7 +165,7 @@ def finish_video(raw, output, plan, ffmpeg, log_path):
 def main(argv=None):
     parser = argparse.ArgumentParser(description='本地H3纯文生视频；默认按时长自动选择已验证分辨率。')
     parser.add_argument('--text-file', required=True, help='UTF-8 TXT文件绝对或相对当前终端的路径')
-    parser.add_argument('--seconds', required=True, type=float, help='目标秒数（3–15），按24FPS就近对齐')
+    parser.add_argument('--seconds', required=True, type=float, help='请求秒数（3–15）；输出保留17n+5规则补齐后的完整时长')
     parser.add_argument('--resolution', choices=['auto'] + list(SIZES), default='auto',
                         help='默认auto；也可手动指定档位，手动模式不限制时长边界')
     parser.add_argument('--resolution-profile', help='auto使用的JSON配置；相对路径以仓库为准')
@@ -189,6 +190,7 @@ def main(argv=None):
     (folder / 'prompt.used.txt').write_text(plan['prompt'] + '\n', encoding='utf-8')
     result = dict(state='starting', job_id=None, output=None)
     print('日志与输出目录：' + str(folder), flush=True)
+    print('请求%.4f秒；保留完整生成时长，不截掉尾部。' % plan['requested_seconds'], flush=True)
     if plan['resolution_requested'] == 'auto':
         print('自动选择：%s；%d个生成帧，匹配该模式已验证帧数范围。' %
               (plan['resolution'], plan['generation_frames']), flush=True)

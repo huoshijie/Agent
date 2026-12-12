@@ -15,14 +15,14 @@ bash scripts/text-to-video.sh --text-file examples/text-to-video.txt --seconds 3
 bash scripts/text-to-video.sh --text-file /Users/apple/Documents/我的提示词.txt --seconds 3
 ```
 
-默认`--resolution auto`读取`profiles/resolution-duration.json`，按目标时长取整后的生成帧数，选择文生视频已验证范围内的最高分辨率。3秒仍会选择1920×1080。mmh3画布宽高须为32的倍数，所以请求1920×1088生成，再用FFmpeg上下各裁4像素；不从低分辨率放大。7秒等时长需按17n+5补足生成帧，最终裁到目标时长（按24FPS就近对齐）。不会把8秒请求静默缩成3秒。较长或1080p任务可能触发旧mmh3矩阵上限、内存不足或很慢，先测3秒；脚本没有修复底层限制。
+默认`--resolution auto`读取`profiles/resolution-duration.json`，按目标时长取整后的生成帧数，选择文生视频已验证范围内的最高分辨率。3秒仍会选择1920×1080。mmh3画布宽高须为32的倍数，所以请求1920×1088生成，再用FFmpeg上下各裁4像素；不从低分辨率放大。请求时长按17n+5补足生成帧，输出保留完整生成时长，不再截掉尾部。例如5秒请求输出124帧，约5.167秒。不会把8秒请求静默缩成3秒。较长或1080p任务可能触发旧mmh3矩阵上限、内存不足或很慢，先测3秒；脚本没有修复底层限制。
 
 参数：
 
 |参数|含义|
 |---|---|
 |`--text-file`|必填，UTF-8 TXT，支持中文、空格路径与UTF-8 BOM|
-|`--seconds`|必填，单次3–15秒；范围内不代表硬件或当前mmh3一定能运行|
+|`--seconds`|必填，请求时长3–15秒；输出保留补齐后的完整生成时长，范围内不代表硬件或当前mmh3一定能运行|
 |`--resolution`|默认auto；可手动指定1080p、768p、720p、640p、576p。手动模式保持原有行为，不按配置拒绝超范围测试|
 |`--resolution-profile`|仅auto使用；默认profiles/resolution-duration.json，相对路径以仓库为准|
 |`--seed`|默认42|
@@ -64,7 +64,7 @@ FFmpeg依赖在提交任务前检查；服务忙碌时停止，不自动杀任�
 768P的8秒使用基线目前只确认图生模式，文生自动选择暂时跳过。不是说文生768P不能运行，而是配置还没有对应实测记录；仍可手动指定768p进行测试。以后补充真实测试证据并更新verified_modes后，auto会按同一配置选择，不需要改分档代码。
 
 ```bash
-# 自动选择640P，输出12秒
+# 自动选择640P，保留294帧，输出约12.25秒
 bash scripts/text-to-video.sh --text-file examples/text-to-video.txt --seconds 12
 # 先看实际选择、生成帧数和输出尺寸，不提交任务
 bash scripts/text-to-video.sh --text-file examples/text-to-video.txt --seconds 12 --plan
@@ -74,6 +74,21 @@ bash scripts/text-to-video.sh --text-file examples/text-to-video.txt --seconds 6
 
 不会为提高分辨率自动缩短你指定的时长。超出脚本3–15秒范围或没有符合配置的档位时直接报错，不盲目提交。显式固定分辨率的night-test/test-duration-limits调用仍保持原来的尺寸和时长，避免自动选档影响边界测试。
 
-计划和request.json会保存resolution_requested（auto或手动值）、实际resolution、crop和resolution_selection。auto的选择记录包含配置路径、SHA256及选中档位快照，方便回查。裁剪使用配置中的起点；输出按目标时长截取，原片保留。这个配置是实测参考，不保证不同文本、首帧或软件版本下都成功，也不保证动作、台词质量；结构化TXT中的时间段仍需你写成匹配目标时长。
+计划和request.json会保存resolution_requested（auto或手动值）、实际resolution、crop和resolution_selection。auto的选择记录包含配置路径、SHA256及选中档位快照，方便回查。画面裁边使用配置中的起点；不截断时长、不通过改帧率缩短视频，原片保留。requested_seconds/requested_frames记录请求，output_seconds/output_frames与生成时长/帧数一致。这个配置是实测参考，不保证不同文本、首帧或软件版本下都成功，也不保证动作、台词质量；结构化TXT中的时间段仍需你写成匹配目标时长。
 
 本次验证覆盖分档、帧数边界、模式过滤、裁剪参数、手动覆盖及--plan无提交行为；没有在开发Mac执行真实H3推理或FFmpeg编码。
+
+## 完整时长输出
+
+画面裁边与时长裁切分开：仍可把1920×1088上下裁边为1920×1080、1280×736裁边为1280×720，但不会截掉生成片尾。FFmpeg命令不再设置-t、-to、-frames:v或-shortest，也不通过-r重设帧率。生成帧数或帧率与计划不一致时直接报错，保留原片，不自动截断或补帧。
+
+|请求秒数|输出计划帧数|完整输出计划秒数|
+|---|---|---|
+|3|73|3.0417|
+|4|107|4.4583|
+|5|124|5.1667|
+|10|243|10.1250|
+|12|294|12.2500|
+|15|362|15.0833|
+
+本次修改只改变text-to-video入口；旧分集脚本仍按各自剪辑计划拼接。新的后处理测试使用模拟解码元数据和编码命令，未在开发Mac执行真实H3推理或FFmpeg编码。
