@@ -15,7 +15,7 @@ bash scripts/text-to-video.sh --text-file examples/text-to-video.txt --seconds 3
 bash scripts/text-to-video.sh --text-file /Users/apple/Documents/我的提示词.txt --seconds 3
 ```
 
-默认输出1920×1080。mmh3画布宽高须为32的倍数，所以请求1920×1088生成，再用FFmpeg上下各裁4像素；不从低分辨率放大。7秒等时长需按17n+5补足生成帧，最终裁到目标时长（按24FPS就近对齐）。不会把8秒请求静默缩成3秒。较长或1080p任务可能触发旧mmh3矩阵上限、内存不足或很慢，先测3秒；脚本没有修复底层限制。
+默认`--resolution auto`读取`profiles/resolution-duration.json`，按目标时长取整后的生成帧数，选择文生视频已验证范围内的最高分辨率。3秒仍会选择1920×1080。mmh3画布宽高须为32的倍数，所以请求1920×1088生成，再用FFmpeg上下各裁4像素；不从低分辨率放大。7秒等时长需按17n+5补足生成帧，最终裁到目标时长（按24FPS就近对齐）。不会把8秒请求静默缩成3秒。较长或1080p任务可能触发旧mmh3矩阵上限、内存不足或很慢，先测3秒；脚本没有修复底层限制。
 
 参数：
 
@@ -23,7 +23,8 @@ bash scripts/text-to-video.sh --text-file /Users/apple/Documents/我的提示词
 |---|---|
 |`--text-file`|必填，UTF-8 TXT，支持中文、空格路径与UTF-8 BOM|
 |`--seconds`|必填，单次3–15秒；范围内不代表硬件或当前mmh3一定能运行|
-|`--resolution`|默认1080p；可选720p、768p；720p生成1280×736后裁至1280×720，768p为1344×768|
+|`--resolution`|默认auto；可手动指定1080p、768p、720p、640p、576p。手动模式保持原有行为，不按配置拒绝超范围测试|
+|`--resolution-profile`|仅auto使用；默认profiles/resolution-duration.json，相对路径以仓库为准|
 |`--seed`|默认42|
 |`--output-dir`|可选结果父目录，每次在其中建立独立子目录|
 |`--config`|沿用h3_runner的本机配置，默认config.local.json或config.example.json|
@@ -48,3 +49,31 @@ tail -f /Users/apple/Documents/qinchaohuangdi/video/text-to-video-nohup.log
 FFmpeg依赖在提交任务前检查；服务忙碌时停止，不自动杀任务。首次服务未启动时沿用现有启动方式，mmh3目录来自本机配置。旧版mmh3需要实际测试接口兼容性；不能因最新上游支持就宣称你的旧二进制已验证。
 
 依据：[mmh3服务接口](https://github.com/mmh3-org/mmh3/blob/master/docs/server.md)、[尺寸及帧数说明](https://github.com/mmh3-org/mmh3/blob/master/docs/usage.md)。
+
+## 按时长自动选档
+
+以下对应整数秒请求；小数秒会先按24FPS对齐，再按17n+5补足生成帧，因此真正判断依据是帧数：
+
+|文生视频请求时长|自动输出|
+|---|---|
+|3–4秒|1080P，1920×1080|
+|5–10秒|720P，1280×720|
+|11–12秒|640P，1152×640|
+|13–15秒|576P，1024×576|
+
+768P的8秒使用基线目前只确认图生模式，文生自动选择暂时跳过。不是说文生768P不能运行，而是配置还没有对应实测记录；仍可手动指定768p进行测试。以后补充真实测试证据并更新verified_modes后，auto会按同一配置选择，不需要改分档代码。
+
+```bash
+# 自动选择640P，输出12秒
+bash scripts/text-to-video.sh --text-file examples/text-to-video.txt --seconds 12
+# 先看实际选择、生成帧数和输出尺寸，不提交任务
+bash scripts/text-to-video.sh --text-file examples/text-to-video.txt --seconds 12 --plan
+# 手动指定档位，保留用于边界实验
+bash scripts/text-to-video.sh --text-file examples/text-to-video.txt --seconds 6 --resolution 1080p
+```
+
+不会为提高分辨率自动缩短你指定的时长。超出脚本3–15秒范围或没有符合配置的档位时直接报错，不盲目提交。显式固定分辨率的night-test/test-duration-limits调用仍保持原来的尺寸和时长，避免自动选档影响边界测试。
+
+计划和request.json会保存resolution_requested（auto或手动值）、实际resolution、crop和resolution_selection。auto的选择记录包含配置路径、SHA256及选中档位快照，方便回查。裁剪使用配置中的起点；输出按目标时长截取，原片保留。这个配置是实测参考，不保证不同文本、首帧或软件版本下都成功，也不保证动作、台词质量；结构化TXT中的时间段仍需你写成匹配目标时长。
+
+本次验证覆盖分档、帧数边界、模式过滤、裁剪参数、手动覆盖及--plan无提交行为；没有在开发Mac执行真实H3推理或FFmpeg编码。

@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "name": "mac-mini-h3-resolution-duration",
+  "description": "当前Mac mini和mmh3环境下的分辨率与时长参考，用于优先选择能容纳目标时长的最高分辨率。",
+  "updated_at": "2026-12-12",
+  "environment": {
+    "hardware": "Apple Mac mini M6",
+    "memory_gb": 32,
+    "backend": "mmh3 Metal",
+    "dit": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "patch": "minimax_h3_fasth3_vsa_datafree_patch_rank64.safetensors",
+    "steps": 4,
+    "fps": 24,
+    "seed_used_in_tests": 42,
+    "supported_generation_modes": [
+      "text_to_video",
+      "image_to_video"
+    ],
+    "mmh3_revision": null,
+    "revision_note": "尚未采集本轮实际提交号和本地补丁信息；版本变化后应重新测试。",
+    "verification_scope": "服务器报告done并成功下载；帧数与秒数为对应请求的计划值，尚未通过解码逐帧验证原片。"
+  },
+  "frame_rules": {
+    "output_frames_formula": "floor(requested_seconds * fps + 0.5)",
+    "generation_frames_formula": "5 + 17 * ceil((output_frames - 5) / 17)",
+    "generation_seconds_formula": "generation_frames / fps",
+    "canvas_dimension_multiple": 32,
+    "preserve_requested_output_duration": "生成原片后，可按output_frames截取；截取不得切断关键动作或台词。"
+  },
+  "selection_policy": {
+    "strategy": "highest_resolution_that_fits",
+    "sort_profiles_by": "output_width * output_height descending",
+    "duration_fit_rule": "required_generation_frames <= max_verified_generation_frames",
+    "generation_mode_must_be_listed": true,
+    "upscale_automatically": false,
+    "when_no_profile_fits": "split_into_shorter_shots_or_request_new_test",
+    "unknown_duration_policy": "do_not_assume_supported",
+    "note": "这是保守参考选择，不是运行保证；提示词、首帧、后台任务及实现版本改变都可能影响结果。"
+  },
+  "profiles": [
+    {
+      "id": "1080p",
+      "label": "1080P",
+      "output_width": 1920,
+      "output_height": 1080,
+      "generation_width": 1920,
+      "generation_height": 1088,
+      "crop": {
+        "left": 0,
+        "right": 0,
+        "top": 4,
+        "bottom": 4
+      },
+      "recommended_max_request_seconds": 4,
+      "max_verified_generation_frames": 107,
+      "max_verified_generation_seconds": 4.458333333333333,
+      "verified_modes": [
+        "text_to_video",
+        "image_to_video"
+      ],
+      "evidence": {
+        "type": "integer_second_duration_search",
+        "requested_seconds_search_range": [
+          3,
+          15
+        ],
+        "search_step_seconds": 1,
+        "longest_successful_request_seconds": 4,
+        "next_request_seconds_did_not_succeed": 5,
+        "source": "用户提供的2026-12-12时长边界测试汇总，四组结果中1080P两组均为4秒请求。"
+      },
+      "suggested_use": "短特写、人物面部、服饰和道具细节"
+    },
+    {
+      "id": "768p",
+      "label": "768P（自定义档位）",
+      "output_width": 1344,
+      "output_height": 768,
+      "generation_width": 1344,
+      "generation_height": 768,
+      "crop": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "recommended_max_request_seconds": 8,
+      "max_verified_generation_frames": 192,
+      "max_verified_generation_seconds": 8.0,
+      "verified_modes": [
+        "image_to_video"
+      ],
+      "evidence": {
+        "type": "historical_baseline_boundary_not_fully_tested",
+        "longest_successful_request_seconds": null,
+        "baseline_request_seconds": 8,
+        "failed_request_seconds": [
+          10
+        ],
+        "failed_generation_frames": [
+          243
+        ],
+        "source": "历史约8秒图生样片使用记录及此前10秒矩阵上限报错；768P未参与最新整数秒边界测试。"
+      },
+      "suggested_use": "约8秒的常规图生镜头",
+      "note": "8秒为保守已用基线，不是精确最长时长；10秒曾失败。768P文生模式未在该基线单独确认。"
+    },
+    {
+      "id": "720p",
+      "label": "720P",
+      "output_width": 1280,
+      "output_height": 720,
+      "generation_width": 1280,
+      "generation_height": 736,
+      "crop": {
+        "left": 0,
+        "right": 0,
+        "top": 8,
+        "bottom": 8
+      },
+      "recommended_max_request_seconds": 10,
+      "max_verified_generation_frames": 243,
+      "max_verified_generation_seconds": 10.125,
+      "verified_modes": [
+        "text_to_video",
+        "image_to_video"
+      ],
+      "evidence": {
+        "type": "integer_second_duration_search",
+        "requested_seconds_search_range": [
+          3,
+          15
+        ],
+        "search_step_seconds": 1,
+        "longest_successful_request_seconds": 10,
+        "next_request_seconds_did_not_succeed": 11,
+        "source": "用户提供的2026-12-12时长边界测试汇总，720P两组均为10秒请求。"
+      },
+      "suggested_use": "对话、起身、反应等较完整动作镜头"
+    },
+    {
+      "id": "640p",
+      "label": "640P（自定义档位）",
+      "output_width": 1152,
+      "output_height": 640,
+      "generation_width": 1152,
+      "generation_height": 640,
+      "crop": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "recommended_max_request_seconds": 12,
+      "max_verified_generation_frames": 294,
+      "max_verified_generation_seconds": 12.25,
+      "verified_modes": [
+        "text_to_video",
+        "image_to_video"
+      ],
+      "evidence": {
+        "type": "resolution_grid_search",
+        "successful_request_seconds": [
+          12
+        ],
+        "failed_request_seconds": [
+          15
+        ],
+        "untested_integer_request_seconds": [
+          13,
+          14
+        ],
+        "source": "night-test-20261211-225144-36451用户提供的完整日志。"
+      },
+      "suggested_use": "需要约12秒连续表演的镜头",
+      "note": "12秒为已测成功点，不是该分辨率的精确最长时长。"
+    },
+    {
+      "id": "576p",
+      "label": "576P（自定义档位）",
+      "output_width": 1024,
+      "output_height": 576,
+      "generation_width": 1024,
+      "generation_height": 576,
+      "crop": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "recommended_max_request_seconds": 15,
+      "max_verified_generation_frames": 362,
+      "max_verified_generation_seconds": 15.083333333333334,
+      "verified_modes": [
+        "text_to_video",
+        "image_to_video"
+      ],
+      "evidence": {
+        "type": "resolution_grid_search",
+        "successful_request_seconds": [
+          15
+        ],
+        "longer_durations_tested": false,
+        "source": "night-test-20261211-225144-36451用户提供的完整日志。"
+      },
+      "suggested_use": "需要约15秒连续动作的长镜头",
+      "note": "15秒为已测成功点，尚未测试更长。"
+    }
+  ],
+  "limits_and_notes": [
+    "目前是已有实测证据的参考配置，不是H3官方能力表。",
+    "1080P与720P成功记录针对补齐至32倍数的画布，标准输出尺寸需后期裁剪。",
+    "文生和图生在已测档位边界接近，不表示计算量相同或其他输入下极限相同。",
+    "矩阵元素上限和内存可用量是不同限制；不能仅靠增加内存保证提高上限。",
+    "任务成功与下载成功不等于画质、中文台词、口型和音轨验收通过。",
+    "text_to_video.py默认使用auto读取本配置，只选择text_to_video模式的已验证档位；显式分辨率覆盖自动选择，其他旧分集及测试入口不自动选档。"
+  ]
+}
