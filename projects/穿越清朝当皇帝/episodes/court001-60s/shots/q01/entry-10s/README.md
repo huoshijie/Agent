@@ -32,14 +32,14 @@ tail -f q01-entry-nohup.log
 
 Shell自动使用 `PILOT_PYTHON`、当前虚拟环境、仓库 `.venv` 或PATH中的python3，依次择一。依赖沿用根目录 `requirements.txt`；缺少时用同一个Python安装。沿用 `config.local.json`、`MMH3_DIR`、`OUTPUT_ROOT` 和 `MMH3_PORT`。服务繁忙会退出，不取消已有任务。不要多次后台启动同一测试。
 
-固定720P：模型画布1280×736，243帧/24FPS，实际10.125秒；最后仅上下各裁8像素为1280×720，保留全部帧和原生音轨。使用FastH3补丁4步。当前机器测试曾成功同档尺寸/帧数，但新prompt仍需实测，接近矩阵限制时可能失败。
+固定800P：模型画布和成片均为1408×800（接近16:9，宽高为32的倍数），243帧/24FPS，实际10.125秒；不裁剪，保留全部帧和原生音轨。使用FastH3补丁4步。此尺寸/时长组合尚未验证，超过此前失败的1344×768画布，可能触发 packed matrix shape mismatch；不会自动降档或缩短时长。
 
 ## 输出与排查
 
 默认在 `OUTPUT_ROOT/穿越清朝当皇帝/court001-q01-entry/时间戳-随机值/` 新建目录；日志会打印绝对路径。可用 `--output /绝对路径/新目录`，要求目录不存在。
 
 - `raw.mp4`：原始H3结果，有原生声音，无后期叠字。
-- `sample-720p.mp4`：最终720P样片，带两个名牌和两句字幕，保留原生音轨。
+- `sample-800p.mp4`：最终800P样片，带两个名牌和两句字幕，保留原生音轨。
 - `submitted.json`、`events.jsonl`：任务ID和服务状态，提交只进行一次，失败不自动重试。
 - `request.json`、首帧、prompt、spec副本：复现实验参数与输入哈希。
 - `overlay.ass`、`expected-dialogue.srt`：后期叠字；SRT只是按剧本估计的对白，不是音频转写。

@@ -23,7 +23,7 @@ from h3_runner import Client, ensure_server, load_settings, json_write
 
 def load_plan():
     spec = json.loads((HERE / 'spec.json').read_text(encoding='utf-8'))
-    assert (spec['width'], spec['height'], spec['frames'], spec['steps']) == (1280, 736, 243, 4)
+    assert (spec['width'], spec['height'], spec['frames'], spec['steps']) == (1408, 800, 243, 4)
     assert (HERE / 'first-frame.png').is_file(), '缺少first-frame.png'
     for cue in spec['overlays']:
         if not 0 <= cue['start'] < cue['end'] <= spec['frames'] / 24:
@@ -45,14 +45,14 @@ def timestamp(value, srt=False):
 def overlays(spec, output):
     header = '''[Script Info]
 ScriptType: v4.00+
-PlayResX: 1280
-PlayResY: 720
+PlayResX: 1408
+PlayResY: 800
 WrapStyle: 2
 ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Caption,Heiti SC,34,&H00FFFFFF,&H00FFFFFF,&H00202020,&H80000000,0,0,0,0,100,100,0,0,1,2,1,2,35,35,32,1
-Style: Name,Heiti SC,28,&H00CCEEFF,&H00CCEEFF,&H00202020,&H80000000,0,0,0,0,100,100,1,0,1,2,1,5,0,0,0,1
+Style: Caption,Heiti SC,38,&H00FFFFFF,&H00FFFFFF,&H00202020,&H80000000,0,0,0,0,100,100,0,0,1,2,1,2,35,35,32,1
+Style: Name,Heiti SC,31,&H00CCEEFF,&H00CCEEFF,&H00202020,&H80000000,0,0,0,0,100,100,1,0,1,2,1,5,0,0,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 '''
@@ -88,15 +88,15 @@ def probe(module, path):
 
 def finish(source, output, spec, module):
     meta, count, duration = probe(module, source)
-    if tuple(meta['size']) != (1280, 736) or count != 243 or abs(meta['fps']-24) > 0.01:
+    if tuple(meta['size']) != (1408, 800) or count != 243 or abs(meta['fps']-24) > 0.01:
         raise RuntimeError('原片尺寸/帧数/FPS不符：%s，%s帧，%sFPS' % (meta['size'], count, meta['fps']))
     if not meta.get('audio_codec'):
         raise RuntimeError('原片没有音轨；请先检查H3生成结果。')
     overlays(spec, output)
-    target = output / 'sample-720p.mp4'
-    temporary = output / 'sample-720p.incomplete.mp4'
+    target = output / 'sample-800p.mp4'
+    temporary = output / 'sample-800p.incomplete.mp4'
     command = [module.get_ffmpeg_exe(), '-hide_banner', '-nostdin', '-y', '-i', str(source),
-               '-map', '0:v:0', '-map', '0:a:0', '-vf', 'crop=1280:720:0:8,ass=overlay.ass',
+               '-map', '0:v:0', '-map', '0:a:0', '-vf', 'ass=overlay.ass',
                '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p',
                '-c:a', 'copy', '-movflags', '+faststart', str(temporary)]
     json_write(output / 'ffmpeg-command.json', command)
@@ -106,10 +106,10 @@ def finish(source, output, spec, module):
     if process.returncode or re.search(r'fontselect: failed to find.*glyph', log_text, re.I):
         raise RuntimeError('字幕合成失败或缺少中文字形，查看finish.log；raw.mp4仍保留。')
     final_meta, final_count, final_duration = probe(module, temporary)
-    if tuple(final_meta['size']) != (1280,720) or final_count != count or abs(final_meta['fps']-24)>0.01 or not final_meta.get('audio_codec'):
+    if tuple(final_meta['size']) != (1408,800) or final_count != count or abs(final_meta['fps']-24)>0.01 or not final_meta.get('audio_codec'):
         raise RuntimeError('成片尺寸/帧数/音轨校验失败，查看finish.log。')
     temporary.replace(target)
-    return {'file': str(target), 'frames': final_count, 'seconds': final_duration, 'size': [1280,720], 'audio_transcript_verified': False, 'subtitle_timing': 'script_estimate_not_ASR'}
+    return {'file': str(target), 'frames': final_count, 'seconds': final_duration, 'size': [1408,800], 'audio_transcript_verified': False, 'subtitle_timing': 'script_estimate_not_ASR'}
 
 
 def generate(client, spec, output):
@@ -141,9 +141,9 @@ def generate(client, spec, output):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='q01新版上朝测试：243帧/10.125秒，720P，H3原生声音。')
+    parser = argparse.ArgumentParser(description='q01新版上朝测试：243帧/10.125秒，800P，H3原生声音。')
     parser.add_argument('--plan', action='store_true')
-    parser.add_argument('--finish', type=Path, help='只给已有1280x736原片叠字，不重新生成')
+    parser.add_argument('--finish', type=Path, help='只给已有1408x800原片叠字，不重新生成')
     parser.add_argument('--output', type=Path, help='新建输出目录，必须不存在')
     parser.add_argument('--config', help='复用Agent配置文件')
     args = parser.parse_args()
