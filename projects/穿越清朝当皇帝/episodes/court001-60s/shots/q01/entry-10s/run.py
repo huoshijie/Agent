@@ -23,7 +23,7 @@ from h3_runner import Client, ensure_server, load_settings, json_write
 
 def load_plan():
     spec = json.loads((HERE / 'spec.json').read_text(encoding='utf-8'))
-    assert (spec['width'], spec['height'], spec['frames'], spec['steps']) == (1408, 800, 243, 4)
+    assert (spec['width'], spec['height'], spec['frames'], spec['steps']) == (1408, 800, 192, 4)
     assert (HERE / 'first-frame.png').is_file(), '缺少first-frame.png'
     for cue in spec['overlays']:
         if not 0 <= cue['start'] < cue['end'] <= spec['frames'] / 24:
@@ -88,7 +88,7 @@ def probe(module, path):
 
 def finish(source, output, spec, module):
     meta, count, duration = probe(module, source)
-    if tuple(meta['size']) != (1408, 800) or count != 243 or abs(meta['fps']-24) > 0.01:
+    if tuple(meta['size']) != (1408, 800) or count != 192 or abs(meta['fps']-24) > 0.01:
         raise RuntimeError('原片尺寸/帧数/FPS不符：%s，%s帧，%sFPS' % (meta['size'], count, meta['fps']))
     if not meta.get('audio_codec'):
         raise RuntimeError('原片没有音轨；请先检查H3生成结果。')
@@ -141,7 +141,7 @@ def generate(client, spec, output):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='q01新版上朝测试：243帧/10.125秒，800P，H3原生声音。')
+    parser = argparse.ArgumentParser(description='q01新版上朝测试：192帧/8秒，800P，H3原生声音。')
     parser.add_argument('--plan', action='store_true')
     parser.add_argument('--finish', type=Path, help='只给已有1408x800原片叠字，不重新生成')
     parser.add_argument('--output', type=Path, help='新建输出目录，必须不存在')

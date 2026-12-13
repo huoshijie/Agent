@@ -1,17 +1,17 @@
 {
-  "name": "q01-entry-10s",
+  "name": "q01-entry-8s",
   "mode": "image_to_video",
-  "requested_seconds": 10,
+  "requested_seconds": 8,
   "fps": 24,
   "width": 1408,
   "height": 800,
-  "frames": 243,
+  "frames": 192,
   "steps": 4,
   "output_size": [
     1408,
     800
   ],
-  "output_seconds": 10.125,
+  "output_seconds": 8,
   "crop": [
     1408,
     800,
@@ -26,8 +26,8 @@
     {
       "kind": "name",
       "text": "慈禧皇太后",
-      "start": 3.5,
-      "end": 10.125,
+      "start": 2.5,
+      "end": 8,
       "position": [
         1144,
         361
@@ -36,8 +36,8 @@
     {
       "kind": "name",
       "text": "光绪皇帝",
-      "start": 6.5,
-      "end": 10.125,
+      "start": 5.1,
+      "end": 8,
       "position": [
         319,
         322
@@ -46,14 +46,14 @@
     {
       "kind": "caption",
       "text": "老佛爷万岁万岁万万岁！",
-      "start": 3.5,
-      "end": 6.3
+      "start": 2.5,
+      "end": 4.9
     },
     {
       "kind": "caption",
       "text": "皇上万岁万岁万万岁！",
-      "start": 6.5,
-      "end": 9.5
+      "start": 5.1,
+      "end": 7.6
     }
   ]
 }
