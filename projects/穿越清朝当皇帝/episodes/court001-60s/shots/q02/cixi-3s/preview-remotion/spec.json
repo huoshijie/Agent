@@ -1,0 +1,101 @@
+{
+  "name": "q02-cixi-3s",
+  "mode": "image_to_video",
+  "requested_seconds": 3,
+  "fps": 24,
+  "width": 1920,
+  "height": 1088,
+  "frames": 73,
+  "steps": 4,
+  "output_size": [
+    1920,
+    1080
+  ],
+  "output_seconds": 3.0416666666666665,
+  "crop": [
+    1920,
+    1080,
+    0,
+    4
+  ],
+  "resolution": "1080p",
+  "duration_policy": "retain_all_generated_frames",
+  "sound": "H3 native dialogue, ambience and instrumental music; no TTS",
+  "subtitle_timing": "script_estimate_not_ASR",
+  "overlays": [
+    {
+      "kind": "name",
+      "text": "慈禧皇太后",
+      "start": 0.15,
+      "end": 3.0416666666666665,
+      "position": [
+        650,
+        345
+      ]
+    },
+    {
+      "kind": "caption",
+      "text": "众爱卿，有何事启奏？",
+      "start": 0.25,
+      "end": 2.75
+    }
+  ],
+  "dialogue_subtitles": true,
+  "overlay_style": {
+    "name_font_size": 24,
+    "caption_font_size": 40,
+    "name_layout": "vertical_top_to_bottom",
+    "placement": "screen_left_of_face_fixed_coordinates_not_tracking",
+    "name_font_family": "\"Songti SC\", \"STSong\", \"SimSun\", serif"
+  },
+  "first_frame": "first-frame.png",
+  "renderer": "remotion",
+  "subtitle_source": "remotion_postproduction",
+  "generated_picture_text": "forbidden_in_prompt_not_guaranteed",
+  "output_subdir": "穿越清朝当皇帝/court001-q02-cixi",
+  "resolution_requested": "auto",
+  "overlay_reference_size": [
+    1408,
+    800
+  ],
+  "resolution_selection": {
+    "strategy": "highest_resolution_that_fits",
+    "mode": "image_to_video",
+    "required_generation_frames": 73,
+    "profile_path": "/Users/huoshijie/Documents/git/Agent/profiles/resolution-duration.json",
+    "profile_sha256": "23a78c6299fa239b63bc1403c76c247ee60465dfa4bacff2434278fac198d75a",
+    "selected_profile": {
+      "id": "1080p",
+      "label": "1080P",
+      "output_width": 1920,
+      "output_height": 1080,
+      "generation_width": 1920,
+      "generation_height": 1088,
+      "crop": {
+        "left": 0,
+        "right": 0,
+        "top": 4,
+        "bottom": 4
+      },
+      "recommended_max_request_seconds": 4,
+      "max_verified_generation_frames": 107,
+      "max_verified_generation_seconds": 4.458333333333333,
+      "verified_modes": [
+        "text_to_video",
+        "image_to_video"
+      ],
+      "evidence": {
+        "type": "integer_second_duration_search",
+        "requested_seconds_search_range": [
+          3,
+          15
+        ],
+        "search_step_seconds": 1,
+        "longest_successful_request_seconds": 4,
+        "next_request_seconds_did_not_succeed": 5,
+        "source": "用户提供的2026-12-12时长边界测试汇总，四组结果中1080P两组均为4秒请求。"
+      },
+      "suggested_use": "短特写、人物面部、服饰和道具细节"
+    }
+  }
+}

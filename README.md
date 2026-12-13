@@ -1,5 +1,10 @@
 # H3 Novel Video
 
+## 当前统一分辨率规则
+
+生产自动入口统一读取[profiles/resolution-duration.json](profiles/resolution-duration.json)：请求≤4秒1080P、≤8秒800P、≤10秒768P、≤12秒640P、≤15秒576P。按请求时长选档，保留补帧后的完整时长；文生、q01/q02图生共用此配置。具体接口、裁边、手动测试和历史证据见[说明](docs/resolution-policy.md)。
+
+
 用本地Mac mini上的mmh3制作《穿越清朝当皇帝》视频。当前制作 **crash001：夜航尽头，10分钟空难扩展版**；旧storm001与h3-lab001提示词测试保留。
 
 ## 当前制作：夜航尽头10分钟 / crash001

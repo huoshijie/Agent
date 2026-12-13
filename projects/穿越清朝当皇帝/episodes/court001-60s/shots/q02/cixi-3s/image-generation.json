@@ -1,0 +1,15 @@
+{
+  "tool": "image_gen.imagegen",
+  "source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-4da55c03-926f-4ad6-acc0-81f168388479.png",
+  "selected_asset": "first-frame.png",
+  "sha256": "0e33b15ebe3bbf9e3ee6cf9a7bceadbcc67b82b9f471f8f0f9693ca59935aa3d",
+  "size": [
+    1672,
+    941
+  ],
+  "references": [
+    "../../../references/cixi-original.png",
+    "../../q01/entry-10s/first-frame-identity-v4.png"
+  ],
+  "prompt_file": "image-prompt.en.txt"
+}

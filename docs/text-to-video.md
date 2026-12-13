@@ -15,7 +15,7 @@ bash scripts/text-to-video.sh --text-file examples/text-to-video.txt --seconds 3
 bash scripts/text-to-video.sh --text-file /Users/apple/Documents/我的提示词.txt --seconds 3
 ```
 
-默认`--resolution auto`读取`profiles/resolution-duration.json`，按目标时长取整后的生成帧数，选择文生视频已验证范围内的最高分辨率。3秒仍会选择1920×1080。mmh3画布宽高须为32的倍数，所以请求1920×1088生成，再用FFmpeg上下各裁4像素；不从低分辨率放大。请求时长按17n+5补足生成帧，输出保留完整生成时长，不再截掉尾部。例如5秒请求输出124帧，约5.167秒。不会把8秒请求静默缩成3秒。较长或1080p任务可能触发旧mmh3矩阵上限、内存不足或很慢，先测3秒；脚本没有修复底层限制。
+默认`--resolution auto`读取`profiles/resolution-duration.json`，按用户确认的请求时长区间选档，文生与图生相同；完整规则见[统一配置说明](resolution-policy.md)。3秒仍会选择1920×1080。mmh3画布宽高须为32的倍数，所以请求1920×1088生成，再用FFmpeg上下各裁4像素；不从低分辨率放大。请求时长按17n+5补足生成帧，输出保留完整生成时长，不再截掉尾部。例如5秒请求输出124帧，约5.167秒。不会把8秒请求静默缩成3秒。较长或1080p任务可能触发旧mmh3矩阵上限、内存不足或很慢，先测3秒；脚本没有修复底层限制。
 
 参数：
 
@@ -23,8 +23,8 @@ bash scripts/text-to-video.sh --text-file /Users/apple/Documents/我的提示词
 |---|---|
 |`--text-file`|必填，UTF-8 TXT，支持中文、空格路径与UTF-8 BOM|
 |`--seconds`|必填，请求时长3–15秒；输出保留补齐后的完整生成时长，范围内不代表硬件或当前mmh3一定能运行|
-|`--resolution`|默认auto；可手动指定1080p、768p、720p、640p、576p。手动模式保持原有行为，不按配置拒绝超范围测试|
-|`--resolution-profile`|仅auto使用；默认profiles/resolution-duration.json，相对路径以仓库为准|
+|`--resolution`|默认auto；可手动指定1080p、800p、768p、720p、640p、576p。手动模式保持原有行为，不按配置拒绝超范围测试|
+|`--resolution-profile`|自动区间和手动尺寸共用；默认profiles/resolution-duration.json，相对路径以仓库为准|
 |`--seed`|默认42|
 |`--output-dir`|可选结果父目录，每次在其中建立独立子目录|
 |`--config`|沿用h3_runner的本机配置，默认config.local.json或config.example.json|
@@ -57,11 +57,12 @@ FFmpeg依赖在提交任务前检查；服务忙碌时停止，不自动杀任�
 |文生视频请求时长|自动输出|
 |---|---|
 |3–4秒|1080P，1920×1080|
-|5–10秒|720P，1280×720|
+|＞4–8秒|800P，1408×800|
+|＞8–10秒|768P，1344×768|
 |11–12秒|640P，1152×640|
 |13–15秒|576P，1024×576|
 
-768P的8秒使用基线目前只确认图生模式，文生自动选择暂时跳过。不是说文生768P不能运行，而是配置还没有对应实测记录；仍可手动指定768p进行测试。以后补充真实测试证据并更新verified_modes后，auto会按同一配置选择，不需要改分档代码。
+上述为指定制作策略，不等同实测稳定性；旧实测证据保存于profiles/resolution-duration-evidence.json。800P八秒曾内存不足，768P十秒曾触发矩阵上限。
 
 ```bash
 # 自动选择640P，保留294帧，输出约12.25秒

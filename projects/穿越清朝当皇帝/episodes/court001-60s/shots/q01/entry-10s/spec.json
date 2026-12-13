@@ -65,5 +65,8 @@
     "name_font_family": "\"Songti SC\", \"STSong\", \"SimSun\", serif"
   },
   "first_frame": "first-frame-identity-v4.png",
-  "renderer": "remotion"
+  "renderer": "remotion",
+  "subtitle_source": "remotion_postproduction",
+  "generated_picture_text": "forbidden_in_prompt_not_guaranteed",
+  "resolution_requested": "auto"
 }

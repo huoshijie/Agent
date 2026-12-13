@@ -6,8 +6,9 @@ import {ensureBrowser, getVideoMetadata, renderMedia, renderStill, selectComposi
 const root=path.dirname(fileURLToPath(import.meta.url));
 process.chdir(root);
 const write=async(p,value)=>fs.writeFile(p,JSON.stringify(value,null,2)+'\n');
-function validate(meta,spec,requireAudio=true) {
-  if(meta.width!==spec.width || meta.height!==spec.height || Math.abs(meta.fps-spec.fps)>.01 ||
+function validate(meta,spec,requireAudio=true,output=false) {
+  const [width,height] = output ? (spec.output_size ?? [spec.width,spec.height]) : [spec.width,spec.height];
+  if(meta.width!==width || meta.height!==height || Math.abs(meta.fps-spec.fps)>.01 ||
     Math.abs(meta.durationInSeconds-spec.frames/spec.fps)>1/spec.fps+.015) throw new Error(`视频元数据与计划不符：${JSON.stringify(meta)}`);
   if(requireAudio && !meta.audioCodec) throw new Error('原片或成片没有音轨。');
 }
@@ -28,13 +29,13 @@ if(process.argv.includes('--check')) {
   const props={spec,source,preview,captions};await write(path.join(output,'remotion-props.json'),props);
   const serveUrl=await bundle({entryPoint:path.join(root,'src/index.tsx'),publicDir:media,outDir:path.join(output,'.remotion-bundle')});
   const composition=await selectComposition({serveUrl,id:'CourtShot',inputProps:props});
-  await renderStill({serveUrl,composition,inputProps:props,frame:Math.min(spec.frames-1,Math.round(6*spec.fps)),output:path.join(output,'overlay-preview.png'),imageFormat:'png'});
+  await renderStill({serveUrl,composition,inputProps:props,frame:Math.min(spec.frames-1,Math.round(((captions.at(-1)?.startMs + captions.at(-1)?.endMs) / 2000 || 6)*spec.fps)),output:path.join(output,'overlay-preview.png'),imageFormat:'png'});
   const filename=preview?'preview-static-remotion.mp4':`sample-${spec.resolution}-remotion.mp4`;
   const temporary=path.join(output,filename.replace('.mp4','.incomplete.mp4'));
   let last=-10;
   await renderMedia({serveUrl,composition,inputProps:props,codec:'h264',crf:18,pixelFormat:'yuv420p',audioCodec:'aac',outputLocation:temporary,concurrency:1,isProduction:false,
     onProgress:({progress})=>{const n=Math.floor(progress*100);if(n>=last+10){console.log(`Remotion渲染：${n}%`);last=n;}}});
-  const metadata=await getVideoMetadata(temporary);validate(metadata,spec,!preview);
+  const metadata=await getVideoMetadata(temporary);validate(metadata,spec,!preview,true);
   const target=path.join(output,filename);await fs.rename(temporary,target);
   await write(path.join(output,'remotion-result.json'),{file:target,renderer:'remotion',preview,metadata,dialogue_subtitles_added:spec.dialogue_subtitles,
     audio_source:preview?'none':'H3原片单音轨，Remotion重新编码；无额外配音',subtitle_timing:'script_estimate_not_ASR',audio_transcript_verified:false});

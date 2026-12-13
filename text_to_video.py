@@ -17,56 +17,72 @@ import episode
 import h3_runner as runner
 
 FIELDS = ('integrated_multimodal_description:', 'overall_soundscape:', 'non_diegetic_music:')
-SIZES = {'1080p': (1920, 1080), '768p': (1344, 768), '720p': (1280, 720),
-         '640p': (1152, 640), '576p': (1024, 576)}
+RESOLUTIONS = ('1080p', '800p', '768p', '720p', '640p', '576p')
 
 
-def choose_resolution(frames, profile_path=None, mode='text_to_video'):
+def load_resolution_config(profile_path=None):
     path = runner.resolve_path(profile_path or 'profiles/resolution-duration.json')
     data = path.read_bytes()
     config = json.loads(data.decode('utf-8'))
-    if config.get('schema_version') != 1:
-        raise ValueError('不支持的分辨率配置版本：' + str(path))
-    environment = config.get('environment', {})
-    if environment.get('fps') != 24 or environment.get('steps') != 4:
-        raise ValueError('分辨率配置必须匹配当前24FPS、FastH3四步。')
+    if config.get('schema_version') != 2:
+        raise ValueError('分辨率制作配置须为schema_version 2；旧实测记录不能作为选档配置')
+    if config.get('environment', {}).get('fps') != 24 or config['environment'].get('steps') != 4:
+        raise ValueError('分辨率配置必须匹配24FPS、FastH3四步')
     profiles = config.get('profiles')
     if not isinstance(profiles, list) or not profiles:
-        raise ValueError('分辨率配置缺少profiles。')
-    candidates, names = [], set()
+        raise ValueError('配置缺少profiles')
+    names = set()
     for profile in profiles:
         name = profile.get('id')
         if not isinstance(name, str) or not name or name in names:
-            raise ValueError('配置档位id缺失或重复。')
+            raise ValueError('配置档位id缺失或重复')
         names.add(name)
-        keys = ('output_width', 'output_height', 'generation_width',
-                'generation_height', 'max_verified_generation_frames')
+        keys = ('output_width','output_height','generation_width','generation_height')
         if any(type(profile.get(k)) is not int or profile[k] <= 0 for k in keys):
-            raise ValueError('档位尺寸或帧数无效：' + name)
+            raise ValueError('档位尺寸无效：' + name)
         if profile['generation_width'] % 32 or profile['generation_height'] % 32:
             raise ValueError('生成画布宽高须为32的倍数：' + name)
-        if (profile['max_verified_generation_frames'] - 5) % 17:
-            raise ValueError('已验证帧数须符合17n+5：' + name)
         crop = profile.get('crop', {})
-        if any(type(crop.get(k)) is not int or crop[k] < 0 for k in ('left', 'right', 'top', 'bottom')):
+        if any(type(crop.get(k)) is not int or crop[k] < 0 for k in ('left','right','top','bottom')):
             raise ValueError('裁剪配置无效：' + name)
-        if (profile['generation_width'] - crop['left'] - crop['right'] != profile['output_width']
-                or profile['generation_height'] - crop['top'] - crop['bottom'] != profile['output_height']):
+        if (profile['generation_width']-crop['left']-crop['right'] != profile['output_width']
+                or profile['generation_height']-crop['top']-crop['bottom'] != profile['output_height']):
             raise ValueError('裁剪尺寸与输出尺寸不匹配：' + name)
-        if any(profile[k] % 2 for k in ('output_width', 'output_height')) or crop['left'] % 2 or crop['top'] % 2:
-            raise ValueError('当前yuv420p输出和裁剪起点须为偶数像素：' + name)
-        modes = profile.get('verified_modes')
-        if not isinstance(modes, list) or any(not isinstance(m, str) for m in modes):
-            raise ValueError('verified_modes无效：' + name)
-        if mode in modes and frames <= profile['max_verified_generation_frames']:
-            candidates.append(profile)
-    if not candidates:
-        raise ValueError('没有已验证档位可容纳%d帧；请拆成短镜头或先补充测试。' % frames)
-    selected = max(candidates, key=lambda p: p['output_width'] * p['output_height'])
-    return selected, {'strategy': 'highest_resolution_that_fits', 'mode': mode,
-                      'required_generation_frames': frames, 'profile_path': str(path),
-                      'profile_sha256': hashlib.sha256(data).hexdigest(),
-                      'selected_profile': selected}
+        if any(profile[k] % 2 for k in ('output_width','output_height')) or crop['left'] % 2 or crop['top'] % 2:
+            raise ValueError('yuv420p尺寸和裁剪起点须为偶数：' + name)
+        if not isinstance(profile.get('generation_modes'),list):
+            raise ValueError('档位缺少generation_modes：' + name)
+    rules = config.get('rules')
+    if not isinstance(rules,list) or not rules:
+        raise ValueError('配置缺少时长区间rules')
+    previous = 0
+    for rule in rules:
+        bound = rule.get('max_request_seconds')
+        if type(bound) not in (int,float) or not math.isfinite(bound) or bound <= previous:
+            raise ValueError('时长区间上限必须有限、为正并严格递增')
+        if rule.get('resolution') not in names:
+            raise ValueError('时长规则引用不存在的档位')
+        previous = bound
+    return config, path, data
+
+
+def choose_resolution(frames, profile_path=None, mode='text_to_video', requested_seconds=None):
+    config,path,data = load_resolution_config(profile_path)
+    if type(requested_seconds) not in (int,float) or not math.isfinite(requested_seconds) or requested_seconds <= 0:
+        raise ValueError('必须提供请求时长requested_seconds，不能用补帧后时长选档')
+    expected = 5 + 17 * math.ceil((math.floor(requested_seconds*24+0.5)-5)/17)
+    if type(frames) is not int or frames != expected:
+        raise ValueError('生成帧数与请求时长不匹配')
+    rule = next((r for r in config['rules'] if requested_seconds <= r['max_request_seconds']),None)
+    if rule is None:
+        raise ValueError('请求时长超过统一配置范围；请拆分镜头')
+    selected = next(p for p in config['profiles'] if p['id'] == rule['resolution'])
+    if mode not in selected['generation_modes']:
+        raise ValueError('配置档位不支持生成模式：' + mode)
+    return selected, {'strategy':'requested_seconds_intervals','mode':mode,'requested_seconds':requested_seconds,
+                      'required_generation_frames':frames,'rule':rule,'profile_path':str(path),
+                      'profile_sha256':hashlib.sha256(data).hexdigest(),'selected_profile':selected,
+                      'verification_note':config.get('verification_note','')}
 
 
 def make_plan(text_file, seconds, resolution='auto', profile_path=None):
@@ -81,19 +97,19 @@ def make_plan(text_file, seconds, resolution='auto', profile_path=None):
     requested_resolution = resolution
     selection = None
     if resolution == 'auto':
-        selected, selection = choose_resolution(frames, profile_path)
+        selected, selection = choose_resolution(frames, profile_path, requested_seconds=seconds)
         resolution = selected['id']
         width, height = selected['output_width'], selected['output_height']
         generated_width, generated_height = selected['generation_width'], selected['generation_height']
         crop = selected['crop']
     else:
-        if resolution not in SIZES:
-            raise ValueError('未知分辨率档位：' + str(resolution))
-        width, height = SIZES[resolution]
-        generated_width = math.ceil(width / 32) * 32
-        generated_height = math.ceil(height / 32) * 32
-        x, y = (generated_width - width) // 2, (generated_height - height) // 2
-        crop = dict(left=x, right=generated_width-width-x, top=y, bottom=generated_height-height-y)
+        config, _, _ = load_resolution_config(profile_path)
+        selected = next((p for p in config['profiles'] if p['id'] == resolution), None)
+        if selected is None:
+            raise ValueError('配置缺少分辨率档位：' + resolution)
+        width, height = selected['output_width'], selected['output_height']
+        generated_width, generated_height = selected['generation_width'], selected['generation_height']
+        crop = selected['crop']
     if any(label in text for label in ('<Picture', '<Video', '<Audio')):
         raise ValueError('此入口只传文字，请移除需要图片/音视频输入的引用标签。')
     if any(field in text for field in FIELDS):
@@ -163,10 +179,10 @@ def finish_video(raw, output, plan, ffmpeg, log_path):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='本地H3纯文生视频；默认按时长自动选择已验证分辨率。')
+    parser = argparse.ArgumentParser(description='本地H3纯文生视频；默认按统一配置的请求时长区间选择分辨率。')
     parser.add_argument('--text-file', required=True, help='UTF-8 TXT文件绝对或相对当前终端的路径')
     parser.add_argument('--seconds', required=True, type=float, help='请求秒数（3–15）；输出保留17n+5规则补齐后的完整时长')
-    parser.add_argument('--resolution', choices=['auto'] + list(SIZES), default='auto',
+    parser.add_argument('--resolution', choices=['auto'] + list(RESOLUTIONS), default='auto',
                         help='默认auto；也可手动指定档位，手动模式不限制时长边界')
     parser.add_argument('--resolution-profile', help='auto使用的JSON配置；相对路径以仓库为准')
     parser.add_argument('--seed', type=int, default=42)
@@ -192,10 +208,10 @@ def main(argv=None):
     print('日志与输出目录：' + str(folder), flush=True)
     print('请求%.4f秒；保留完整生成时长，不截掉尾部。' % plan['requested_seconds'], flush=True)
     if plan['resolution_requested'] == 'auto':
-        print('自动选择：%s；%d个生成帧，匹配该模式已验证帧数范围。' %
+        print('按统一时长配置选择：%s；%d个生成帧，使用请求时长而非补帧后时长选档。' %
               (plan['resolution'], plan['generation_frames']), flush=True)
     else:
-        print('手动指定：%s；未按已验证时长范围限制，请自行确认能否运行。' % plan['resolution'], flush=True)
+        print('手动指定：%s；尺寸仍读取统一配置，跳过自动时长区间。' % plan['resolution'], flush=True)
     print('生成%d×%d，%d帧（%.4f秒）→输出%d×%d，%.4f秒；四步。' %
           (plan['generation_width'], plan['generation_height'], plan['generation_frames'], plan['generation_seconds'],
            plan['output_width'], plan['output_height'], plan['output_seconds']), flush=True)
