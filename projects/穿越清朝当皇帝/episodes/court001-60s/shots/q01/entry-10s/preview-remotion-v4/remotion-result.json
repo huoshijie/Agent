@@ -1,0 +1,22 @@
+{
+  "file": "/Users/huoshijie/Documents/git/Agent/projects/穿越清朝当皇帝/episodes/court001-60s/shots/q01/entry-10s/preview-remotion-v4/preview-static-remotion.mp4",
+  "renderer": "remotion",
+  "preview": true,
+  "metadata": {
+    "fps": 24,
+    "width": 1408,
+    "height": 800,
+    "durationInSeconds": 8,
+    "codec": "h264",
+    "canPlayInVideoTag": true,
+    "supportsSeeking": true,
+    "colorSpace": "bt601",
+    "audioCodec": null,
+    "audioFileExtension": null,
+    "pixelFormat": "yuv420p"
+  },
+  "dialogue_subtitles_added": true,
+  "audio_source": "none",
+  "subtitle_timing": "script_estimate_not_ASR",
+  "audio_transcript_verified": false
+}

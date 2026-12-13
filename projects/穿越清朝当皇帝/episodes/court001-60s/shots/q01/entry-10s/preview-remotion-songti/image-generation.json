@@ -1,0 +1,12 @@
+{
+  "tool": "image_gen.imagegen",
+  "source": "/Users/huoshijie/.codex/generated_images/01a22c30-edb3-7f92-af5e-ed8655b15fbf/exec-efb9d701-451b-45bf-b149-034323fe33a4.png",
+  "sha256": "599a303a5d40dd36c93ca6b1f822a45a449809417ca40f02b9fd7e5bb5a31a8b",
+  "references": [
+    "first-frame-frontal-v3.png",
+    "../../../references/cixi-original.png",
+    "../../../references/guangxu-original.jpeg"
+  ],
+  "prompt_file": "image-prompt-identity-v4.en.txt",
+  "selected_asset": "first-frame-identity-v4.png"
+}

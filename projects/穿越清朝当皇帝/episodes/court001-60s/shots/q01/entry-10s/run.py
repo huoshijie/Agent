@@ -5,7 +5,6 @@ import datetime
 import hashlib
 import json
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
@@ -24,96 +23,46 @@ from h3_runner import Client, ensure_server, load_settings, json_write
 def load_plan():
     spec = json.loads((HERE / 'spec.json').read_text(encoding='utf-8'))
     assert (spec['width'], spec['height'], spec['frames'], spec['steps']) == (1408, 800, 192, 4)
-    assert (HERE / 'first-frame.png').is_file(), '缺少first-frame.png'
+    assert (HERE / spec['first_frame']).is_file(), '缺少配置指定首帧'
     for cue in spec['overlays']:
         if not 0 <= cue['start'] < cue['end'] <= spec['frames'] / 24:
             raise ValueError('叠字时间越界：' + cue['text'])
         if any(c in cue['text'] for c in '{}\\\n\r'):
-            raise ValueError('叠字不允许ASS控制字符')
+            raise ValueError('叠字不允许控制字符')
     return spec
 
 
-def timestamp(value, srt=False):
-    ticks = round(value * (1000 if srt else 100))
-    scale = 1000 if srt else 100
-    seconds, fraction = divmod(ticks, scale)
-    minutes, seconds = divmod(seconds, 60)
-    hours, minutes = divmod(minutes, 60)
-    return ('%02d:%02d:%02d,%03d' if srt else '%d:%02d:%02d.%02d') % (hours, minutes, seconds, fraction)
+RENDERER = ROOT / 'video-renderer' / 'render.mjs'
 
 
-def overlays(spec, output):
-    header = '''[Script Info]
-ScriptType: v4.00+
-PlayResX: 1408
-PlayResY: 800
-WrapStyle: 2
-ScaledBorderAndShadow: yes
-[V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Caption,Heiti SC,38,&H00FFFFFF,&H00FFFFFF,&H00202020,&H80000000,0,0,0,0,100,100,0,0,1,2,1,2,35,35,32,1
-Style: Name,Heiti SC,31,&H00CCEEFF,&H00CCEEFF,&H00202020,&H80000000,0,0,0,0,100,100,1,0,1,2,1,5,0,0,0,1
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-'''
-    events, srt = [], []
-    for cue in spec['overlays']:
-        name = cue['kind'] == 'name'
-        tag = ('{\\an5\\pos(%d,%d)\\fad(160,160)}' % tuple(cue['position'])) if name else '{\\fad(100,100)}'
-        events.append('Dialogue: %d,%s,%s,%s,,0,0,0,,%s%s' % (
-            int(name), timestamp(cue['start']), timestamp(cue['end']), 'Name' if name else 'Caption', tag, cue['text']))
-        if not name:
-            srt.append('%d\n%s --> %s\n%s\n' % (len(srt)+1, timestamp(cue['start'], True), timestamp(cue['end'], True), cue['text']))
-    (output / 'overlay.ass').write_text(header + '\n'.join(events) + '\n', encoding='utf-8')
-    (output / 'expected-dialogue.srt').write_text('\n'.join(srt), encoding='utf-8')
+def check_renderer():
+    if not shutil.which('node'):
+        raise RuntimeError('缺少Node.js，请安装Node.js 22或更新版本。')
+    if not (ROOT / 'video-renderer/node_modules/@remotion/renderer').is_dir():
+        raise RuntimeError('请先执行 bash scripts/q01-entry.sh --setup 安装Remotion依赖。')
+    subprocess.run(['node', str(RENDERER), '--check'], cwd=str(RENDERER.parent), check=True)
 
 
-def package():
-    try:
-        import imageio_ffmpeg
-        return imageio_ffmpeg
-    except ImportError as exc:
-        raise RuntimeError('缺少FFmpeg依赖。请用运行脚本的同一个Python执行：python3 -m pip install -r requirements.txt') from exc
-
-
-def probe(module, path):
-    reader = module.read_frames(str(path))
-    try:
-        meta = next(reader)
-    finally:
-        reader.close()
-    count, duration = module.count_frames_and_secs(str(path))
-    return meta, count, duration
-
-
-def finish(source, output, spec, module):
-    meta, count, duration = probe(module, source)
-    if tuple(meta['size']) != (1408, 800) or count != 192 or abs(meta['fps']-24) > 0.01:
-        raise RuntimeError('原片尺寸/帧数/FPS不符：%s，%s帧，%sFPS' % (meta['size'], count, meta['fps']))
-    if not meta.get('audio_codec'):
-        raise RuntimeError('原片没有音轨；请先检查H3生成结果。')
-    overlays(spec, output)
-    target = output / 'sample-800p.mp4'
-    temporary = output / 'sample-800p.incomplete.mp4'
-    command = [module.get_ffmpeg_exe(), '-hide_banner', '-nostdin', '-y', '-i', str(source),
-               '-map', '0:v:0', '-map', '0:a:0', '-vf', 'ass=overlay.ass',
-               '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p',
-               '-c:a', 'copy', '-movflags', '+faststart', str(temporary)]
-    json_write(output / 'ffmpeg-command.json', command)
+def finish(output, preview=False):
+    command = ['node', str(RENDERER), str(output)] + (['--preview'] if preview else [])
+    json_write(output / 'render-command.json', command)
     with (output / 'finish.log').open('w', encoding='utf-8') as log:
-        process = subprocess.run(command, cwd=str(output), stdout=log, stderr=subprocess.STDOUT)
-    log_text = (output / 'finish.log').read_text(encoding='utf-8')
-    if process.returncode or re.search(r'fontselect: failed to find.*glyph', log_text, re.I):
-        raise RuntimeError('字幕合成失败或缺少中文字形，查看finish.log；raw.mp4仍保留。')
-    final_meta, final_count, final_duration = probe(module, temporary)
-    if tuple(final_meta['size']) != (1408,800) or final_count != count or abs(final_meta['fps']-24)>0.01 or not final_meta.get('audio_codec'):
-        raise RuntimeError('成片尺寸/帧数/音轨校验失败，查看finish.log。')
-    temporary.replace(target)
-    return {'file': str(target), 'frames': final_count, 'seconds': final_duration, 'size': [1408,800], 'audio_transcript_verified': False, 'subtitle_timing': 'script_estimate_not_ASR'}
+        process = subprocess.Popen(command, cwd=str(RENDERER.parent), stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, text=True, bufsize=1)
+        try:
+            for line in process.stdout:
+                print(line, end='', flush=True); log.write(line); log.flush()
+            code = process.wait()
+        except BaseException:
+            process.terminate(); process.wait()
+            raise
+    if code:
+        raise RuntimeError('Remotion渲染失败，查看finish.log；已保存的原片不受影响。')
+    return json.loads((output / 'remotion-result.json').read_text(encoding='utf-8'))
 
 
 def generate(client, spec, output):
-    job = client.submit(spec, HERE / 'first-frame.png')
+    job = client.submit(spec, HERE / spec['first_frame'])
     json_write(output / 'submitted.json', job)
     job_id = job.get('id')
     if not isinstance(job_id, str) or not job_id:
@@ -143,14 +92,19 @@ def generate(client, spec, output):
 def main():
     parser = argparse.ArgumentParser(description='q01新版上朝测试：192帧/8秒，800P，H3原生声音。')
     parser.add_argument('--plan', action='store_true')
+    parser.add_argument('--preview', action='store_true', help='仅用新首图输出静态包装预览，不调用H3、无声音')
+    parser.add_argument('--names-only', action='store_true', help='仅叠人物竖排名牌，不添加后期对白字幕；保留原片已有文字和声音')
     parser.add_argument('--finish', type=Path, help='只给已有1408x800原片叠字，不重新生成')
     parser.add_argument('--output', type=Path, help='新建输出目录，必须不存在')
     parser.add_argument('--config', help='复用Agent配置文件')
     args = parser.parse_args()
     spec = load_plan()
+    spec['dialogue_subtitles'] = not args.names_only
     if args.plan:
         print(json.dumps(spec, ensure_ascii=False, indent=2)); return
-    module = package()  # Fail before submitting if postprocessing dependencies are absent.
+    if args.preview and args.finish:
+        raise RuntimeError('--preview与--finish不能同时使用')
+    check_renderer()  # Check Node dependencies and browser before submitting H3.
     settings = load_settings(args.config)
     prompt = (HERE / 'video-prompt.en.txt').read_text(encoding='utf-8')
     client = Client(settings['port'], prompt, settings['seed'])
@@ -158,7 +112,7 @@ def main():
         source = args.finish.expanduser().resolve()
         if not source.is_file():
             raise RuntimeError('原片不存在：' + str(source))
-    else:
+    elif not args.preview:
         runtime = settings['output_root'] / ('.mmh3-server-%d' % settings['port'])
         status = ensure_server(client, settings['mmh3_dir'], runtime)
         if status.get('generating') or status.get('queued'):
@@ -167,20 +121,22 @@ def main():
     output = (args.output.expanduser() if args.output else settings['output_root'] / '穿越清朝当皇帝/court001-q01-entry' / stamp).resolve()
     output.mkdir(parents=True, exist_ok=False)
     print('输出目录：' + str(output), flush=True)
-    for name in ('spec.json', 'video-prompt.en.txt', 'first-frame.png', 'image-generation.json'):
+    for name in ('spec.json', 'video-prompt.en.txt', 'image-generation.json'):
         shutil.copy2(HERE / name, output / name)
-    json_write(output / 'request.json', dict(spec, seed=settings['seed'], first_frame_sha256=hashlib.sha256((HERE/'first-frame.png').read_bytes()).hexdigest(), prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest()))
+    shutil.copy2(HERE / spec['first_frame'], output / 'first-frame.png')
+    json_write(output / 'spec.json', spec)
+    json_write(output / 'request.json', dict(spec, seed=settings['seed'], first_frame_sha256=hashlib.sha256((HERE/spec['first_frame']).read_bytes()).hexdigest(), prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest()))
     try:
         if args.finish:
             if source == output / 'raw.mp4':
                 raise RuntimeError('原片和目标路径相同')
             shutil.copy2(source, output / 'raw.mp4')
-        else:
+        elif not args.preview:
             generate(client, spec, output)
-        result = finish(output / 'raw.mp4', output, spec, module)
+        result = finish(output, args.preview)
         json_write(output / 'result.json', dict(state='done', **result))
         print('完成：' + result['file'], flush=True)
-        print('请对照raw.mp4检查两轮中文请安和音乐；字幕为剧本预设时间，未经语音识别校时。', flush=True)
+        print('请对照raw.mp4检查两轮中文请安和音乐（静态预览无H3音轨）；字幕为剧本预设时间，未经语音识别校时。', flush=True)
     except BaseException as exc:
         json_write(output / 'result.json', {'state': 'failed', 'error': str(exc), 'note': '客户端中断不会取消服务任务；不要盲目重复提交。'})
         print('失败目录：' + str(output), file=sys.stderr)

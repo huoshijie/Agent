@@ -19,3 +19,10 @@ venv/
 /storm60-nohup.log
 
 /crash10-*-nohup.log
+
+# Local Remotion dependencies and browser cache
+/video-renderer/node_modules/
+/video-renderer/.cache/
+/video-renderer/build/
+
+/video-renderer/.remotion/

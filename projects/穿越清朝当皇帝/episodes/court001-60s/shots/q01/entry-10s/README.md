@@ -1,56 +1,93 @@
-# q01 新版上朝单镜测试
+# q01 正面首帧 + Remotion 上朝测试
 
-本目录是独立测试包。旧 q01 和 `court60.sh` 的整集清单保持原状；确认新版效果后再替换整集镜头。
+当前流程：新首帧和H3提示词 → 本机mmh3生成raw.mp4 → Remotion合成人物名牌和对白 → MP4。不再调用手写FFmpeg合成命令，不需要此流程安装Python的imageio-ffmpeg；Remotion内部管理自己的浏览器和编码组件。其他集数的旧FFmpeg流程未修改。
 
-## 剧本和声音
+目录名entry-10s沿用原路径，当前实际是800P（1408×800）、192帧/24FPS、8秒、FastH3四步。此前800P/8秒出现GPU内存不足，切换Remotion不会减少H3推理内存；可先看静态包装预览或给已有原片做后期。
 
-| 时间 | 画面与声音 |
-|---|---|
-| 0–1.2秒 | 六名官员站立，走最后一步入班；鞋底、衣料声。 |
-| 1.2–2.5秒 | 依次停步、屈膝跪下，保留自然的轻微错落。 |
-| 2.5–4.9秒 | 群臣面向高位慈禧，齐声“老佛爷万岁万岁万万岁！”；出现“慈禧皇太后”名牌。 |
-| 4.9–5.1秒 | 留一小段呼号间隙。 |
-| 5.1–7.6秒 | 群臣微调视线向光绪，齐声“皇上万岁万岁万万岁！”；出现“光绪皇帝”名牌。 |
-| 7.6–8秒 | 保持跪姿，两位主角保持端坐，余音回响。 |
+## 文件职责
 
-这是架空历史影视调度。一个连续全景，缓慢微推；慈禧右侧高位、光绪左侧低位，全程不说话。只用一张首帧，通过multipart的 `first-frame` 字段上传，prompt中的 `<Picture 1>` 对应这张图片，并非让模型读取本机路径。
+- `first-frame-identity-v4.png`：当前选用首帧，慈禧、成年光绪正面，两侧脸颊和双眼可见。原来的first-frame.png仍保留供比较，不再传给H3。
+- `image-generation.json`、`image-prompt-frontal-v3.en.txt`：新图参考来源、实际生成提示词、尺寸、SHA256。
+- `video-prompt.en.txt`：H3 I2VA提示词，固定机位；两位主角端坐、不转头；只让官员落位、跪拜、先后请安。强化生成画面全程无字，不能保证模型完全遵守。
+- `spec.json`：生成尺寸、帧数、字幕时间、固定名牌位置。调样式和坐标不需重新生成视频。
+- `run.py`：复用仓库mmh3客户端，提交一次、保存原片、调用Remotion，记录任务与渲染日志。
+- 根目录 `video-renderer/src/index.tsx`：React画面模板，竖排名牌、对白、淡入淡出。
+- 根目录 `video-renderer/render.mjs`：Remotion本地渲染入口、输入输出元数据检查，单并发减少后期内存。
+- 根目录 `video-renderer/package.json` 和 `package-lock.json`：锁定Node依赖；不上传node_modules。
+- 根目录 `scripts/q01-entry.sh`：统一Shell入口。
 
-`video-prompt.en.txt` 使用H3的图像引用引言、`integrated_multimodal_description`、`overall_soundscape`、`non_diegetic_music` 结构；中文对白使用 `<d>[Chinese] ...</d>`。结构参考 [H3 prompt skill](https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills/h3-prompt-writing)。
+## Mac mini首次安装
 
-对白、环境声、低沉鼓点、钟磬配乐均请求 H3 原生生成；不调用TTS、不额外铺音乐。器乐无人声只约束配乐，群臣中文呼号保留。模型不保证逐字、节奏和音乐配比完全符合要求，必须听原片验收。字幕和名牌由FFmpeg叠加，不让视频模型画中文字。
-
-## Mac mini 运行
-
-先将本次新增文件同步至Mac mini仓库；在仓库根目录执行：
+先同步代码和新图片，再安装Node.js 22或更新版本（包含npm）。检查：
 
 ```bash
+node --version
+npm --version
 cd /Users/apple/Documents/qinchaohuangdi/Agent
-bash scripts/q01-entry.sh --plan
-nohup bash scripts/q01-entry.sh > q01-entry-nohup.log 2>&1 < /dev/null &
-tail -f q01-entry-nohup.log
+bash scripts/q01-entry.sh --setup
 ```
 
-Shell自动使用 `PILOT_PYTHON`、当前虚拟环境、仓库 `.venv` 或PATH中的python3，依次择一。依赖沿用根目录 `requirements.txt`；缺少时用同一个Python安装。沿用 `config.local.json`、`MMH3_DIR`、`OUTPUT_ROOT` 和 `MMH3_PORT`。服务繁忙会退出，不取消已有任务。不要多次后台启动同一测试。
+setup通过npm ci安装锁定依赖，并下载Remotion渲染浏览器。首次安装需要联网；之后本地渲染不调用云端视频或配音API。Shell依次选择PILOT_PYTHON、当前Python虚拟环境、仓库.venv或PATH中的python3。配置沿用config.local.json、MMH3_DIR、OUTPUT_ROOT、MMH3_PORT。
 
-固定800P：模型画布和成片均为1408×800（接近16:9，宽高为32的倍数），192帧/24FPS，实际8秒；不裁剪，保留全部帧和原生音轨。使用FastH3补丁4步。800P约10秒已报错，本轮缩短到8秒，尚未验证能否成功，仍可能触发 packed matrix shape mismatch；不会自动降档或缩短时长。
+## 先看Remotion包装（不跑H3）
+
+```bash
+bash scripts/q01-entry.sh --preview
+```
+
+生成8秒 `preview-static-remotion.mp4` 和 `overlay-preview.png`，底图为新首帧，有明显“静态底图、无H3声音”标注。此项只验证包装，不表示上朝动作已经生成。
+
+## 完整生成
+
+```bash
+bash scripts/q01-entry.sh --plan
+nohup bash scripts/q01-entry.sh > q01-remotion-nohup.log 2>&1 < /dev/null &
+tail -f q01-remotion-nohup.log
+```
+
+默认按计划叠人物名牌和对白。输出路径在日志中打印，默认位于OUTPUT_ROOT/穿越清朝当皇帝/court001-q01-entry/时间戳-随机值。服务忙则不提交，不自动重试POST，不会自动停止任务。停止服务可用仓库scripts/restart-mmh3.sh，但重启会中断现有生成。
+
+## 给已有原片叠字
+
+原片必须是1408×800、24FPS、8秒，包含H3音轨。不需要再次推理：
+
+```bash
+bash scripts/q01-entry.sh --finish '/绝对路径/已有目录/raw.mp4'
+```
+
+如果H3已经生成画面对白字幕，只叠人物名牌，避免重复：
+
+```bash
+bash scripts/q01-entry.sh --names-only --finish '/绝对路径/已有目录/raw.mp4'
+```
+
+必须输入raw.mp4，不能输入已经叠字的sample，否则会重复名牌。--names-only不能删除原片已经画进去的字。旧原片构图可能不同，需调整spec.json名牌坐标；新默认坐标针对宽景v3/v4首帧，固定屏幕位置，不追踪头部。对白的起止仍按剧本预设，未经ASR校时；已有原片应先试听再调字幕时间。
+
+## 成片样式和声音
+
+人物名牌为24px标准宋体浅金色竖排“慈禧皇太后”“光绪皇帝”，脸部屏幕左侧，无底板、无边框、无装饰线，淡入淡出。对白底部居中白字黑描边。字体使用macOS的PingFang SC/Heiti SC；原片无字幕时默认后期统一制作。
+
+群臣请安、宫殿环境声、低鼓点与稀疏钟磬全部请求H3原生生成，Remotion仅播放原片一次，不叠旁白、TTS或第二份音轨；导出时重新编码音频，非逐字节复制。静态预览无音轨。音乐的无人声要求只约束配乐，不抑制群臣呼号。
 
 ## 输出与排查
 
-默认在 `OUTPUT_ROOT/穿越清朝当皇帝/court001-q01-entry/时间戳-随机值/` 新建目录；日志会打印绝对路径。可用 `--output /绝对路径/新目录`，要求目录不存在。
+- `raw.mp4`：完整H3原片。
+- `sample-800p-remotion.mp4`：Remotion正式成片，8秒，含原片声音。
+- `preview-static-remotion.mp4`：仅--preview生成，静态底图无声音。
+- `overlay-preview.png`：第6秒的叠字截图。
+- `spec.json`、`remotion-props.json`、输入首图、prompt、哈希：复现本次渲染；captions使用Caption JSON字段，但当前不是语音识别转写。
+- `submitted.json`、`events.jsonl`：H3任务ID、状态与错误。
+- `finish.log`、`render-command.json`、`remotion-result.json`、`result.json`：渲染日志、命令、成片元数据及整体状态。
+- `source-metadata.json`：正式原片的尺寸、FPS、时长、音轨检查结果。
 
-- `raw.mp4`：原始H3结果，有原生声音，无后期叠字。
-- `sample-800p.mp4`：最终800P样片，带两个名牌和两句字幕，保留原生音轨。
-- `submitted.json`、`events.jsonl`：任务ID和服务状态，提交只进行一次，失败不自动重试。
-- `request.json`、首帧、prompt、spec副本：复现实验参数与输入哈希。
-- `overlay.ass`、`expected-dialogue.srt`：后期叠字；SRT只是按剧本估计的对白，不是音频转写。
-- `finish.log`、`ffmpeg-command.json`：合成日志；`result.json`：最终状态或错误。
+渲染失败会保留原片和日志，不自动回退到FFmpeg合成。内部临时Web素材和bundle仅在成功后清理。元数据校验检查尺寸、FPS和时长，不等同于逐帧语义质量验收。
 
-名牌位置是固定屏幕坐标，不是人脸追踪。编辑本目录 `spec.json` 的 `overlays` 时间与坐标可调字幕，不需要重新推理。试听后如对白偏移，调整时间再执行：
+## 实现参考
 
-```bash
-bash scripts/q01-entry.sh --finish '/绝对路径/上次输出目录/raw.mp4'
-```
+使用Remotion官方 [remotion-best-practices Skill](https://github.com/remotion-dev/skills/blob/main/skills/remotion-best-practices/SKILL.md) 和官方API。Shell/JSON为主要操作方式，动态配置来自spec，不依赖画布。
 
-会创建新的输出目录，保留原片。合成依赖FFmpeg的libass和中文字体Heiti SC；缺字或合成失败查看 `finish.log`。如果H3没说对对白，改字幕不能修复音频，需要改prompt重测。开发Mac只检查脚本、参数与素材，不执行Mac mini推理。
+frontal-v2为被否决的构图，不再选用；v3基于原宽景仅调整脸部朝向。
 
-目录名 `entry-10s` 为原路径，沿用以兼容Shell入口；当前实际参数以spec.json为准：800P、8秒。
+v4以v3宽景为底，按两张原始人像修正面部；现由spec.json选用。
+
+人物名牌最新样式：Songti SC/宋体，常规字重，竖排24px，无底板边框；坐标上移到人物脸部左侧空隙，避免覆盖前景大臣。对白样式不变。

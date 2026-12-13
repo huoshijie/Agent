@@ -29,8 +29,8 @@
       "start": 2.5,
       "end": 8,
       "position": [
-        1144,
-        361
+        1040,
+        154
       ]
     },
     {
@@ -39,8 +39,8 @@
       "start": 5.1,
       "end": 8,
       "position": [
-        319,
-        322
+        270,
+        177
       ]
     },
     {
@@ -55,5 +55,15 @@
       "start": 5.1,
       "end": 7.6
     }
-  ]
+  ],
+  "dialogue_subtitles": true,
+  "overlay_style": {
+    "name_font_size": 24,
+    "caption_font_size": 40,
+    "name_layout": "vertical_top_to_bottom",
+    "placement": "screen_left_of_face_fixed_coordinates_not_tracking",
+    "name_font_family": "\"Songti SC\", \"STSong\", \"SimSun\", serif"
+  },
+  "first_frame": "first-frame-identity-v4.png",
+  "renderer": "remotion"
 }

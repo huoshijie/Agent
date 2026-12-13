@@ -1,0 +1,5 @@
+{
+  "state": "failed",
+  "error": "Remotion渲染失败，查看finish.log；已保存的原片不受影响。",
+  "note": "客户端中断不会取消服务任务；不要盲目重复提交。"
+}

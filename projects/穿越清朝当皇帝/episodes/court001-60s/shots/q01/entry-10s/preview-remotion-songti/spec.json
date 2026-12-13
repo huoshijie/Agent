@@ -1,0 +1,69 @@
+{
+  "name": "q01-entry-8s",
+  "mode": "image_to_video",
+  "requested_seconds": 8,
+  "fps": 24,
+  "width": 1408,
+  "height": 800,
+  "frames": 192,
+  "steps": 4,
+  "output_size": [
+    1408,
+    800
+  ],
+  "output_seconds": 8,
+  "crop": [
+    1408,
+    800,
+    0,
+    0
+  ],
+  "resolution": "800p",
+  "duration_policy": "retain_all_generated_frames",
+  "sound": "H3 native dialogue, ambience and instrumental music; no TTS",
+  "subtitle_timing": "script_estimate_not_ASR",
+  "overlays": [
+    {
+      "kind": "name",
+      "text": "慈禧皇太后",
+      "start": 2.5,
+      "end": 8,
+      "position": [
+        1040,
+        154
+      ]
+    },
+    {
+      "kind": "name",
+      "text": "光绪皇帝",
+      "start": 5.1,
+      "end": 8,
+      "position": [
+        270,
+        177
+      ]
+    },
+    {
+      "kind": "caption",
+      "text": "老佛爷万岁万岁万万岁！",
+      "start": 2.5,
+      "end": 4.9
+    },
+    {
+      "kind": "caption",
+      "text": "皇上万岁万岁万万岁！",
+      "start": 5.1,
+      "end": 7.6
+    }
+  ],
+  "dialogue_subtitles": true,
+  "overlay_style": {
+    "name_font_size": 24,
+    "caption_font_size": 40,
+    "name_layout": "vertical_top_to_bottom",
+    "placement": "screen_left_of_face_fixed_coordinates_not_tracking",
+    "name_font_family": "\"Songti SC\", \"STSong\", \"SimSun\", serif"
+  },
+  "first_frame": "first-frame-identity-v4.png",
+  "renderer": "remotion"
+}
